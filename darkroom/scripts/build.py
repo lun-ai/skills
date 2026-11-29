@@ -287,7 +287,8 @@ def series_nav(parts, current):
         return ""
     lis = []
     for k, (title, url, status) in enumerate(parts, 1):
-        badge = ' <span class="tag preliminary">unfinished</span>' if status == "unfinished" else ""
+        badge = {"unfinished": ' <span class="tag preliminary">unfinished</span>',
+                 "finished": ' <span class="tag positive">finished</span>'}.get(status, "")
         label = f'<span class="n">Part {k}</span>'
         if k == current:
             lis.append(f'<li aria-current="page">{label}{html.escape(title)}{badge}</li>')
@@ -342,6 +343,10 @@ def build(toml_path):
         if meta.get("status") == "unfinished":
             banner = ('<div class="banner"><span class="tag preliminary">unfinished</span> '
                       "This part describes work in progress; the results below are preliminary.</div>")
+        elif meta.get("status") == "finished":
+            # set when the author approves the post (SKILL.md step 6); the label turns green
+            banner = ('<div class="banner done"><span class="tag positive">finished</span> '
+                      "This part is complete and has been reviewed by the author.</div>")
         built = meta.get("date") or date.today().isoformat()
         try:
             built = date.fromisoformat(built).strftime("%-d %b %Y")
@@ -369,7 +374,7 @@ def build(toml_path):
 
 POST_SKELETON = """---
 part: {n}
-status: draft          # "unfinished" adds a work-in-progress banner
+status: draft          # "unfinished": amber work-in-progress label; "finished": green label, set on the author's approval
 date: {today}          # shown in the meta line above the title
 ---
 

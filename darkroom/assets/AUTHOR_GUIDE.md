@@ -8,8 +8,9 @@ posts are republished to the same links.
 ## What gets published
 
 - The `#` heading is the post title.
-- The header block at the top (`part`, `status`, `date`) is not shown. `status: unfinished` adds a
-  work-in-progress banner; `date` sets the date in the line above the title.
+- The header block at the top (`part`, `status`, `date`) is not shown. `status: unfinished` adds an
+  amber work-in-progress label. When you tell Claude a post is approved, it sets `status: finished`
+  and the label turns green; `date` sets the date in the line above the title.
 - Everything between the title and the first `##` heading is working notes: not published.
 - `## Important notes …` and `## Open points …` sections are not published. Put requests for the
   next build there.

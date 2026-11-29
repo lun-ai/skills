@@ -37,7 +37,9 @@ page, a meta line, a question for a title, and prose carrying the results.
 - Paragraphs, not bullets. Each step's key result sits in **one** plain table or **one** chart,
   with axes a newcomer can read and a caption that says what to see. The text explaining a result
   comes before its figure. Most sections need neither.
-- Unfinished work: `status: unfinished`, and a short closing teaser rather than a result.
+- Unfinished work: `status: unfinished`, and a short closing teaser rather than a result. The page
+  shows an amber `unfinished` label. Once the author approves the post it is `status: finished`
+  and the label is green (see "When the author approves a post" under step 6).
 - A closing section, `## How the work unfolded`, that holds the post's **work history** (see
   step 4) under one short paragraph saying how to read it. It comes after the last numbered
   section and before any teaser and the references. Every post has one.
@@ -142,6 +144,25 @@ its node's status in every later post's map and the credence are checked too.
 Done when the author's commit and yours are separate, every changed number was checked, and every
 change you made is listed in your reply.
 
+**When the author approves a post.** Approval is the trigger, and it needs no further question:
+the author says a post is approved, reviewed, finished or good to go ("part 3 is approved",
+"parts 1-4 are reviewed and finished", "looks good, done"). Then, in the same turn:
+
+1. Set `status: finished` in the header of each approved post, and only those. Never set it on
+   your own judgment, and never on a post the author has not named or plainly included.
+2. Rebuild. The post's label and its series card turn from amber `unfinished` to green `finished`.
+3. Republish **every** post in the series, because each one shows every post's label in its cards.
+4. Commit the change **on the branch the series is published from** and say in your reply if that
+   branch is not the default one. A finished mark left on an unmerged side branch is lost to every
+   later session: the next build from the default branch prints `unfinished` again.
+5. Record the approval, with its date and the author's words, in `retrospective.md` and in memory.
+
+Before any build, compare each post's `status` with what memory and the retrospective record. If
+the record says a post was approved and its header says otherwise, the source is stale: find the
+branch that holds the approved version and bring it in before building, and tell the author.
+A later edit by the author to a finished post leaves it finished; a new result that reopens the
+post's question makes it unfinished again only when the author says so.
+
 ## 7. Before sharing
 
 Run the checks in [references/publishing.md](references/publishing.md) (sharing, leaks,
@@ -150,6 +171,11 @@ call to decide.
 
 <!--
 CHANGE LOG
+v10 2026-11-27: approval trigger. When the author approves a post it is marked `status: finished`
+  without asking, the label turns green (build.py, template.html), every post is republished and
+  the mark is committed on the series' branch; a status check runs before every build. The author
+  found parts 1-4 of the metacognition series labelled unfinished three weeks after approving
+  them: the mark had been committed on a side branch that was never merged.
 v9 2026-11-24: work history (history.py) required as every post's closing figure: task boxes with
   why and found, arrows with the reason for the follow-up. Taken from the lens-history figure in
   part 5 of the metacognition series, which the author liked for summarising the actions taken;
