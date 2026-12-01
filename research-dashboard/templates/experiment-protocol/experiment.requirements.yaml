@@ -1,0 +1,21 @@
+# Copy to <experiment>.requirements.yaml, one per experiment (name it after the dashboard entry,
+# e.g. e003_token_delta.requirements.yaml). Say in one line what the experiment is and who
+# decided its values, with the date.
+inherits: base_requirements.yaml
+experiment: <experiment name>
+
+# Only the values that differ from the base file.
+requirements:
+  model: <model id without provider prefix>
+
+# Optional per-system overrides for this experiment only.
+# systems:
+#   example_system:
+#     requirements: {max_steps: 40}
+#     waive: []
+
+# Every run config this experiment launches, per system, as paths from the project root.
+# A config that is not listed here is not covered, and the guard refuses its full run.
+runs:
+  example_system:
+    - experiments/configs/<run config>.yaml

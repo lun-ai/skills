@@ -1,0 +1,60 @@
+# Shared setup requirements for every experiment in this project.
+# An experiment's <name>.requirements.yaml inherits this file and overrides only what differs.
+# compare.py checks a filled-in smoke report (report_template.md) against the resolved
+# requirements; any mismatch is a CRITICAL FAILURE.
+#
+# The requirements are the user's spec. Ask before setting a value the user has not stated, and
+# leave an undecided value as null: a null requirement fails the comparison until it is set.
+
+# --- Project settings -------------------------------------------------------------------------
+verdicts_dir: results/protocol_verdicts   # where verdicts are written, relative to the project root
+datasets_dir: datasets                    # where dataset files live
+dataset_path: "{dataset}.csv"             # file or folder per dataset inside datasets_dir;
+                                          # null = do not bind verdicts to dataset content
+smoke_max_items: 5                        # a run at or below this many items per dataset is a smoke
+                                          # run and is always allowed
+
+# --- Axes every system must report, with the required value -----------------------------------
+#   number / bool / string       -> must equal the observed value
+#   {one_of: [a, b]}             -> the observed value must be one of these
+#   {by_dataset: <table name>}   -> the dataset's entry in `dataset_tables.<table name>`
+#   {by_dataset: {d1: v, d2: v}} -> stated per dataset here
+#   null                         -> not decided yet; fails until an experiment sets it
+# Replace the axes below with the ones that matter in this project. Keep every axis observable
+# from an artifact the run writes; an axis nobody can observe always fails.
+requirements:
+  model: null                    # exact model id, provider prefix dropped; set by each experiment
+  temperature_sent: 0.0          # the number sent, or "absent" when no request may carry one
+  thinking: "off"                # "off" or "model_default"
+  error_rows: 0                  # rows with an error in the smoke output
+  # label_definitions_in_prompt: true        # a registered prompt marker reached the model
+  # retrieval_source: {by_dataset: retrieval}
+
+# --- Per-model exceptions ---------------------------------------------------------------------
+# Regex on the model id. The first match is applied after the experiment's overrides. Use this
+# for what a model cannot do, not for ad-hoc flags.
+model_exceptions: []
+#  - match: "some-model-id"
+#    temperature_sent: absent    # the API rejects `temperature`
+#    thinking: model_default     # cannot be disabled
+
+# --- Named per-dataset tables, used by {by_dataset: <name>} -----------------------------------
+dataset_tables: {}
+#  retrieval:
+#    dataset_a: pubmed
+#    dataset_b: none
+
+# --- Systems ----------------------------------------------------------------------------------
+# One entry per thing that can be launched (the method, each baseline, each CLI harness).
+#   requirements   axes required of this system on top of the shared ones
+#   harness_files  the files a verdict is bound to: a change to any of them, to the run config,
+#                  to a requirements file or to a dataset requires a new smoke run
+#   waive          shared axes this system cannot expose; give the reason and who decided
+systems:
+  example_system:
+    requirements:
+      max_steps: 20
+    harness_files:
+      - src/project_name/example_system.py
+      - scripts/run_example_system.py
+    waive: []

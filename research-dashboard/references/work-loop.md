@@ -31,7 +31,10 @@
    smallest version that can surface a design flaw: one item, one seed. This matters most when
    a design choice is itself a hypothesis about system behavior ("will a shared step budget
    across two tools starve the agent before it can answer?"). A cheap test turns that into a
-   fact before you pay for the full run, and often changes the plan.
+   fact before you pay for the full run, and often changes the plan. In a project with an
+   experiment protocol, this smoke test is also the protocol's smoke run. The smoke-verifier
+   report and the comparison must give PASS before the full launch.
+   [../skills/experiment-protocol/SKILL.md](../skills/experiment-protocol/SKILL.md)
 5. **Implement the minimal instrumentation.** No fields, flags or abstractions beyond what the
    experiment needs. If the user steers toward "simpler, non-redundant" over "more
    structured", take it. A log-only capture beats a new schema field when nothing downstream

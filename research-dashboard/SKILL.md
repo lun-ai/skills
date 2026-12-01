@@ -76,6 +76,7 @@ dashboard, never left in the CLI's default folder.
 | Registering an experiment, numbering, drawing or updating the map | [references/research-map.md](references/research-map.md) |
 | Writing or updating an experiment's setup, results or interpretation file | [references/experiment-files.md](references/experiment-files.md), [templates/experiment-setup.md](templates/experiment-setup.md), [templates/experiment-results.md](templates/experiment-results.md), [templates/experiment-interpretation.md](templates/experiment-interpretation.md) |
 | User asks to check, verify or audit an experiment; or a trigger point in the checker is reached (write-up about to use E###, status becomes Done, a rerun supersedes a run) | [skills/dashboard-checker/SKILL.md](skills/dashboard-checker/SKILL.md) |
+| About to launch a full run; a smoke run before scale-up; a launch is refused by the protocol guard; writing an experiment's setup requirements; adding a system to the protocol; building result tables (protocol audit) | [skills/experiment-protocol/SKILL.md](skills/experiment-protocol/SKILL.md) |
 | Old dashboard with setup and results inside topic files | Leave it; propose the move ([references/experiment-files.md](references/experiment-files.md#dashboards-that-keep-setup-and-results-in-topic-files)) |
 | Old dashboard with per-area `Q1, Q2` numbering | Leave it as it is; keep its scheme |
 | Making any HTML page for an experiment (report, explainer) | [references/reporting.md](references/reporting.md#html-pages), then the `answer-me-with-html` skill |
@@ -136,6 +137,9 @@ These hold in every situation. Each links to its full rule.
 10. **Fact-check before a write-up uses an experiment**, and when it becomes Done, with the
    dashboard-checker. It reports mismatches; documents are corrected only once the user says
    which side is right. [skills/dashboard-checker/SKILL.md](skills/dashboard-checker/SKILL.md)
+11. **No full run without a PASS protocol verdict**, in a project with an experiment protocol.
+   Smoke run → smoke-verifier report → comparison. A critical failure blocks the launch, and
+   the spec is never edited to make a run pass. [skills/experiment-protocol/SKILL.md](skills/experiment-protocol/SKILL.md)
 
 <!--
 CHANGE LOG
@@ -167,4 +171,15 @@ inside e###/). New sub-skill skills/dashboard-checker fact-checks setup against 
 artifacts and results against producing scripts, on request and automatically before
 write-ups and on Done; logs to e###/checks.md. New scripts/check_experiments.py for the
 structural layer; check_map.py skips e###/ files when scanning topic headings.
+v7 2026-11-08: New sub-skill skills/experiment-protocol: setup requirement spec and report
+template per experiment (experiments/configs/protocol/ in the reference implementation), per-call
+evidence logging (request_params.jsonl), a smoke-verifier subagent (.claude/agents/) that fills
+the report from smoke artifacts, a comparison raising every mismatch as a CRITICAL FAILURE, a
+launch guard (layer 1: no full run without a PASS verdict bound to harness files, run config,
+requirements and dataset files) and a table-time audit (layer 3). Router row and non-negotiable
+11 added.
+v8 2026-11-30: templates/experiment-protocol/ added: a generic, tested kit of the protocol's
+files (protocol.py, compare.py, request_log.py, base and experiment requirement files, report
+template, smoke-verifier agent) with an install README, so a project without a protocol can
+adopt it without rebuilding from the ProClaim reference. The sub-skill points to it.
 -->
