@@ -1,0 +1,6 @@
+{
+  "name": "darkroom",
+  "description": "Develop a project's notes, plans and results into prints the author keeps editing: a linked blog series in markdown (darkroom:blog) and a visual-first talk deck in the browser (darkroom:slides).",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}

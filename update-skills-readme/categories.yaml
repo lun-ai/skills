@@ -49,7 +49,8 @@ categories:
       - research-ideation
   - name: "Presentation"
     skills:
-      - darkroom
+      - darkroom:blog
+      - darkroom:slides
       - nature:paper2ppt
   - name: "Engineering & Prototyping"
     skills:

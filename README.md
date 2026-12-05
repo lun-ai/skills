@@ -87,7 +87,8 @@ together.
 
 | Skill | Description |
 |---|---|
-| [darkroom](./darkroom/) | Develop a project's notes and results into a linked blog series the author edits in markdown, with minimal figures whose axes are explained in plain language. |
+| [darkroom:blog](./darkroom/skills/blog/) | Develop the work into a linked blog series edited in markdown, with minimal figures whose axes are explained in plain language. |
+| [darkroom:slides](./darkroom/skills/slides/) | Build a talk as a browser-edited deck that explains with icons, schematics and colour instead of text, exported to PowerPoint at the end. |
 | [nature:paper2ppt](./nature/skills/paper2ppt/) | Turn a paper, preprint, or reading notes into a Chinese PPTX deck for journal clubs, group meetings, or talks. |
 
 ### Engineering & Prototyping

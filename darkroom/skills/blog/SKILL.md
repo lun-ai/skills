@@ -1,15 +1,25 @@
 ---
-name: darkroom
-description: Develop a technical project's notes, plans and results into a blog post or a series of linked posts that the author keeps editing in markdown. Use when the user wants to turn research or engineering work into a blog, write up what they tried, or says "rebuild" on an existing darkroom series. Also when the user wants slides, a talk or a presentation built or revised as a deck they edit in the browser, with or without an existing PowerPoint or Google Slides deck to start from.
+name: blog
+description: >
+  Part of the darkroom group (darkroom:blog). Develop a technical project's notes, plans and
+  results into a blog post or a series of linked posts that the author keeps editing in
+  markdown, each opening on an idea map and closing on a work history. Use when the user wants
+  to turn research or engineering work into a blog, write up what they tried, says "rebuild" on
+  an existing darkroom series, or approves a post.
 ---
 
-# Darkroom
+# Darkroom: blog
 
-The project's plan files, logs and results are the **negatives**. The posts are **prints**,
-developed from them and never invented. The author edits the markdown by hand: **dodge and burn**.
-Claude develops, checks and prints. The author's words stay the author's.
+A post is a **print** developed from the project's negatives. The author edits the markdown by
+hand: **dodge and burn**. Claude develops, checks and prints.
 
-`SKILL_DIR` below is this skill's folder. Build with:
+**Shared ground first.** The rules every darkroom print follows (nothing invented, every number
+traced, reasons sourced or asked for, the author's words kept, plain words, private until
+shared) are in [../../README.md](../../README.md) under "Shared ground". Read them before the
+steps below if they are not already in context. A deck or a talk is the sibling sub-skill,
+[../slides/SKILL.md](../slides/SKILL.md).
+
+`SKILL_DIR` below is this sub-skill's folder (`darkroom/skills/blog`). Build with:
 
 ```
 uv run --no-project --with markdown==3.7 python "$SKILL_DIR/scripts/build.py" <series>/blog.toml
@@ -17,11 +27,6 @@ uv run --no-project --with markdown==3.7 python "$SKILL_DIR/scripts/build.py" <s
 
 **Resume first.** If a `blog.toml` for this work exists (check memory and the project), skip to
 step 6.
-
-**Slides, not a post?** When the request is for a deck, a talk or a presentation, or names a
-`.pptx` or Google Slides file, follow [skills/slides/SKILL.md](skills/slides/SKILL.md) instead of
-the steps below. It works on its own, and after a series exists it reuses the series' negatives
-and figures.
 
 ## The post
 
@@ -92,7 +97,8 @@ author knows the reasoning has a `<!-- YOUR THINKING -->` prompt.
 
 ## 4. Make the figures
 
-Follow [references/figures.md](references/figures.md). Every figure is simple and minimal: few
+Follow the shared [../../references/figures.md](../../references/figures.md) and then this
+sub-skill's [references/figures.md](references/figures.md). Every figure is simple and minimal: few
 marks, few words, the series palette, nothing decorative. Minimal never costs the readout: every
 data chart names its axes in plain language, so a reader can make their own observations from it.
 
@@ -118,7 +124,7 @@ refuting conditions and credence came from the record or the author, each post c
 history whose tasks match its sections and whose reasons came from the record or the author,
 each figure makes
 one point, carries no title or source text, has a caption saying what to see, and matches the
-numbers in the text, each data chart passes the cold read in references/figures.md, and the text explaining each result
+numbers in the text, each data chart passes the cold read in the shared figures.md, and the text explaining each result
 figure sits above it.
 
 ## 5. Print
@@ -171,6 +177,10 @@ call to decide.
 
 <!--
 CHANGE LOG
+v11 2026-12-05: this file was darkroom/SKILL.md, the whole skill. It moved here, with scripts/, assets/ and its
+  references, when darkroom was split into the sub-skills blog and slides; the workflow itself is
+  unchanged. The shared rules and the router are in ../../README.md, the shared readout rules in
+  ../../references/figures.md.
 v10 2026-11-27: approval trigger. When the author approves a post it is marked `status: finished`
   without asking, the label turns green (build.py, template.html), every post is republished and
   the mark is committed on the series' branch; a status check runs before every build. The author

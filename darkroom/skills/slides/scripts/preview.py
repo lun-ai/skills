@@ -9,7 +9,7 @@ headless Chromium with scripts stripped and the network off, then laid out four 
 uploaded and nothing in the deck folder is changed.
 
 The picture is an approximation: the machine may lack the deck's fonts, so line breaks can
-differ from the browser, and connectors and icons do not draw.
+differ from the browser, and the deck type's own connector and icon elements do not draw.
 """
 
 from __future__ import annotations
@@ -26,7 +26,8 @@ from pathlib import Path
 
 from PIL import Image
 
-LIMITS = {"points": 3, "words_per_point": 12, "words": 40}
+# A slide with a picture: short labels in it, few words beside it. A slide without one: a short list.
+LIMITS = {"label_words": 5, "words": 35, "points": 3, "words_per_point": 12}
 BASE = """* { margin: 0 } body { font: 32px/1.2 sans-serif }
 body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important;
   box-sizing: border-box !important; position: relative; isolation: isolate }
@@ -57,18 +58,39 @@ def text_of(html):
 
 
 def density(sid, html):
-    """Points and words below the title; a slide over a limit is flagged for a human look."""
+    """What a slide shows and how much it says; a slide over a limit is flagged for a human look.
+
+    A label is a text element carrying the class `lab` (a word laid over a drawing). Every other
+    <p> or <li> below the title is text. A picture is an <svg>, an <img> or one of the deck
+    type's own drawing elements.
+    """
     body = re.sub(r"<aside.*?</aside>", "", html, flags=re.S)
     body = re.sub(r"<h[1-3][^>]*>.*?</h[1-3]>", "", body, flags=re.S)
-    points = [text_of(m) for m in re.findall(r"<(?:li|p)[^>]*>(.*?)</(?:li|p)>", body, flags=re.S)]
-    points = [p for p in points if p and not re.fullmatch(r"\[.*\]", p)]
-    words = sum(len(p.split()) for p in points)
-    longest = max((len(p.split()) for p in points), default=0)
-    figures = len(re.findall(r"<img\b", body))
-    over = (len(points) > LIMITS["points"] or longest > LIMITS["words_per_point"]
-            or words > LIMITS["words"])
-    return (f"  {sid:<18} points {len(points):>2}  longest {longest:>2}w  below-title {words:>3}w  "
-            f"pictures {figures:>2}" + ("   OVER" if over else ""))
+    picture = bool(re.search(r"<(?:svg|img|x-shape|x-icon|x-embed)\b", body))
+    body = re.sub(r"<svg.*?</svg>", "", body, flags=re.S)
+    labels, text = [], []
+    for attrs, inner in re.findall(r"<(?:li|p)\b([^>]*)>(.*?)</(?:li|p)>", body, flags=re.S):
+        words = text_of(inner)
+        if not words or re.fullmatch(r"\[.*\]", words):
+            continue
+        cls = re.search(r'class="([^"]*)"', attrs)
+        (labels if cls and "lab" in cls.group(1).split() else text).append(words)
+    n_words = sum(len(t.split()) for t in text)
+    longest = max((len(t.split()) for t in text), default=0)
+    longest_label = max((len(t.split()) for t in labels), default=0)
+    flags = []
+    if picture:
+        if n_words > LIMITS["words"] or longest_label > LIMITS["label_words"]:
+            flags.append("OVER")
+    elif not text:
+        flags.append("EMPTY")
+    else:
+        flags.append("TEXT-ONLY")
+        if len(text) > LIMITS["points"] or longest > LIMITS["words_per_point"]:
+            flags.append("OVER")
+    return (f"  {sid:<18} picture {'yes' if picture else ' no'}  labels {len(labels):>2} "
+            f"(longest {longest_label}w)  text {len(text):>2} lines {n_words:>3}w "
+            f"(longest {longest}w)" + ("   " + " ".join(flags) if flags else ""))
 
 
 def main():
@@ -92,7 +114,8 @@ def main():
     chromium = find_chromium()
     if chromium is None:
         print("no Chromium found (CHROMIUM_PATH, ~/.cache/ms-playwright, PATH): density only")
-    print("density (limits: 3 points, 12 words a point, 40 words below the title):")
+    print("density (with a picture: labels of at most 5 words, at most 35 words of other text; "
+          "text-only: at most 3 points of 12 words):")
     shots = []
     for sid in order:
         path = deck / "project/slides" / f"{sid}.html"

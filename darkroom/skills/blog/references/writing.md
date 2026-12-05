@@ -1,4 +1,4 @@
-# Writing the prints
+# Writing the posts
 
 Read before drafting and before every edit pass. Every rule here was a correction an author made.
 
