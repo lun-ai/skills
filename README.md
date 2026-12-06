@@ -11,7 +11,7 @@
 
 ## Repository Overview
 
-This repository currently provides **46 skills**, organized into the
+This repository currently provides **48 skills**, organized into the
 following groups. Each skill is a self-contained package: its directory
 contains a `SKILL.md` with the core workflow and usage rules, plus any
 supporting `references/`.
@@ -29,6 +29,8 @@ together.
 |---|---|
 | [AI-mental-gym](./AI-mental-gym/) | Guide hands-on coding reps for any build-from-scratch topic via concept briefs, gap-fill skeletons, and critique — without giving away solutions. |
 | [AI-mental-gym-checklist](./AI-mental-gym-checklist/) | Generate a phased CHECKLIST.md of gym-able build items and depth-checkpoint questions for a new build-from-scratch learning project. |
+| [cornerman](./cornerman/) | Prepare for a specific technical interview from its spec: a time-budgeted prep checklist, then timed mock rounds, drills and warm-ups with feedback. |
+| [flyover](./flyover/) | Get a fast high-level view of an unfamiliar topic: map its key concepts, explain each in your own words, and get corrected. |
 
 ### Writing & Polishing
 
