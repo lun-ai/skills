@@ -8,7 +8,10 @@ posts are republished to the same links.
 ## What gets published
 
 - The `#` heading is the post title.
-- The header block at the top (`part`, `status`, `date`) is not shown. `status: unfinished` adds an
+- The header block at the top (`part`, `status`, `date`, `experiments`) is not shown. `status: unfinished` adds an
+- `experiments: E004, E005` in the header lists the experiment numbers this part reports (`none` if it
+  reports no run). They are printed beside the part number in the meta line and in the series list at
+  the bottom of every post, so a reader can tell which part covers which experiment.
   amber work-in-progress label. When you tell Claude a post is approved, it sets `status: finished`
   and the label turns green; `date` sets the date in the line above the title.
 - Everything between the title and the first `##` heading is working notes: not published.
@@ -53,6 +56,11 @@ caption: Objections helped true claims a little and broke false ones.
 | `ylabel: text` | bars, lines | required: what the values measure, in plain words, with the meaning of a score's ends; shown above the plot |
 | `xlabel: text` | bars, lines | what runs along the bottom; required for lines, and for bars unless the group labels already say it |
 | `caption: text` | all | the sentence under the chart |
+
+## No tables
+
+Posts carry no tables: a result is shown as a chart, a diagram or a ranked list, with the values
+printed on the marks. The build flags a table it finds. Two or three numbers go in the sentence.
 
 ## Figures
 

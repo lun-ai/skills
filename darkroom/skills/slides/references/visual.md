@@ -202,6 +202,9 @@ line). Keep it to a few flat shapes, and reuse it.
 
 ## Before a slide is done
 
+- No slide shows a table. What a table would have held is drawn as a chart, a diagram or a
+  ranked list (the shared figures.md, "A visualisation, never a table"); a slide outline, which is
+  a working file, may stay a table.
 - Cover the title: does the picture alone say what kind of thing is happening?
 - Cover the picture: is the remaining text short enough to be read in the time it takes to say
   the title? If it explains the picture, it belongs in the notes.

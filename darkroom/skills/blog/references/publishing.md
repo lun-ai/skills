@@ -8,8 +8,8 @@
 - **The first publish creates the link; every later publish of the same file path keeps it.** Write
   each link into `blog.toml` (`url = …`), rebuild so the series cards link to each other, and
   republish every post.
-- When a title or the series name changes, republish every post: each one shows all the titles in
-  its series cards.
+- When a title, the series name or a part's `experiments` line changes, republish every post: each
+  one shows every part's title and experiment numbers in its series cards.
 - Record the links and the series folder in memory, so a later session can resume.
 
 ## The edit loop: dodge and burn

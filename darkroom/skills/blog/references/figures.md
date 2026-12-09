@@ -4,8 +4,9 @@ Read the shared [../../../references/figures.md](../../../references/figures.md)
 marks, the readout rules for every data chart, the cold read and the checks. This file adds what
 is particular to posts.
 
-A post rarely needs more than one figure per step, and most steps need none: a plain table or a
-sentence usually carries the result.
+A post needs one figure per step that has a result, and no table anywhere: what a table would
+have held is drawn, as the shared file describes. A step with only two or three numbers needs
+neither; the sentence carries them.
 
 **The post's look.** Flat shapes (Excalidraw `roughness: 0`, no hand-drawn wobble), the series
 palette on a cream ground, and no boxes, shadows, icons, arrows-for-decoration or legends that a
@@ -140,7 +141,7 @@ Each task is a numbered box with three kinds of line, each in its own colour:
   case, no full stop, in the words of the post. A `so` line is often the question the finding
   raised.
 - **`found` reports what was measured**, with the numbers the section gives. Numbers are welcome
-  here and must match the text and tables exactly.
+  here and must match the text and the other figures exactly.
 - **`why` and `so` are reasons, so they are sourced or asked for.** Take them from the plan files,
   decision notes and commit messages gathered in the retrospective. Where the record does not say
   why a task was done or why it led to the next, ask the author. Never invent a motive to make the

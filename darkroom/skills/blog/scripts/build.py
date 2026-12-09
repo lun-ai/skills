@@ -282,14 +282,25 @@ def toc(body):
                    for t, i, x in re.findall(rf'<({lv}) id="([^"]+)">(.*?)</\1>', body))
 
 
+def exp_label(experiments):
+    """The experiments a post reports, as declared in its header (`experiments: E004, E005`).
+    They are printed beside the part number, in the series cards and the meta line, so a reader
+    can map a part to the experiments on the idea map. `none` means the post reports no run."""
+    e = (experiments or "").strip()
+    if not e:
+        return ""
+    return "no experiment" if e.lower() == "none" else html.escape(e)
+
+
 def series_nav(parts, current):
     if len(parts) < 2:
         return ""
     lis = []
-    for k, (title, url, status) in enumerate(parts, 1):
+    for k, (title, url, status, experiments) in enumerate(parts, 1):
         badge = {"unfinished": ' <span class="tag preliminary">unfinished</span>',
                  "finished": ' <span class="tag positive">finished</span>'}.get(status, "")
-        label = f'<span class="n">Part {k}</span>'
+        exps = exp_label(experiments)
+        label = f'<span class="n">Part {k}{" · " + exps if exps else ""}</span>'
         if k == current:
             lis.append(f'<li aria-current="page">{label}{html.escape(title)}{badge}</li>')
         elif url:
@@ -300,8 +311,10 @@ def series_nav(parts, current):
             + "".join(lis) + "</ol></nav>")
 
 
-def check(page, src, root):
+def check(page, src, root, experiments="x"):
     problems = []
+    if not (experiments or "").strip():
+        problems.append("no `experiments:` line in the header (list the experiment numbers, or `none`)")
     for pat, what in [(r"\{\{", "template placeholder"), (r"<!--", "HTML comment"),
                       (r"DARKROOMPH", "chart placeholder"), (r"YOUR THINKING|TODO", "author note")]:
         if re.search(pat, page):
@@ -309,6 +322,9 @@ def check(page, src, root):
     for img in re.findall(r'<img src="([^"]+)"', page):
         if not img.startswith(("http", "data:")) and not (root / img).exists():
             problems.append(f"missing figure {img}")
+    n_tables = len(re.findall(r"<table[\s>]", page))
+    if n_tables:
+        problems.append(f"{n_tables} table(s): draw each as a figure (references/figures.md, never a table)")
     for gaps in re.findall(r'data-unread="([^"]+)"', page):
         problems.append(f"chart without {gaps}")
     print(f"  {src}: " + ("ok" if not problems else "CHECK " + "; ".join(problems)))
@@ -332,7 +348,7 @@ def build(toml_path):
         meta, text = front_matter((root / post["source"]).read_text())
         title, md_text = split_sections(text)
         loaded.append((post, meta, title, md_text))
-    parts = [(t, p.get("url", ""), m.get("status", "")) for p, m, t, _ in loaded]
+    parts = [(t, p.get("url", ""), m.get("status", ""), m.get("experiments", "")) for p, m, t, _ in loaded]
     ok = True
     for k, (post, meta, title, md_text) in enumerate(loaded, 1):
         body = render(md_text, root, custom)
@@ -355,6 +371,8 @@ def build(toml_path):
         meta_bits = [f'<span class="kind">{html.escape(s.get("kind", "Research diary"))}</span>']
         if len(loaded) > 1:
             meta_bits.append(f"<span>Part {k} of {len(loaded)}</span>")
+        if exp_label(meta.get("experiments")):
+            meta_bits.append(f"<span>{exp_label(meta.get('experiments'))}</span>")
         meta_bits.append(f"<span>{built}</span>")
         page = (template.replace("{{TITLE}}", html.escape(title))
                 .replace("{{META}}", "".join(meta_bits))
@@ -368,7 +386,7 @@ def build(toml_path):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
         print(f"wrote {out.relative_to(root)} ({len(page) // 1024} KB)")
-        ok &= check(page, post["source"], root)
+        ok &= check(page, post["source"], root, meta.get("experiments", ""))
     return ok
 
 
@@ -376,6 +394,7 @@ POST_SKELETON = """---
 part: {n}
 status: draft          # "unfinished": amber work-in-progress label; "finished": green label, set on the author's approval
 date: {today}          # shown in the meta line above the title
+experiments:           # the experiment numbers this part reports, e.g. E004, E005; "none" if it reports no run
 ---
 
 # Part {n}: the question this post answers

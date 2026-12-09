@@ -36,6 +36,8 @@ Read before drafting and before every edit pass. Every rule here was a correctio
 - **Every number traces to a source file.** Re-derive at least one headline number from raw
   outputs before the first draft. When the author edits a number or a claim, check it against the
   source before publishing. If the record contradicts the author's memory, say so with the numbers.
+- **No tables in a post.** Draw the comparison instead (shared figures.md, "A visualisation, never
+  a table"), with the values printed on the marks. In a working file that keeps a table:
 - **One value per table cell.** Flatten composite cells ("0.418 (29/61, 17/38)") into separate
   columns or rows.
 - Report what was measured. Interpretation is the author's; when it is added, it is theirs or it is

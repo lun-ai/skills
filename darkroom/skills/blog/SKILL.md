@@ -39,9 +39,11 @@ page, a meta line, a question for a title, and prose carrying the results.
   matters and ends on the post's **idea map** (see step 4), then numbered sections in the order
   the work happened, **each with its dates in the heading**:
   `## 4. Steering the model's internal state (6–12 Sep 2026)`.
-- Paragraphs, not bullets. Each step's key result sits in **one** plain table or **one** chart,
-  with axes a newcomer can read and a caption that says what to see. The text explaining a result
-  comes before its figure. Most sections need neither.
+- Paragraphs, not bullets, and **no tables**. Each step's key result sits in **one** figure: a
+  chart, a diagram or a ranked list, with axes a newcomer can read, the values printed on the
+  marks, and a caption that says what to see. Anything that would have been a table is drawn
+  (the shared figures.md says how); two or three numbers go in the sentence. The text
+  explaining a result comes before its figure. Many sections need no figure.
 - Unfinished work: `status: unfinished`, and a short closing teaser rather than a result. The page
   shows an amber `unfinished` label. Once the author approves the post it is `status: finished`
   and the label is green (see "When the author approves a post" under step 6).
@@ -49,10 +51,18 @@ page, a meta line, a question for a title, and prose carrying the results.
   step 4) under one short paragraph saying how to read it. It comes after the last numbered
   section and before any teaser and the references. Every post has one.
 - A `## References` list, the series cards, and one link to the public repo in the footer.
+- **Each part is labelled with its experiment numbers**, not with "Part 3" alone. The header line
+  `experiments: E004, E005` lists the experiments the post reports (`none` when it reports no run),
+  and the build prints them beside the part number in the meta line and on every series card:
+  `Part 3 · E004`. They are the same numbers as on the post's idea map and work history, so the
+  cards, the map and the sections point at one another. Take them from the project's record, never
+  invent one, and when a post gains or loses an experiment, republish every post, because each one
+  shows every card. The build flags a post whose header has no `experiments` line.
 
 The post carries no dated timeline chart, no boxed findings, no "what went wrong" lists, and no
 internal paths. Those belong in the working notes. The one internal id it keeps is the experiment
-number (`E004`), on the idea map and where a section reports that experiment.
+number (`E004`), on the idea map and where a section reports that experiment, and beside the part
+number in the meta line and the series cards.
 
 ## 1. Gather the negatives
 
@@ -142,7 +152,8 @@ The author edits the markdown and says "rebuild". Run the edit loop in
 [references/publishing.md](references/publishing.md): commit the author's edits on their own,
 check what they changed, apply only what was asked plus factual fixes, rebuild, republish, commit.
 
-A post that still opens on a radial question map (a centre question with one-word branches) gets
+A post that still holds a table gets a figure in its place on the next rebuild, as the shared
+figures.md describes; the build flags each table it finds. A post that still opens on a radial question map (a centre question with one-word branches) gets
 an idea map in its place on the next rebuild, as step 4 describes. A post with no work history
 gets one, and one that sits anywhere but the closing section moves there. When a post's result changes,
 its node's status in every later post's map and the credence are checked too.
@@ -177,6 +188,12 @@ call to decide.
 
 <!--
 CHANGE LOG
+v13 2026-12-09: no tables in a post; every result is a figure, and build.py flags a table. The
+  author: "avoid using tables, always use visualisations over tables".
+v12 2026-12-09: series cards and the meta line carry each part's experiment numbers (header line
+  `experiments:`; build.py exp_label, a build check for a missing line). The author found "Part i"
+  alone misleading and confusing: it did not match the idea map at the top of the page, and a part
+  could not be mapped to the experiment that was run.
 v11 2026-12-05: this file was darkroom/SKILL.md, the whole skill. It moved here, with scripts/, assets/ and its
   references, when darkroom was split into the sub-skills blog and slides; the workflow itself is
   unchanged. The shared rules and the router are in ../../README.md, the shared readout rules in

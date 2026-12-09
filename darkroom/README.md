@@ -41,6 +41,10 @@ These hold for every print, post or slide. The sub-skills add to them and never 
 6. **Show first, write last.** Before writing words, ask whether a mark, a line, a colour or a
    position already says it. Figures are sparse and readable: follow
    [references/figures.md](references/figures.md) for every data chart, in a post or on a slide.
+   **A visualisation, never a table.** Results, comparisons, settings and lists that share a shape
+   are drawn, in a post or on a slide: a chart for numbers, a diagram for structure, a ranked list
+   on bars for words. A print carries no table. How to replace each kind of table is in
+   [references/figures.md](references/figures.md).
 7. **Plain words, no internals.** No file paths, script or job names, or internal set names in
    anything published. Settings are described in the reader's words.
 8. **Citations are checked, never recalled.** Take the metadata from the project's bibliography,
@@ -69,6 +73,9 @@ needs goes in that sub-skill's folder.
 
 <!--
 CHANGE LOG
+v12 2026-12-09: shared rule "a visualisation, never a table" (under rule 6), with a replacement
+  guide in references/figures.md. The author: "avoid using tables, always use visualisations over
+  tables", after finding a table of lens words in the metacognition series not comprehensible.
 v11 2026-12-05: split into two referable sub-skills at the author's request. The blog workflow
   (the post, steps 1 to 7, build.py, ideamap.py, history.py, writing.md, publishing.md, the
   template and AUTHOR_GUIDE.md) moved unchanged into skills/blog; skills/slides stays where it
