@@ -39,6 +39,13 @@ page, a meta line, a question for a title, and prose carrying the results.
   matters and ends on the post's **idea map** (see step 4), then numbered sections in the order
   the work happened, **each with its dates in the heading**:
   `## 4. Steering the model's internal state (6–12 Sep 2026)`.
+- **Each numbered section has a labelled core**, so the author can go straight to a fact and
+  comment on it: up to three paragraphs, in this order, each opening on its label in bold,
+  `**Dataset.**`, `**Model.**` (`**Model and training.**` when something was trained) and
+  `**Evaluation.**`. One point per paragraph, the three together, a label dropped only when the
+  section has nothing for it. The explanation goes in ordinary paragraphs before or after the
+  core, never between its paragraphs. The full rule is in
+  [references/writing.md](references/writing.md), "Section layout".
 - Paragraphs, not bullets, and **no tables**. Each step's key result sits in **one** figure: a
   chart, a diagram or a ranked list, with axes a newcomer can read, the values printed on the
   marks, and a caption that says what to see. Anything that would have been a table is drawn
@@ -101,7 +108,9 @@ conditions and credence are recorded.
 Run `build.py init <series> --series "Series name" --parts N`. Write each post in the shape above,
 following [references/writing.md](references/writing.md). Read it now, in full.
 
-Done when every number in the drafts traces to a source, no file path or internal name remains in
+Done when every numbered section that reports a run has its labelled core (Dataset, Model,
+Evaluation, as far as each applies) with the explanation outside it, every number in the drafts
+traces to a source, no file path or internal name remains in
 published text, every reference was checked against a real source, and each place where only the
 author knows the reasoning has a `<!-- YOUR THINKING -->` prompt.
 
@@ -152,6 +161,13 @@ The author edits the markdown and says "rebuild". Run the edit loop in
 [references/publishing.md](references/publishing.md): commit the author's edits on their own,
 check what they changed, apply only what was asked plus factual fixes, rebuild, republish, commit.
 
+A post whose numbered sections lack the labelled core (writing.md, "Section layout") gets it on
+the next rebuild: move each sentence about the data, the model or the scoring under its label,
+keep the author's wording, and leave the explanation where it reads best, before or after. It is
+a regrouping, not a rewrite: no sentence is added, dropped or reworded beyond the joins, and the
+reply lists each section that was regrouped. A label with nothing in the section's text to fill
+it is left out and named in the reply, never filled from memory.
+
 A post that still holds a table gets a figure in its place on the next rebuild, as the shared
 figures.md describes; the build flags each table it finds. A post that still opens on a radial question map (a centre question with one-word branches) gets
 an idea map in its place on the next rebuild, as step 4 describes. A post with no work history
@@ -188,6 +204,13 @@ call to decide.
 
 <!--
 CHANGE LOG
+v14 2026-12-09: each numbered section has a labelled core: one paragraph each for **Dataset.**,
+  **Model.** (or **Model and training.**) and **Evaluation.**, where relevant, with the
+  explanation before or after (writing.md "Section layout"; step 3 done-criteria; step 6 regroups
+  an older post without rewording it; AUTHOR_GUIDE.md; the init skeleton). The author: "the
+  layout is very scattered, and paragraphs are explaining in a less structured way"; the labels
+  are "to allow me to quickly locate where the information lies so I can find it and give my
+  comments".
 v13 2026-12-09: no tables in a post; every result is a figure, and build.py flags a table. The
   author: "avoid using tables, always use visualisations over tables".
 v12 2026-12-09: series cards and the meta line carry each part's experiment numbers (header line

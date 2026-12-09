@@ -411,8 +411,16 @@ Why this question, in a few paragraphs. No date in this heading.
 
 ## 1. First thing tried (6–7 Sep 2026)
 
-What was set out to test, how it was set up, what came out, what led to the next step.
-At most one table or chart for the key result. See AUTHOR_GUIDE.md.
+What was set out to test, and why.
+
+**Dataset.** What the data was: source, size, split.
+
+**Model.** Which model, and what was set on it. (**Model and training.** when something was trained.)
+
+**Evaluation.** How it was scored, and the numbers.
+
+What the result means and what it led to. At most one figure for the key result, after the
+text that explains it; no tables. See AUTHOR_GUIDE.md.
 
 ## References
 """

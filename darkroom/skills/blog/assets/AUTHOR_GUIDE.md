@@ -23,6 +23,24 @@ posts are republished to the same links.
   fewer than three `##` sections.
 - LaTeX-style quotes ``` ``like this'' ``` become curly quotes.
 
+## Where to find things in a section
+
+Each numbered section that reports a run keeps its facts in up to three paragraphs, always in
+this order and always opening on the same bold word:
+
+```
+**Dataset.** What the data was: source, size, split.
+
+**Model.** Which model, and what was set on it. (**Model and training.** when something was trained.)
+
+**Evaluation.** How it was scored, and the numbers.
+```
+
+The explanation (why the step was taken, what the result means, what it led to) is the ordinary
+paragraphs before or after those three. A label is missing only when the section has nothing for
+it. To comment on a fact, search the file for its label. Keep the labels as they are when you
+edit, so the next search still finds them.
+
 ## Charts: data lives in the markdown
 
 Write a fenced block tagged `chart`. Charts carry no titles, but each axis says in plain words what

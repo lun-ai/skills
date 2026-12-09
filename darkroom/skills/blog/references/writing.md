@@ -15,13 +15,42 @@ Read before drafting and before every edit pass. Every rule here was a correctio
 - Unfinished work is marked `status: unfinished`, not padded into a result. A preliminary result
   appears as a teaser: what was built, the numbers, and why it is not a result yet.
 
+## Section layout
+
+The author reviews a post by going to one fact and commenting on it. Each numbered section
+therefore keeps its facts in the same places, under the same words.
+
+- **A labelled core.** A numbered section that reports a run holds its facts in up to three
+  paragraphs, in this order, each opening on its label in bold with a full stop:
+  - `**Dataset.**` What the data was: where it came from, how many items, how it was split or
+    filtered.
+  - `**Model.**` Which model or models, and everything set on them: prompts, tools, budgets,
+    settings. When something was trained or fine-tuned the label is `**Model and training.**`
+    and the paragraph also gives the training data, the objective and the schedule.
+  - `**Evaluation.**` How it was scored (metric, judge, baseline, number of runs) and the
+    numbers that came out.
+- **One point per paragraph, one paragraph per point.** A fact about the data is in the Dataset
+  paragraph and nowhere else in the section; the same for the other two. The labels are these
+  exact words in every post, so the author can find one by eye or by search.
+- **The three paragraphs sit together.** Nothing comes between them. The explanation (why the
+  step was taken, what the result means, what it led to) is ordinary unlabelled paragraphs
+  before the core, after it, or both. The result figure follows the text that explains it, as
+  before.
+- **Only where relevant.** Drop a label the section has nothing for: a section with no model has
+  no Model paragraph. When a point is unchanged from an earlier section, keep the label and say
+  so in one sentence ("**Dataset.** The same hard set as section 2."), so the place is never
+  empty. Sections that report no run (the opening, `## How the work unfolded`, a teaser, the
+  references) carry no labels.
+- A labelled paragraph states what was used and what was measured. A reason or an interpretation
+  does not go in it; it goes in the explanation, where the rule on sourced reasoning applies.
+
 ## Prose
 
-- **Paragraphs, not bullets**, for anything that explains. Each step: what was set out to test,
-  how it was set up, what came out, what led to the next step. Bullets only for true lists, such as
-  enumerated traits or three named checks.
-- **Setup in the paragraph, not the heading.** Dates in headings; models, sets, judges and
-  budgets in the opening sentence.
+- **Paragraphs, not bullets**, for anything that explains. Around a section's labelled core
+  (above): what was set out to test before it, what the result means and what led to the next
+  step after it. Bullets only for true lists, such as enumerated traits or three named checks.
+- **Setup in the labelled paragraphs, not the heading.** Dates in headings; sets under
+  **Dataset.**, models and budgets under **Model.**, judges and metrics under **Evaluation.**
 - **Reasoning is sourced or asked for.** Use the reasons the record gives (plan files, decision
   notes, commit messages). Where only the author knows why, leave an unpublished
   `<!-- YOUR THINKING: … -->` prompt. Never invent a motive.
