@@ -101,11 +101,13 @@ def _nums(s):
 def chart_bars(spec):
     groups = [g.strip() for g in spec["groups"].split(",")]
     series = [(n, SERIES_CLS[i % len(SERIES_CLS)], _nums(v)) for i, (n, v) in enumerate(spec["series"])]
-    lo, hi = _nums(spec.get("y", "")) or [0, max(max(v) for _, _, v in series) * 1.15]
+    lo, hi = _nums(spec.get("y", "")) or [min(0, min(min(v) for _, _, v in series) * 1.15),
+                                           max(0, max(max(v) for _, _, v in series) * 1.15)]
     ylines, ypad, xpad = _axis_space(spec)
     w, h = 720, int(spec.get("height", 260)) + ypad + xpad
     left, right, top, bot = 48, w - 12, 18 + ypad, h - 34 - xpad
     Y = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
+    zero = Y(min(max(0, lo), hi))  # bars start at zero, so a value below zero hangs down from it
     gw = (right - left) / len(groups)
     bw = min(46, gw * 0.72 / len(series))
     p = _axis_titles(spec, ylines, h)
@@ -123,9 +125,9 @@ def chart_bars(spec):
         x = cx - bw * len(series) / 2
         for _, cls, vals in series:
             v = vals[gi]
-            p.append(f'<rect class="bar {cls}" x="{x:.1f}" y="{Y(v):.1f}" width="{bw - 3:.1f}" height="{bot - Y(v):.1f}" rx="2"/>')
+            p.append(f'<rect class="bar {cls}" x="{x:.1f}" y="{min(Y(v), zero):.1f}" width="{bw - 3:.1f}" height="{abs(zero - Y(v)):.1f}" rx="2"/>')
             if show_values:
-                p.append(_t(x + (bw - 3) / 2, Y(v) - 5, _fmt(v), "val", "middle"))
+                p.append(_t(x + (bw - 3) / 2, Y(v) - 5 if v >= 0 else Y(v) + 13, _fmt(v), "val", "middle"))
             x += bw
         p.append(_t(cx, bot + 20, g, "tick", "middle"))
     svg = f'<svg class="chart" viewBox="0 0 {w} {h}" role="img"{_unread(spec, False)} aria-label="{html.escape(spec.get("caption", "bar chart"))}">{"".join(p)}</svg>'
