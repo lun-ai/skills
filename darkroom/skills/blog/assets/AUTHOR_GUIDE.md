@@ -48,6 +48,10 @@ has nothing for it. If a Question does not say what you were asking, rewrite it:
 To comment on a fact, search the file for its label. Keep the labels as they are when you edit,
 so the next search still finds them.
 
+A section with a setup of its own shows it as a figure right above `**Question.**`: which items
+are compared and what put them in their groups, what differs between the conditions, and when
+and where the measurement is taken. It draws the same facts the three paragraphs state.
+
 ## Charts: data lives in the markdown
 
 Write a fenced block tagged `chart`. Charts carry no titles, but each axis says in plain words what
@@ -102,6 +106,10 @@ printed on the marks. The build flags a table it finds. Two or three numbers go 
   or nudge `fig/<name>.excalidraw` on excalidraw.com and export the PNG over the old one. The
   refuting conditions and the credence are yours: correct them whenever they are not what you
   believe.
+- A section's setup figure (`fig/<name>-setup.svg`, above its `**Question.**`) is drawn from
+  `fig/<name>-setup.toml`: one `[[panel]]` per decision, with the counts, the group names and the
+  marked moments written out. To change it, edit that file and ask for a rebuild. To get one for
+  a section that has none, ask for "a plot to explain the setup of section N".
 - Each post closes on a work history (`fig/<name>-history.png`) under `## How the work unfolded`:
   one box per task with why it was done and what it found, and on each arrow why that finding led
   to the next task. To change it, edit the `why`, `found` and `so` lines in

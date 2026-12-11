@@ -6,7 +6,8 @@ is particular to posts.
 
 A post needs one figure per step that has a result, and no table anywhere: what a table would
 have held is drawn, as the shared file describes. A step with only two or three numbers needs
-neither; the sentence carries them.
+neither; the sentence carries them. A step with a setup of its own also has a setup figure,
+above its Question (below).
 
 **The post's look.** Flat shapes (Excalidraw `roughness: 0`, no hand-drawn wobble), the series
 palette on a cream ground, and no boxes, shadows, icons, arrows-for-decoration or legends that a
@@ -104,6 +105,115 @@ this post takes on. If you cannot, fix the lanes or the statuses, not the wordin
 Caption: one sentence on what the map shows, e.g. "How the long-run test follows from the first
 two posts, and what would prove it wrong."
 
+## The setup figure (above a section's Question)
+
+A numbered section that reports a run with a setup of its own shows that setup as a figure,
+directly above its `**Question.**` paragraph. The author asked for a "better visually
+explanation of experimental setup before the Question point paragraph", and pointed at one
+figure as the pattern: the setup diagram of section 9 in part 9 of the metacognition series,
+made on the request "Add a plot to explain the section 9 setup, to understand the episodes
+considered, reading positions, etc." What they value in it is that it "visualises the
+decisions".
+
+**It draws decisions, not a pipeline.** A setup is a short list of choices: which of the things
+that were run are looked at, what put each one in its group, what was changed between the
+conditions, at which moment of a run something was measured, and at which exact place. The
+Dataset, Model and Evaluation paragraphs state these in words. The figure lets the reader see
+them first, so that when the Question speaks of "the episodes that used the metadata" or "the
+last token", those words already have a picture. A box-and-arrow drawing of how the experiment
+was run, with no choice visible in it, is not a setup figure.
+
+**One numbered panel per decision, widest first.** Each panel is titled with the question it
+settles, in lower case ("which episodes are compared", "when in an episode the lens is read",
+"where in that request the lens is read"), and each zooms into the one before: all the runs,
+then one run, then one moment of it. There are four kinds of panel:
+
+| The decision | Panel | Drawn as | It must show |
+|---|---|---|---|
+| Which items are compared | `flow` | boxes from left to right, from everything that was run down to what was kept, then one coloured chip per group | a count in every box and chip; what put an item in a group (`by`); every item dropped on the way and why (`left_out`) |
+| What differs between the conditions | `grid` | one row per thing, one column per condition; a row that is the same in every condition in grey, a row that differs in the conditions' colours | each thing that was changed, and enough of what was not to show it is the only change |
+| When in one run it is measured | `timeline` | a row of squares, one per step of a run, the measured ones filled and numbered ①, ② | what one square is; what happens at each marked moment; what follows the run when that decides the groups |
+| Where exactly | `strip` | a row of cells zoomed into one marked moment, the measured ones filled and lettered a, b, c | what each marked cell is; what comes right after the last cell |
+
+What goes in:
+
+- **Only the panels the section has a decision for**, one to four. A setup that only selects and
+  groups its items is one `flow` panel; a setup that changes one thing between two conditions is
+  one `grid`.
+- **What went in, never what came out.** Counts of items, group sizes, positions and settings
+  belong. Scores, ranks, and anything that answers the section's Question do not: they are the
+  result figure's. A count that defines the groups being compared is setup even when the run
+  produced it ("3 used metadata, 5 did not", from the model's own closing answer).
+- **Every item is accounted for.** The counts along a flow add up, and where they do not the
+  figure says where the rest went. A group too small to compare is drawn as it is, and the text
+  says that it offers no comparison.
+- **The grouping rule is on the figure.** What put an item in one group and not the other is
+  itself a decision, often the one a reader most needs ("grouped by the model's own closing
+  answer").
+- **A timeline is a sketch of one run.** Its squares need not be the true number of steps: say
+  what one square is, label the two ends, place each mark where it falls in a typical run, and
+  give the range on the mark's faint line when it varies ("early in the run · requests of 2,500
+  to 15,000 tokens").
+- **Colours carry over.** Each compared group or condition takes one colour (sienna, then slate
+  blue), in every panel and in the result figure that follows. Olive means "measured here" and
+  nothing else.
+- **Plain words, the post's own.** A box or a cell holds a name of one to four words; a mark's
+  line is one short clause; no path, script name or internal set name. The figure is exempt from
+  the 40-word count and the no-boxes rule in this file, as the work history is; the script warns
+  above 260 words.
+- **Nothing is invented.** Every count and choice comes from the record and matches the section's
+  Dataset, Model and Evaluation paragraphs, which stay: the figure does not replace them. A
+  count the record does not give is asked for.
+
+When a section needs none:
+
+- **Its setup is an earlier section's.** The figure is drawn once, in the section where the setup
+  is first used. A later section says so in its labelled paragraphs ("**Model.** As in section
+  3.") and draws nothing, or draws only the panel that changed.
+- **Its setup has no decision to draw**: one set of data used whole, one model, one score. The
+  three paragraphs carry it.
+
+Draw it:
+
+```
+# fig/<name>-setup.toml  (format in the header of scripts/setupfig.py)
+uv run --no-project python "$SKILL_DIR/scripts/setupfig.py" fig/<name>-setup.toml   # -> fig/<name>-setup.svg
+rsvg-convert -o /tmp/setup.png fig/<name>-setup.svg                                 # to look at it
+```
+
+`setupfig.py` lays the panels out in the posts' font, sizes and palette. It warns when the
+counts of a flow do not add up and nothing says where the rest went, when groups have no stated
+rule, when a timeline or a strip marks nothing or a grid has no row that differs, on a title
+that is a sentence, on text running off the edge, on too many words, and on anything that looks
+like a path; fix every warning. It stops when a key sits under the wrong table, and says where
+to move it. Then look at the picture and give it its own cold read: cover the prose and say,
+from the figure alone, what is compared with what, how many of each there are, and when and
+where the measurement is taken. If you cannot, a decision is missing from the figure. Commit the
+`.toml` and the `.svg`.
+
+A decision that fits none of the four panels (for example, the sets of words a reading is
+searched for) is drawn by hand in the same style, with the excalidraw-diagram skill or as an
+SVG, and follows the same rules: the decisions, what went in, plain words, above the Question.
+
+In the post, the figure follows one sentence that says how to read it and names the panels in
+order, and it sits directly above `**Question.**`:
+
+```
+The diagram shows the setup in three steps: which episodes are compared, at which two moments of
+an episode the lens is read, and at which tokens of the conversation.
+
+<!-- svg: fig/<name>-setup.svg | caption -->
+
+**Question.** …
+```
+
+Caption: what to take from the setup, in one or two sentences, with the counts that matter, e.g.
+"Of 28 episodes that wrote predictions, each is labelled by its own closing answer. The lens is
+read twice in each episode, early and late, at three tokens just before the model's reply."
+
+✓ panel `which episodes are compared`: 40 run, 28 wrote predictions, 8 and 20 by thinking mode, 3 and 5, 15 and 1 by closing answer, 4 not grouped and why
+✗ a row of boxes `Data` → `Model` → `Lens` → `Analysis`, with no count and no choice in it
+
 ## The work history (one per post)
 
 Every post closes on a diagram of the work it reports, in a last section titled
@@ -182,6 +292,7 @@ matches, and every `why` and `so` traces to the record or the author. Commit the
 | Any richer data chart: scatter, heatmap, dumbbell, distribution, waterfall | **lieflat-charts** skill: chart mode, Mono palette unless the series needs colour, a pure-SVG template | extract the `<svg>` into `fig/name.svg`, delete its title, subtitle and source text, keep or add the axis titles, then `<!-- svg: fig/name.svg \| caption -->` |
 | The post's idea map | `scripts/ideamap.py`, then the excalidraw-diagram renderer | `![caption](fig/name.png)` |
 | The post's work history | `scripts/history.py`, then the excalidraw-diagram renderer | `![caption](fig/name-history.png)` |
+| A section's setup: what is compared, what differs, when and where it is measured | `scripts/setupfig.py` | `<!-- svg: fig/name-setup.svg \| caption -->`, directly above the section's `**Question.**` |
 | A mechanism, pipeline, architecture or a before/after concept | **excalidraw-diagram** skill, in its default simple and sparse mode, with the idea map's style: `roughness: 0`, `fontFamily: 3`, background `#fffdf9`, the `--s1/--s2/--s3` colours, grey `#aaa498` connectors, ≤ 8 nodes | render to PNG with its renderer into `fig/name.png`, then `![caption](fig/name.png)` |
 | A standalone explainer of a mechanism, too large for one figure (rare) | **answer-me-with-html** skill (`am render`) | its own page, published separately and linked from a post |
 | An existing result figure from the project | copy into `fig/` | `![caption](fig/name.png)`. Redraw it as a chart block when its own title or annotations are heavy, or when its axes fail the readout rules |
@@ -194,8 +305,11 @@ The shared checks apply. For a post, also:
 - The build fails a chart block with no `ylabel`, a lines chart with no `xlabel`, or an unlabelled
   `ref`; a chart made with another tool has no such check, so read those by eye.
 - The explaining text sits above the figure, not only below it.
+- A setup figure sits directly above its section's `**Question.**`, shows no result, and gives the
+  same counts as the section's Dataset, Model and Evaluation paragraphs.
 - Count the words: a diagram over ~40 words, or a label over four words, is too busy. Cut it. Axis
-  titles do not count, and the idea map and the work history follow their own limits above.
+  titles do not count, and the idea map, the setup figure and the work history follow their own
+  limits above.
 - Colours follow the post template (`--s1` sienna, `--s2` slate blue, `--s3` olive, `--s0` grey).
   When lieflat-charts produces its own palette, keep one palette per post.
 - Read the caption together with the axes: a caption repeating an axis title should lose those

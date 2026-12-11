@@ -49,11 +49,20 @@ page, a meta line, a question for a title, and prose carrying the results.
   for it. The explanation goes in ordinary paragraphs before or after the core, never between
   its paragraphs. The full rule is in
   [references/writing.md](references/writing.md), "Section layout".
+- **A section shows its setup before it asks.** Directly above `**Question.**` sits the section's
+  **setup figure**: the decisions the setup made, one numbered panel per decision, each zooming
+  into the one before: which items are compared and what put them in their groups, what differs
+  between the conditions, when in a run the measurement is taken, and where exactly. One
+  sentence above it says how to read it. It holds what went in, never what came out, and the
+  three paragraphs after the Question still state the same facts in words. A section whose setup
+  is an earlier section's points back to that section and draws nothing; a setup with no
+  decision to draw needs no figure. See step 4 and
+  [references/figures.md](references/figures.md), "The setup figure".
 - Paragraphs, not bullets, and **no tables**. Each step's key result sits in **one** figure: a
   chart, a diagram or a ranked list, with axes a newcomer can read, the values printed on the
   marks, and a caption that says what to see. Anything that would have been a table is drawn
   (the shared figures.md says how); two or three numbers go in the sentence. The text
-  explaining a result comes before its figure. Many sections need no figure.
+  explaining a result comes before its figure. Many sections need no result figure.
 - Unfinished work: `status: unfinished`, and a short closing teaser rather than a result. The page
   shows an amber `unfinished` label and, to the author alone, a **review tick**: a box under the
   label that reads "I have reviewed this post: mark it finished". Once the author approves the
@@ -115,7 +124,8 @@ following [references/writing.md](references/writing.md). Read it now, in full.
 
 Done when every numbered section that reports a run has its labelled core (a Question, then
 Dataset, Model and Evaluation as far as each applies) with the explanation outside it and the
-question answered in the first sentence after it, every number in the drafts
+question answered in the first sentence after it, each such section is marked as needing a
+setup figure or names the earlier section whose setup it shares, every number in the drafts
 traces to a source, no file path or internal name remains in
 published text, every reference was checked against a real source, and each place where only the
 author knows the reasoning has a `<!-- YOUR THINKING -->` prompt.
@@ -140,6 +150,16 @@ section. The idea map opens the post on the series; the work history closes it o
 taken in this post. It is one connected diagram that says, for each task, why it was done, what
 it found, and why that finding prompted the follow-up work.
 
+Third, a **setup figure** for each numbered section whose setup is its own, drawn with
+`scripts/setupfig.py` and placed directly above the section's `**Question.**`. A setup is a
+list of decisions, and the figure draws them so the reader has a picture of what is compared
+before reading what was asked: a `flow` panel for which items are compared (from everything
+that was run down to the groups, every count shown and every dropped item accounted for), a
+`grid` for what differs between the conditions, a `timeline` for when in a run the measurement
+is taken, and a `strip` for where exactly. Use only the panels the section has a decision for,
+widest first. Every count and choice in it comes from the record and agrees with the section's
+Dataset, Model and Evaluation paragraphs.
+
 Then the result figures: built-in chart blocks first, then lieflat-charts, excalidraw-diagram or
 answer-me-with-html.
 
@@ -147,6 +167,10 @@ Done when each post opens on an idea map whose shape shows how the post follows 
 ones, with no sentence a mark could replace, whose question the sections answer and whose
 refuting conditions and credence came from the record or the author, each post closes on a work
 history whose tasks match its sections and whose reasons came from the record or the author,
+each section with a setup of its own has a setup figure above its Question that shows every
+decision of that setup with counts that add up, holds no result, and passes its own cold read
+(from the figure alone: what is compared with what, how many of each, and when and where it is
+measured),
 each figure makes
 one point, carries no title or source text, has a caption saying what to see, and matches the
 numbers in the text, each data chart passes the cold read in the shared figures.md, and the text explaining each result
@@ -192,6 +216,15 @@ question the project's record registers for that experiment. Where neither says 
 Then check that the first paragraph after the core opens on the answer, and move the answering
 sentence up when it sits lower. The reply lists, for each section, the question and where its
 wording came from, so the author can correct any that is not what they were asking.
+
+A section of an unfinished post that reports a run with a setup of its own and has no setup
+figure gets one on the next rebuild, above its `**Question.**`. It is drawn from the section's
+own Dataset, Model and Evaluation paragraphs and the record, and adds no fact: a count the
+record does not give is asked for, never estimated. The reply lists each section that gained a
+figure and each one left without, with the reason (it shares an earlier section's setup, or its
+setup has no decision to draw). A finished post gets setup figures only when the author asks.
+When the author asks for a plot "to explain the setup" of a section, this is the figure they
+mean.
 
 A post that still holds a table gets a figure in its place on the next rebuild, as the shared
 figures.md describes; the build flags each table it finds. A post that still opens on a radial question map (a centre question with one-word branches) gets
@@ -239,6 +272,19 @@ call to decide.
 
 <!--
 CHANGE LOG
+v17 2026-12-11: setup figure. A numbered section that reports a run with a setup of its own
+  shows that setup as a figure directly above **Question.**: one numbered panel per decision
+  (which items are compared, what differs between the conditions, when in a run it is measured,
+  where exactly), drawn from a TOML spec by the new scripts/setupfig.py (panels flow, grid,
+  timeline, strip; it warns when counts do not add up, a grouping has no stated rule, or a panel
+  marks nothing). "The post" bullet; step 3 and step 4 done-criteria; step 6 adds it to
+  unfinished posts; figures.md "The setup figure"; writing.md "Section layout"; AUTHOR_GUIDE.md;
+  the init skeleton. The author, on part 9 of the metacognition series, asked for "Better
+  visually explanation of experimental setup before the Question point paragraph", and pointed
+  at that post's section 9 figure, which "visualises the decisions": "Follow this pattern and
+  make it generic." That figure had been made on the prompt "Add a plot to explain the section 9
+  setup, to understand the episodes considered, reading positions, etc." setupfig.py redraws it
+  from a spec of about 50 lines.
 v16 2026-12-11: the labelled core opens on **Question.**: one plain sentence saying what the
   section sets out to find, never dropped, with its answer opening the first paragraph after the
   core (writing.md "Section layout"; step 3 done-criteria; step 6 adds it to an older post from
@@ -296,4 +342,6 @@ v3 2026-10-30: readout rules and cold read replace "no axis titles"; ylabel/xlab
 v2 2026-10-27: question map (mindmap.py) as each post's opening figure, abstraction ladder,
   minimal-figure limits; taken from the metacognition-drift series maps the author liked.
 Outstanding minor issues: ideamap.py takes lanes from the spec, it does not untangle crossings itself; text widths are estimated.
+  setupfig.py places a flow's groups in one row per branch and does not nest a second split; a setup that needs a panel
+  outside its four kinds is drawn by hand in the same style.
 -->

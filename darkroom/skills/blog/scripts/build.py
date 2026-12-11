@@ -454,7 +454,9 @@ Why this question, in a few paragraphs. No date in this heading.
 
 ## 1. First thing tried (6–7 Sep 2026)
 
-Why this step was taken.
+Why this step was taken. Then, when this section's setup is its own, one sentence saying how
+to read the setup figure and the figure itself: which items are compared, what differs between
+the conditions, when and where it is measured. See AUTHOR_GUIDE.md, "Figures".
 
 **Question.** What this section sets out to find, as one plain question.
 

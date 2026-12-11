@@ -41,6 +41,18 @@ therefore keeps its facts in the same places, under the same words.
   the step was taken, what the result means, what it led to) is ordinary unlabelled paragraphs
   before the core, after it, or both. The result figure follows the text that explains it, as
   before.
+- **The setup is shown before the question is asked.** When the section's setup is its own, its
+  setup figure sits directly above `**Question.**`, with nothing between the two, so the
+  question's terms ("the episodes that used the metadata", "the last token") already have a
+  picture when the reader meets them. The order of a section is then: why the step was taken;
+  one sentence saying how to read the setup figure, naming its panels in order ("The diagram
+  shows the setup in three steps: which episodes are compared, at which two moments of an
+  episode the lens is read, and at which tokens of the conversation."); the setup figure; the
+  core; the answer; the result figure. What the figure draws and when a section needs none is
+  in figures.md, "The setup figure".
+- **The figure does not replace the paragraphs.** Dataset, Model and Evaluation still state in
+  words everything the setup figure draws, because the author finds a fact by its label. The
+  figure and the paragraphs give the same counts and the same names for the same things.
 - **The question is answered.** The first paragraph after the core opens on the answer to the
   section's Question, in a sentence that could stand as a reply to it: yes, no, how much, or
   "not settled, because". The Evaluation paragraph gives the numbers; this sentence says what
