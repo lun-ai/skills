@@ -232,6 +232,8 @@ v15 2026-12-11: review tick. Every unfinished post's page shows its owner a box,
   ticks before any build (`build.py review`, step 6, publishing.md "The review tick") and treats
   a matching tick as the author's approval. The author: "it would be easier to allow a finished
   review tick/button on the claude.ai blog post", to "make reviewing and manual approval easier".
+  First used on parts 5-8 of the metacognition series; the author's tick on part 8 was saved from
+  the page and read back the same day.
 v14 2026-12-09: each numbered section has a labelled core: one paragraph each for **Dataset.**,
   **Model.** (or **Model and training.**) and **Evaluation.**, where relevant, with the
   explanation before or after (writing.md "Section layout"; step 3 done-criteria; step 6 regroups
@@ -273,7 +275,5 @@ v3 2026-10-30: readout rules and cold read replace "no axis titles"; ylabel/xlab
   Explaining text goes above its figure, made explicit at the author's request.
 v2 2026-10-27: question map (mindmap.py) as each post's opening figure, abstraction ladder,
   minimal-figure limits; taken from the metacognition-drift series maps the author liked.
-Outstanding minor issues: the review tick's page script was first tried on part 8 of the
-  metacognition series on 2026-12-11; the read from Claude's side was checked, the box itself
-  had not yet been seen in a browser. ideamap.py takes lanes from the spec, it does not untangle crossings itself; text widths are estimated.
+Outstanding minor issues: ideamap.py takes lanes from the spec, it does not untangle crossings itself; text widths are estimated.
 -->
