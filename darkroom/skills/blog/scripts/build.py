@@ -454,7 +454,9 @@ Why this question, in a few paragraphs. No date in this heading.
 
 ## 1. First thing tried (6–7 Sep 2026)
 
-What was set out to test, and why.
+Why this step was taken.
+
+**Question.** What this section sets out to find, as one plain question.
 
 **Dataset.** What the data was: source, size, split.
 
@@ -462,7 +464,7 @@ What was set out to test, and why.
 
 **Evaluation.** How it was scored, and the numbers.
 
-What the result means and what it led to. At most one figure for the key result, after the
+The answer to the question, in one sentence, then what the result means and what it led to. At most one figure for the key result, after the
 text that explains it; no tables. See AUTHOR_GUIDE.md.
 
 ## References

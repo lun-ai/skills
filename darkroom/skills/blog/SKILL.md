@@ -40,11 +40,14 @@ page, a meta line, a question for a title, and prose carrying the results.
   the work happened, **each with its dates in the heading**:
   `## 4. Steering the model's internal state (6–12 Sep 2026)`.
 - **Each numbered section has a labelled core**, so the author can go straight to a fact and
-  comment on it: up to three paragraphs, in this order, each opening on its label in bold,
-  `**Dataset.**`, `**Model.**` (`**Model and training.**` when something was trained) and
-  `**Evaluation.**`. One point per paragraph, the three together, a label dropped only when the
-  section has nothing for it. The explanation goes in ordinary paragraphs before or after the
-  core, never between its paragraphs. The full rule is in
+  comment on it: up to four paragraphs, in this order, each opening on its label in bold,
+  `**Question.**`, `**Dataset.**`, `**Model.**` (`**Model and training.**` when something was
+  trained) and `**Evaluation.**`. The Question says in one plain sentence what the section sets
+  out to find, so the three after it have something to be read against; it is never dropped,
+  and the first paragraph after the core opens on its answer. One point per paragraph, the
+  paragraphs together, one of the other three labels dropped only when the section has nothing
+  for it. The explanation goes in ordinary paragraphs before or after the core, never between
+  its paragraphs. The full rule is in
   [references/writing.md](references/writing.md), "Section layout".
 - Paragraphs, not bullets, and **no tables**. Each step's key result sits in **one** figure: a
   chart, a diagram or a ranked list, with axes a newcomer can read, the values printed on the
@@ -110,8 +113,9 @@ conditions and credence are recorded.
 Run `build.py init <series> --series "Series name" --parts N`. Write each post in the shape above,
 following [references/writing.md](references/writing.md). Read it now, in full.
 
-Done when every numbered section that reports a run has its labelled core (Dataset, Model,
-Evaluation, as far as each applies) with the explanation outside it, every number in the drafts
+Done when every numbered section that reports a run has its labelled core (a Question, then
+Dataset, Model and Evaluation as far as each applies) with the explanation outside it and the
+question answered in the first sentence after it, every number in the drafts
 traces to a source, no file path or internal name remains in
 published text, every reference was checked against a real source, and each place where only the
 author knows the reasoning has a `<!-- YOUR THINKING -->` prompt.
@@ -180,6 +184,15 @@ a regrouping, not a rewrite: no sentence is added, dropped or reworded beyond th
 reply lists each section that was regrouped. A label with nothing in the section's text to fill
 it is left out and named in the reply, never filled from memory.
 
+A section that has the other labels and no `**Question.**` gets one on the next rebuild. This
+is the one label that may need a new sentence. Take it from the section's own lead-in where
+that already says what was being asked, moving the sentence under the label, or from the
+question the project's record registers for that experiment. Where neither says it, leave the
+`<!-- YOUR THINKING -->` prompt writing.md gives; never write a question back from the result.
+Then check that the first paragraph after the core opens on the answer, and move the answering
+sentence up when it sits lower. The reply lists, for each section, the question and where its
+wording came from, so the author can correct any that is not what they were asking.
+
 A post that still holds a table gets a figure in its place on the next rebuild, as the shared
 figures.md describes; the build flags each table it finds. A post that still opens on a radial question map (a centre question with one-word branches) gets
 an idea map in its place on the next rebuild, as step 4 describes. A post with no work history
@@ -226,6 +239,13 @@ call to decide.
 
 <!--
 CHANGE LOG
+v16 2026-12-11: the labelled core opens on **Question.**: one plain sentence saying what the
+  section sets out to find, never dropped, with its answer opening the first paragraph after the
+  core (writing.md "Section layout"; step 3 done-criteria; step 6 adds it to an older post from
+  the section's lead-in or the record, never from the result; AUTHOR_GUIDE.md; the init
+  skeleton). The author, on part 9 of the metacognition series: "Examples like section 5 is not
+  understandable. Current structure has model, dataset, evaluation. Add a question section".
+  That section listed its data, models and counts without saying what it was asking.
 v15 2026-12-11: review tick. Every unfinished post's page shows its owner a box, "I have reviewed
   this post: mark it finished" (assets/review_tick.html, one self-contained block placed by build.py review_box under the banner of any template; the build fails an unfinished post without it); ticking it saves one record
   in the page's database with the post's build id (build.py build_id), and Claude reads the

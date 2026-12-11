@@ -20,8 +20,13 @@ Read before drafting and before every edit pass. Every rule here was a correctio
 The author reviews a post by going to one fact and commenting on it. Each numbered section
 therefore keeps its facts in the same places, under the same words.
 
-- **A labelled core.** A numbered section that reports a run holds its facts in up to three
+- **A labelled core.** A numbered section that reports a run holds its facts in up to four
   paragraphs, in this order, each opening on its label in bold with a full stop:
+  - `**Question.**` What this section sets out to find, as one plain question, with a second
+    sentence only when the question needs it: what is compared with what, or what each answer
+    would look like. A reader who opens the post at this section can follow it, so it names its
+    things in full ("the field that records the visit", not "the leak" or "the measure") and
+    leans on no earlier section. It asks; it holds no result and no number that came out.
   - `**Dataset.**` What the data was: where it came from, how many items, how it was split or
     filtered.
   - `**Model.**` Which model or models, and everything set on them: prompts, tools, budgets,
@@ -30,26 +35,38 @@ therefore keeps its facts in the same places, under the same words.
   - `**Evaluation.**` How it was scored (metric, judge, baseline, number of runs) and the
     numbers that came out.
 - **One point per paragraph, one paragraph per point.** A fact about the data is in the Dataset
-  paragraph and nowhere else in the section; the same for the other two. The labels are these
+  paragraph and nowhere else in the section; the same for the others. The labels are these
   exact words in every post, so the author can find one by eye or by search.
-- **The three paragraphs sit together.** Nothing comes between them. The explanation (why the
-  step was taken, what the result means, what it led to) is ordinary unlabelled paragraphs
+- **The paragraphs of the core sit together.** Nothing comes between them. The explanation (why
+  the step was taken, what the result means, what it led to) is ordinary unlabelled paragraphs
   before the core, after it, or both. The result figure follows the text that explains it, as
   before.
-- **Only where relevant.** Drop a label the section has nothing for: a section with no model has
-  no Model paragraph. When a point is unchanged from an earlier section, keep the label and say
+- **The question is answered.** The first paragraph after the core opens on the answer to the
+  section's Question, in a sentence that could stand as a reply to it: yes, no, how much, or
+  "not settled, because". The Evaluation paragraph gives the numbers; this sentence says what
+  they answer. A section whose text never returns to its question is not understandable, however
+  complete its numbers are.
+- **The Question is never dropped.** Every section that reports a run asked something, so it
+  always has a Question paragraph, and one question only: a section that asks two things is two
+  sections. Take the wording from the record (the experiment's registered question, the plan,
+  the section's own lead-in sentence) or from the author. Where the record does not say what was
+  being asked, leave a `<!-- YOUR THINKING: what was this step asking? -->` prompt in its place
+  and say so in the reply; a question is a reason, and it is never made up to fit the result.
+- **Only where relevant**, for the other three. Drop a label the section has nothing for: a
+  section with no model has no Model paragraph. When a point is unchanged from an earlier section, keep the label and say
   so in one sentence ("**Dataset.** The same hard set as section 2."), so the place is never
   empty. Sections that report no run (the opening, `## How the work unfolded`, a teaser, the
   references) carry no labels.
-- A labelled paragraph states what was used and what was measured. A reason or an interpretation
-  does not go in it; it goes in the explanation, where the rule on sourced reasoning applies.
+- The Dataset, Model and Evaluation paragraphs state what was used and what was measured. A
+  reason or an interpretation does not go in them; it goes in the explanation, where the rule on sourced reasoning applies.
 
 ## Prose
 
 - **Paragraphs, not bullets**, for anything that explains. Around a section's labelled core
-  (above): what was set out to test before it, what the result means and what led to the next
-  step after it. Bullets only for true lists, such as enumerated traits or three named checks.
-- **Setup in the labelled paragraphs, not the heading.** Dates in headings; sets under
+  (above): why the step was taken before it, the answer to its question, what the result means
+  and what led to the next step after it. Bullets only for true lists, such as enumerated traits or three named checks.
+- **Setup in the labelled paragraphs, not the heading.** Dates in headings; what was asked under
+  **Question.**, sets under
   **Dataset.**, models and budgets under **Model.**, judges and metrics under **Evaluation.**
 - **Reasoning is sourced or asked for.** Use the reasons the record gives (plan files, decision
   notes, commit messages). Where only the author knows why, leave an unpublished

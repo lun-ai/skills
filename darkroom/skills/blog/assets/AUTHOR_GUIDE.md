@@ -28,10 +28,12 @@ posts are republished to the same links.
 
 ## Where to find things in a section
 
-Each numbered section that reports a run keeps its facts in up to three paragraphs, always in
+Each numbered section that reports a run keeps its facts in up to four paragraphs, always in
 this order and always opening on the same bold word:
 
 ```
+**Question.** What this section sets out to find, as one plain question.
+
 **Dataset.** What the data was: source, size, split.
 
 **Model.** Which model, and what was set on it. (**Model and training.** when something was trained.)
@@ -40,9 +42,11 @@ this order and always opening on the same bold word:
 ```
 
 The explanation (why the step was taken, what the result means, what it led to) is the ordinary
-paragraphs before or after those three. A label is missing only when the section has nothing for
-it. To comment on a fact, search the file for its label. Keep the labels as they are when you
-edit, so the next search still finds them.
+paragraphs before or after those four, and the first paragraph after them opens on the answer to
+the Question. Every such section has a Question; another label is missing only when the section
+has nothing for it. If a Question does not say what you were asking, rewrite it: it is yours.
+To comment on a fact, search the file for its label. Keep the labels as they are when you edit,
+so the next search still finds them.
 
 ## Charts: data lives in the markdown
 
