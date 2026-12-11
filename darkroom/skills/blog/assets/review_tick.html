@@ -1,0 +1,57 @@
+<style>
+/* The author's review tick: on unfinished posts only, and shown only to the page's owner. */
+.review{font-size:15.5px;line-height:1.55;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px 16px;margin:0 0 24px}
+.review.ticked{background:var(--pos-bg);border-color:var(--pos)}
+.review label{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.review input{width:20px;height:20px;accent-color:var(--pos);flex:none;cursor:pointer}
+.review p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+</style>
+<div class="review" id="review" data-build="{{BUILD}}" hidden><label><input type="checkbox" id="review-tick"><span>I have reviewed this post: mark it finished</span></label><p id="review-note" aria-live="polite"></p></div>
+<script>
+/* Review tick. The box is in the page only while the post is unfinished, and stays hidden unless
+   the viewer owns the page and the page's database answers. Ticking saves one record,
+   review/state = {reviewed, build, at}, which Claude reads on its next visit to the series. */
+(function () {
+  var box = document.getElementById("review");
+  if (!box || !window.claude || !window.claude.use) return;
+  var tick = document.getElementById("review-tick");
+  var note = document.getElementById("review-note");
+  var build = box.getAttribute("data-build");
+  var saved = null;
+  function day(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "an earlier day" : d.toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"});
+  }
+  function show(rec) {
+    saved = rec;
+    var on = !!(rec && rec.reviewed);
+    var same = on && rec.build === build;
+    tick.checked = same;
+    box.classList.toggle("ticked", same);
+    if (same) note.textContent = "Ticked on " + day(rec.at) + ". Claude marks this post finished the next time it works on the series. Untick to take it back.";
+    else if (on) note.textContent = "You ticked an earlier version on " + day(rec.at) + ". The post has changed since: tick again once this version is reviewed.";
+    else note.textContent = "Only you see this box. Tick it once the post is reviewed, and Claude marks it finished the next time it works on the series.";
+  }
+  Promise.all([window.claude.use("user"), window.claude.use("db")]).then(function (got) {
+    var user = got[0], db = got[1];
+    if (!user || !db) return;
+    return user.isOwner().then(function (owner) {
+      if (!owner) return;
+      var ref = db.doc("review/state");
+      return ref.get().then(function (snap) {
+        show(snap.exists ? snap.data() : null);
+        box.hidden = false;
+        tick.addEventListener("change", function () {
+          var rec = {reviewed: tick.checked, build: build, at: new Date().toISOString()};
+          var before = saved;
+          tick.disabled = true;
+          ref.set(rec).then(function () { show(rec); }, function () {
+            show(before);
+            note.textContent = "The tick could not be saved. Try again, or tell Claude the post is reviewed.";
+          }).then(function () { tick.disabled = false; });
+        });
+      });
+    });
+  }).catch(function () {});
+})();
+</script>

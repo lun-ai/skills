@@ -2,12 +2,16 @@
 
     uv run --no-project --with markdown==3.7 python build.py init <dir> --series "Name" --parts 3
     uv run --no-project --with markdown==3.7 python build.py <dir>/blog.toml
+    uv run --no-project --with markdown==3.7 python build.py review <dir>/blog.toml
 
 `init` scaffolds blog.toml, one markdown file per post, fig/ and AUTHOR_GUIDE.md.
 Building writes <dir>/site/<out>/index.html for every post and prints checks.
+`review` builds nothing: it prints each post's status, its build id and its link, to compare with
+the review tick the author may have left on the published page (SKILL.md step 6).
 The author-facing rules (what is published, chart blocks, figures) are in AUTHOR_GUIDE.md.
 """
 import argparse
+import hashlib
 import html
 import importlib.util
 import math
@@ -311,8 +315,27 @@ def series_nav(parts, current):
             + "".join(lis) + "</ol></nav>")
 
 
-def check(page, src, root, experiments="x"):
+def build_id(title, body):
+    """A short id of what a post says: its title and its rendered body. It is printed on the
+    review tick, so a tick names the version the author read. It changes when the post's published
+    text or charts change, and not when only the status, the date or the series cards do."""
+    return hashlib.sha256((title + "\n" + body).encode()).hexdigest()[:12]
+
+
+def review_box(status, bid):
+    """The author's review tick, on every post that is not finished: one self-contained block
+    (styles, box, script) from assets/review_tick.html, so it does not depend on the series'
+    template. The page shows it to its owner only, and ticking it is the author's approval of
+    this build."""
+    if status == "finished":
+        return ""
+    return (SKILL / "assets" / "review_tick.html").read_text().replace("{{BUILD}}", bid).strip()
+
+
+def check(page, src, root, experiments="x", status=""):
     problems = []
+    if status != "finished" and not ('id="review"' in page and "review/state" in page):
+        problems.append("no review tick on an unfinished post (assets/review_tick.html)")
     if not (experiments or "").strip():
         problems.append("no `experiments:` line in the header (list the experiment numbers, or `none`)")
     for pat, what in [(r"\{\{", "template placeholder"), (r"<!--", "HTML comment"),
@@ -331,12 +354,11 @@ def check(page, src, root, experiments="x"):
     return not problems
 
 
-def build(toml_path):
+def load(toml_path):
     toml_path = Path(toml_path).resolve()
     root = toml_path.parent
     cfg = tomllib.loads(toml_path.read_text())
     s = cfg["series"]
-    template = (root / s["template"]).read_text() if s.get("template") else (SKILL / "assets" / "template.html").read_text()
     custom = {}
     if (root / "charts.py").exists():
         spec = importlib.util.spec_from_file_location("charts", root / "charts.py")
@@ -348,10 +370,25 @@ def build(toml_path):
         meta, text = front_matter((root / post["source"]).read_text())
         title, md_text = split_sections(text)
         loaded.append((post, meta, title, md_text))
+    return root, s, custom, loaded
+
+
+def review(toml_path):
+    """Print, for every post, what a review tick is compared with. Nothing is written."""
+    root, _, custom, loaded = load(toml_path)
+    for k, (post, meta, title, md_text) in enumerate(loaded, 1):
+        bid = build_id(title, render(md_text, root, custom))
+        print(f"part {k}  status={meta.get('status', '') or '-'}  build={bid}  {post.get('url', '') or '(not published)'}")
+
+
+def build(toml_path):
+    root, s, custom, loaded = load(toml_path)
+    template = (root / s["template"]).read_text() if s.get("template") else (SKILL / "assets" / "template.html").read_text()
     parts = [(t, p.get("url", ""), m.get("status", ""), m.get("experiments", "")) for p, m, t, _ in loaded]
     ok = True
     for k, (post, meta, title, md_text) in enumerate(loaded, 1):
         body = render(md_text, root, custom)
+        bid = build_id(title, body)
         name = s.get("name", "")
         series_line = "" if not name or name.strip() == title.strip() else \
             f'<p class="series-line">Part of the series: {html.escape(name)}</p>'
@@ -374,10 +411,14 @@ def build(toml_path):
         if exp_label(meta.get("experiments")):
             meta_bits.append(f"<span>{exp_label(meta.get('experiments'))}</span>")
         meta_bits.append(f"<span>{built}</span>")
+        tick = review_box(meta.get("status"), bid)
+        if "{{REVIEW}}" not in template:  # a series template written before the tick: keep it under the banner
+            banner, tick = banner + "\n" + tick, ""
         page = (template.replace("{{TITLE}}", html.escape(title))
                 .replace("{{META}}", "".join(meta_bits))
                 .replace("{{SERIESLINE}}", series_line if len(loaded) > 1 else "")
                 .replace("{{BANNER}}", banner)
+                .replace("{{REVIEW}}", tick)
                 .replace("{{TOC}}", toc(body))
                 .replace("{{BODY}}", body)
                 .replace("{{SERIESNAV}}", series_nav(parts, k))
@@ -385,8 +426,8 @@ def build(toml_path):
         out = root / "site" / post["out"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
-        print(f"wrote {out.relative_to(root)} ({len(page) // 1024} KB)")
-        ok &= check(page, post["source"], root, meta.get("experiments", ""))
+        print(f"wrote {out.relative_to(root)} ({len(page) // 1024} KB, build {bid})")
+        ok &= check(page, post["source"], root, meta.get("experiments", ""), meta.get("status", ""))
     return ok
 
 
@@ -456,6 +497,8 @@ if __name__ == "__main__":
         ap.add_argument("--parts", type=int, default=1)
         a = ap.parse_args()
         init(a.dir, a.series, a.parts)
+    elif len(sys.argv) == 3 and sys.argv[1] == "review":
+        review(sys.argv[2])
     elif len(sys.argv) == 2:
         sys.exit(0 if build(sys.argv[1]) else 1)
     else:

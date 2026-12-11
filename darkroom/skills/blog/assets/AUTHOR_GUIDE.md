@@ -12,8 +12,11 @@ posts are republished to the same links.
 - `experiments: E004, E005` in the header lists the experiment numbers this part reports (`none` if it
   reports no run). They are printed beside the part number in the meta line and in the series list at
   the bottom of every post, so a reader can tell which part covers which experiment.
-  amber work-in-progress label. When you tell Claude a post is approved, it sets `status: finished`
-  and the label turns green; `date` sets the date in the line above the title.
+  amber work-in-progress label and, for you alone, a box under it on the published page: "I have
+  reviewed this post: mark it finished". Tick it when you have read the post and are happy with it,
+  or tell Claude the post is approved; either way Claude sets `status: finished` the next time it
+  works on the series, the label turns green and the box goes away. If the post changes after your
+  tick, the box clears and asks you to tick again; `date` sets the date in the line above the title.
 - Everything between the title and the first `##` heading is working notes: not published.
 - `## Important notes …` and `## Open points …` sections are not published. Put requests for the
   next build there.

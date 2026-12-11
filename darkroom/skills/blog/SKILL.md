@@ -5,7 +5,7 @@ description: >
   results into a blog post or a series of linked posts that the author keeps editing in
   markdown, each opening on an idea map and closing on a work history. Use when the user wants
   to turn research or engineering work into a blog, write up what they tried, says "rebuild" on
-  an existing darkroom series, or approves a post.
+  an existing darkroom series, or approves a post, in words or with the review tick on the page.
 ---
 
 # Darkroom: blog
@@ -52,8 +52,10 @@ page, a meta line, a question for a title, and prose carrying the results.
   (the shared figures.md says how); two or three numbers go in the sentence. The text
   explaining a result comes before its figure. Many sections need no figure.
 - Unfinished work: `status: unfinished`, and a short closing teaser rather than a result. The page
-  shows an amber `unfinished` label. Once the author approves the post it is `status: finished`
-  and the label is green (see "When the author approves a post" under step 6).
+  shows an amber `unfinished` label and, to the author alone, a **review tick**: a box under the
+  label that reads "I have reviewed this post: mark it finished". Once the author approves the
+  post, by ticking the box or in words, it is `status: finished`, the label is green and the box
+  is gone (see "When the author approves a post" under step 6).
 - A closing section, `## How the work unfolded`, that holds the post's **work history** (see
   step 4) under one short paragraph saying how to read it. It comes after the last numbered
   section and before any teaser and the references. Every post has one.
@@ -150,12 +152,22 @@ figure sits above it.
 
 Build. Every post must report `ok`. Publish and link the posts as
 [references/publishing.md](references/publishing.md) describes, and record the links in
-`blog.toml` and in memory.
+`blog.toml` and in memory. Switch on the review tick of every post that is not finished
+(publishing.md, "The review tick"), and tell the author it is there: they review on the page and
+tick the box, with no message to write.
 
-Done when every post is published, the series cards link to each other, and the author has every
-link.
+Done when every post is published, the series cards link to each other, every unfinished post's
+page answers a read of its review tick, and the author has every link.
 
 ## 6. Dodge and burn
+
+**Read the review ticks first**, every time you come back to a series: on "rebuild", on "check
+the reviews", and before any build or republish. Run `build.py review <series>/blog.toml` for
+each post's status and build id, then read the tick of every post that is not finished, as
+[references/publishing.md](references/publishing.md), "The review tick", describes. A tick whose
+build id matches is the author's approval: run "When the author approves a post" below for that
+post before anything else, because a rebuild after an edit changes the build id and the tick
+would no longer name what is on the page. Say in your reply which posts were ticked.
 
 The author edits the markdown and says "rebuild". Run the edit loop in
 [references/publishing.md](references/publishing.md): commit the author's edits on their own,
@@ -177,9 +189,12 @@ its node's status in every later post's map and the credence are checked too.
 Done when the author's commit and yours are separate, every changed number was checked, and every
 change you made is listed in your reply.
 
-**When the author approves a post.** Approval is the trigger, and it needs no further question:
-the author says a post is approved, reviewed, finished or good to go ("part 3 is approved",
-"parts 1-4 are reviewed and finished", "looks good, done"). Then, in the same turn:
+**When the author approves a post.** Approval is the trigger, and it needs no further question.
+It comes in two forms, and each is enough on its own. The author says a post is approved,
+reviewed, finished or good to go ("part 3 is approved", "parts 1-4 are reviewed and finished",
+"looks good, done"). Or the author ticks the review box on the post's page, and the tick names
+the build that the current source gives. Only the page's owner can tick it, so a tick is the
+author's act; never write the tick's record yourself. Then, in the same turn:
 
 1. Set `status: finished` in the header of each approved post, and only those. Never set it on
    your own judgment, and never on a post the author has not named or plainly included.
@@ -189,6 +204,13 @@ the author says a post is approved, reviewed, finished or good to go ("part 3 is
    branch is not the default one. A finished mark left on an unmerged side branch is lost to every
    later session: the next build from the default branch prints `unfinished` again.
 5. Record the approval, with its date and the author's words, in `retrospective.md` and in memory.
+   For a tick, record "review tick" and the tick's own date and build id in place of the words.
+
+A tick that names another build is not an approval: the post changed after the author read it.
+Leave the status as it is and tell the author which post, when they ticked and that it changed
+since; the page already asks them to tick again. A tick the author has taken back
+(`reviewed: false`) on a post that was marked finished from that tick is the author reopening
+it: set `status: unfinished`, rebuild, republish every post and record it.
 
 Before any build, compare each post's `status` with what memory and the retrospective record. If
 the record says a post was approved and its header says otherwise, the source is stale: find the
@@ -204,6 +226,12 @@ call to decide.
 
 <!--
 CHANGE LOG
+v15 2026-12-11: review tick. Every unfinished post's page shows its owner a box, "I have reviewed
+  this post: mark it finished" (assets/review_tick.html, one self-contained block placed by build.py review_box under the banner of any template; the build fails an unfinished post without it); ticking it saves one record
+  in the page's database with the post's build id (build.py build_id), and Claude reads the
+  ticks before any build (`build.py review`, step 6, publishing.md "The review tick") and treats
+  a matching tick as the author's approval. The author: "it would be easier to allow a finished
+  review tick/button on the claude.ai blog post", to "make reviewing and manual approval easier".
 v14 2026-12-09: each numbered section has a labelled core: one paragraph each for **Dataset.**,
   **Model.** (or **Model and training.**) and **Evaluation.**, where relevant, with the
   explanation before or after (writing.md "Section layout"; step 3 done-criteria; step 6 regroups
@@ -245,5 +273,7 @@ v3 2026-10-30: readout rules and cold read replace "no axis titles"; ylabel/xlab
   Explaining text goes above its figure, made explicit at the author's request.
 v2 2026-10-27: question map (mindmap.py) as each post's opening figure, abstraction ladder,
   minimal-figure limits; taken from the metacognition-drift series maps the author liked.
-Outstanding minor issues: ideamap.py takes lanes from the spec, it does not untangle crossings itself; text widths are estimated.
+Outstanding minor issues: the review tick's page script was first tried on part 8 of the
+  metacognition series on 2026-12-11; the read from Claude's side was checked, the box itself
+  had not yet been seen in a browser. ideamap.py takes lanes from the spec, it does not untangle crossings itself; text widths are estimated.
 -->

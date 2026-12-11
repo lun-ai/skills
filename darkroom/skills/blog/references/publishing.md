@@ -12,8 +12,51 @@
   one shows every part's title and experiment numbers in its series cards.
 - Record the links and the series folder in memory, so a later session can resume.
 
+## The review tick
+
+The tick is one self-contained block, `assets/review_tick.html` (styles, box and script), which
+the build places under the banner whatever template the series uses; the build fails an
+unfinished post without it. Every post that is not `status: finished` is built with a box under its label, "I have reviewed
+this post: mark it finished". The page shows it only to its owner, so readers of a shared post
+never see it. Ticking it saves one record in the page's own database, at `review/state`:
+`{reviewed: true, build: "<build id>", at: "<time>"}`. The build id is a short hash of the post's
+title and rendered body, so a tick names the version the author read. It does not change when
+only the status, the date or the series cards change.
+
+Switching it on, once per post, with the artifact tools:
+
+1. `read_declaration` on the page, then `declare_capabilities` with the page's whole declaration
+   plus `"db": {"rules": [{"path": "review", "read": "owner", "write": "owner"}]}`. The rule keeps
+   the record readable and writable by the owner alone. On a new page, publish first and declare
+   after; on a page that is already live, declare first and then publish the page that holds the
+   box.
+2. Publish the built page. On an older live page that carries another tool's wrapper, add the
+   tick with one `edit_version` insertion instead: the whole block from `<style>` to `</script>`
+   that follows the banner in the built `site/<part>/index.html`, placed after the banner's
+   closing `</div>` on the live page.
+3. Read the tick once (`db_get`, path `review/state`). `exists: false` means the page answers and
+   nothing is ticked yet.
+
+A page that uses the database gets no automatic preview picture on its card in the author's
+artifact gallery or in link previews (the platform takes no screenshot of such a page); say so
+once, in those words. The author can set a picture from the page's Share menu.
+A finished post needs no box and no database: its page is built without the box.
+
+Reading the ticks, before any build:
+
+1. `build.py review <series>/blog.toml` prints each post's status, build id and link. It writes
+   nothing.
+2. For each post that is not finished, `db_get` with the page's slug and path `review/state`.
+3. `reviewed: true` and the same build id: the author approved this post. Run "When the author
+   approves a post" in SKILL.md. `reviewed: true` and another build id: not an approval; tell the
+   author the post changed after their tick. `exists: false` or `reviewed: false`: no review yet.
+   A refusal that says the page declares no database: the page predates the tick, so switch it on.
+
+Never write `review/state` yourself: the record stands for the author's own act.
+
 ## The edit loop: dodge and burn
 
+0. Read the review ticks (above) and act on any approval before changing a file.
 1. `git status` and `git diff` the post files. Commit the author's edits **on their own** before
    touching anything ("Blog part 2: user edits").
 2. Read the diff. Check every changed number and every new factual claim against its source. Report

@@ -10,8 +10,8 @@ Read before drafting and before every edit pass. Every rule here was a correctio
   progress record: `## 4. Steering the model's internal state (6–12 Sep 2026)`.
 - **The author's narrative wins.** If the author states the story ("first I saw X, so I tried Y"),
   restructure to it. Do not impose a thesis they did not choose.
-- A post the author has approved is marked `status: finished`, at once and without asking (SKILL.md
-  step 6); nothing else sets that status.
+- A post the author has approved, in words or with the review tick on its page, is marked
+  `status: finished`, at once and without asking (SKILL.md step 6); nothing else sets that status.
 - Unfinished work is marked `status: unfinished`, not padded into a result. A preliminary result
   appears as a teaser: what was built, the numbers, and why it is not a result yet.
 
