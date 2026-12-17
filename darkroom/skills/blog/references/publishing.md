@@ -23,6 +23,12 @@ never see it. Ticking it saves one record in the page's own database, at `review
 title and rendered body, so a tick names the version the author read. It does not change when
 only the status, the date or the series cards change.
 
+A tick that names the live build also turns that page's own label and its own series card to
+`finished` at once, and unticking turns them back. This happens in the owner's view only: the
+stored page, the cards on the other posts and the source's `status` change when Claude acts on
+the tick (below). So a page that looks finished to the author is not proof that the approval was
+carried through; read the tick and the source.
+
 Switching it on, once per post, with the artifact tools:
 
 1. `read_declaration` on the page, then `declare_capabilities` with the page's whole declaration

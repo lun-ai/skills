@@ -239,6 +239,10 @@ call to decide.
 
 <!--
 CHANGE LOG
+v17 2026-12-17: a review tick turns the page's own label and series card to finished at once, in
+  the owner's view only (assets/review_tick.html; publishing.md "The review tick"). Carrying the
+  approval through the series is unchanged. The author asked for the tick to update the
+  "finished" label by itself. Tested in headless Chromium on part 13 of the metacognition series.
 v16 2026-12-11: the labelled core opens on **Question.**: one plain sentence saying what the
   section sets out to find, never dropped, with its answer opening the first paragraph after the
   core (writing.md "Section layout"; step 3 done-criteria; step 6 adds it to an older post from
