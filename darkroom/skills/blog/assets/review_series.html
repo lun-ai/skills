@@ -1,0 +1,54 @@
+<style>
+/* The series' review ledger: shown under the series cards, to the page's owner only. */
+.review-ledger{margin-top:16px}
+.review-ledger a{font-size:14px;color:var(--muted)}
+</style>
+<div class="review-ledger" id="review-ledger" data-ledger="{{LEDGER}}" data-part="{{PART}}" title="Review ticks across the series" hidden><a href="{{LEDGER}}">Review ticks across the series</a></div>
+<script>
+/* Carries review ticks across the series. A post's tick is saved in that post's own database,
+   which the other posts cannot read. So every post of a series with an unfinished part shows the
+   series' review ledger (one more page, with one database) to the owner: this post hands the
+   ledger its own tick, and the ledger answers with every post's tick. A card whose tick names
+   that post's live build then reads "finished" here too. In the owner's view only: the stored
+   pages and the source change when Claude acts on the tick. */
+(function () {
+  var el = document.getElementById("review-ledger");
+  if (!el || !window.claude || !window.claude.use) return;
+  var link = el.getAttribute("data-ledger"), part = Number(el.getAttribute("data-part"));
+  var known = window.darkroomReview || null;  // this post's own tick, once the tick script has read it
+  var handle = null;
+  function call() {
+    var input = {part: part};
+    if (known) input.rec = known.rec;
+    return {server: "Artifacts", tool: "render_artifact", input: {slug: link, input: input}, theme: "light"};
+  }
+  function cards(ticks) {
+    var lis = document.querySelectorAll("nav.series li[data-build]");
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i], tag = li.querySelector(".tag");
+      if (!tag || li.hasAttribute("aria-current")) continue;  // this post's own card follows its own tick
+      var rec = ticks[li.getAttribute("data-part")];
+      var done = !!(rec && rec.reviewed === true && rec.build === li.getAttribute("data-build"));
+      tag.className = done ? "tag positive" : "tag preliminary";
+      tag.textContent = done ? "finished" : "unfinished";
+    }
+  }
+  document.addEventListener("darkroom:review", function (e) {
+    known = {rec: e.detail ? e.detail.rec : null};
+    if (handle) handle.update(call());
+  });
+  Promise.all([window.claude.use("user"), window.claude.use("embed")]).then(function (got) {
+    var user = got[0], embed = got[1];
+    if (!user || !embed || !embed.render) return;
+    return user.isOwner().then(function (owner) {
+      if (!owner) return;
+      el.hidden = false;
+      return embed.render(el, call()).then(function (h) {
+        handle = h;
+        h.onMessage(function (m) { if (m && m.ticks && typeof m.ticks === "object") cards(m.ticks); });
+        h.update(call());  // asks the ledger to answer again, now that someone listens
+      });
+    });
+  }).catch(function () { el.hidden = true; });
+})();
+</script>

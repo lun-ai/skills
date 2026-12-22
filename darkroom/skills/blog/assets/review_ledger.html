@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review ledger: {{SERIES}}</title>
+<meta name="claude:search" content="The review ledger of a blog series: a small page that keeps one record per post saying whether the author has ticked that post as reviewed. Each post of the series shows it to the author under the series cards, as a short list of the ticked parts and their dates. Also called a review checklist or sign-off list.">
+<style>
+/* One light theme, the posts' own paper and ink, because the posts are light only. */
+:root{color-scheme:light}
+body{margin:0;background:#fffdf9;color:#1e1d1a;font:14.5px/1.5 "Source Sans 3","Helvetica Neue",Arial,sans-serif}
+#box{padding:10px 16px}
+#head{font-weight:600}
+#sub{color:#6a665d;font-size:13.5px}
+ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
+li{background:#e5ecdd;color:#3f6b3a;border-radius:4px;padding:2px 8px;font-size:13.5px}
+</style></head><body>
+<div id="box"><div id="head">Review ticks across the series</div><div id="sub" aria-live="polite">Only you see this. Reading the ticks.</div><ul id="rows"></ul></div>
+<script type="module">
+/* Review ledger of one series. Each post keeps its own tick in its own database, which no other
+   post can read, so every post shows this page to the author and hands it its tick. The ledger
+   keeps a copy of each tick at ticks/<part> = {reviewed, build, at} and sends all of them back,
+   and each post turns its series cards to "finished" from that. The copies are for display, in
+   the owner's view only: the record Claude acts on is still each post's own review/state. */
+const $ = (i) => document.getElementById(i);
+const use = (n) => (window.claude && window.claude.use ? window.claude.use(n) : Promise.resolve(null));
+const [embed, db, user] = await Promise.all([use("embed"), use("db"), use("user")]);
+const owner = user ? await user.isOwner().catch(() => false) : false;
+let state = null, pending = null, busy = false;
+
+function day(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? "an earlier day" : d.toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"});
+}
+function draw() {
+  const rows = $("rows");
+  rows.textContent = "";
+  const parts = Object.keys(state).filter((k) => state[k] && state[k].reviewed === true).sort((a, b) => a - b);
+  for (const k of parts) {
+    const li = document.createElement("li");
+    li.textContent = "Part " + k + " · ticked " + day(state[k].at);
+    rows.appendChild(li);
+  }
+  $("sub").textContent = parts.length
+    ? "Only you see this. A ticked part reads finished on every post, in your view, until the post changes."
+    : "Only you see this. No part is ticked yet.";
+}
+function say() {
+  if (state === null || !embed || !embed.emit) return;
+  try { embed.emit({ticks: state}); } catch (e) {}
+}
+// what a post hands over is checked before it is kept: a part number, a build id, a time
+function clean(rec) {
+  if (!rec || typeof rec !== "object") return null;
+  const build = String(rec.build || ""), at = String(rec.at || "");
+  if (!/^[0-9a-f]{6,64}$/.test(build) || at.length > 40) return null;
+  return {reviewed: rec.reviewed === true, build: build, at: at};
+}
+function same(a, b) {
+  return !!a === !!b && (!a || (a.reviewed === b.reviewed && a.build === b.build && a.at === b.at));
+}
+async function mirror() {
+  if (!pending || state === null || busy || !owner || !db) return;
+  const key = pending.key, rec = pending.rec;
+  pending = null;
+  if (same(state[key], rec)) return;
+  busy = true;
+  try {
+    if (rec) await db.doc("ticks/" + key).set(rec);
+    else await db.doc("ticks/" + key).delete();
+  } catch (e) {}
+  busy = false;
+  mirror();
+}
+function take(input) {
+  if (input && typeof input === "object" && /^[0-9]{1,3}$/.test(String(input.part)) && "rec" in input) {
+    pending = {key: String(Number(input.part)), rec: clean(input.rec)};
+    mirror();
+  }
+  say();
+}
+if (embed) {
+  try { if (embed.fit) embed.fit(true); } catch (e) {}
+  try { if (embed.input) take(embed.input()); } catch (e) {}
+  try { if (embed.onInput) embed.onInput(take); } catch (e) {}
+}
+if (db && owner) {
+  const slow = setTimeout(() => { $("sub").textContent = "Only you see this. The ticks cannot be reached yet."; }, 10000);
+  db.collection("ticks").onSnapshot((snap) => {
+    if (snap.metadata && snap.metadata.fromCache) return;
+    clearTimeout(slow);
+    const next = {};
+    for (const d of snap.docs) next[d.id] = d.data();
+    state = next;
+    draw();
+    say();
+    mirror();
+  }, () => { clearTimeout(slow); $("sub").textContent = "The ticks cannot be read in this view."; });
+} else {
+  $("sub").textContent = "The ticks of this series are shown to its author only.";
+}
+</script></body></html>

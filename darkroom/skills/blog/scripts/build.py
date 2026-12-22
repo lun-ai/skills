@@ -298,23 +298,44 @@ def exp_label(experiments):
     return "no experiment" if e.lower() == "none" else html.escape(e)
 
 
-def series_nav(parts, current):
+def series_nav(parts, current, ledger=""):
+    """The series cards. An unfinished post's card carries its part number and build id, which is
+    what a review tick is compared with, so the review ledger can turn it to finished in the
+    owner's view (review_series). `ledger` is the link of the series' review ledger."""
     if len(parts) < 2:
         return ""
     lis = []
-    for k, (title, url, status, experiments) in enumerate(parts, 1):
+    for k, (title, url, status, experiments, bid) in enumerate(parts, 1):
         badge = {"unfinished": ' <span class="tag preliminary">unfinished</span>',
                  "finished": ' <span class="tag positive">finished</span>'}.get(status, "")
         exps = exp_label(experiments)
         label = f'<span class="n">Part {k}{" · " + exps if exps else ""}</span>'
+        mark = f' data-part="{k}" data-build="{bid}"' if status == "unfinished" else ""
         if k == current:
-            lis.append(f'<li aria-current="page">{label}{html.escape(title)}{badge}</li>')
+            lis.append(f'<li aria-current="page"{mark}>{label}{html.escape(title)}{badge}</li>')
         elif url:
-            lis.append(f'<li>{label}<a href="{url}">{html.escape(title)}</a>{badge}</li>')
+            lis.append(f'<li{mark}>{label}<a href="{url}">{html.escape(title)}</a>{badge}</li>')
         else:
-            lis.append(f"<li>{label}{html.escape(title)}{badge} <em>(link after first publish)</em></li>")
+            lis.append(f"<li{mark}>{label}{html.escape(title)}{badge} <em>(link after first publish)</em></li>")
     return ('<nav class="series col" aria-label="Series"><h2>The series</h2><ol>'
-            + "".join(lis) + "</ol></nav>")
+            + "".join(lis) + "</ol>" + review_series(parts, current, ledger) + "</nav>")
+
+
+def review_series(parts, current, ledger):
+    """The block that carries review ticks across the series: on every post, finished ones too,
+    while any post is unfinished and the series has a review ledger. A tick lives in its own
+    post's database, which the other posts cannot read; this block shows the ledger to the owner
+    and takes every post's tick from it (assets/review_series.html)."""
+    if not ledger or not any(p[2] == "unfinished" for p in parts):
+        return ""
+    return ((SKILL / "assets" / "review_series.html").read_text()
+            .replace("{{LEDGER}}", html.escape(ledger, quote=True)).replace("{{PART}}", str(current)).strip())
+
+
+def review_ledger(name):
+    """The series' review ledger: one page with one database, published once per series
+    (publishing.md, "The review ledger"). It is the same for every build of the series."""
+    return (SKILL / "assets" / "review_ledger.html").read_text().replace("{{SERIES}}", html.escape(name or "blog series"))
 
 
 def build_id(title, body):
@@ -377,20 +398,26 @@ def load(toml_path):
 
 def review(toml_path):
     """Print, for every post, what a review tick is compared with. Nothing is written."""
-    root, _, custom, loaded = load(toml_path)
+    root, s, custom, loaded = load(toml_path)
     for k, (post, meta, title, md_text) in enumerate(loaded, 1):
         bid = build_id(title, render(md_text, root, custom))
         print(f"part {k}  status={meta.get('status', '') or '-'}  build={bid}  {post.get('url', '') or '(not published)'}")
+    if len(loaded) > 1:
+        print(f"review ledger  {s.get('reviews', '') or '(not published: a tick shows on its own page only)'}")
 
 
 def build(toml_path):
     root, s, custom, loaded = load(toml_path)
     template = (root / s["template"]).read_text() if s.get("template") else (SKILL / "assets" / "template.html").read_text()
-    parts = [(t, p.get("url", ""), m.get("status", ""), m.get("experiments", "")) for p, m, t, _ in loaded]
+    # every post's build id is needed before any page is written: each page's series cards carry them
+    bodies = [render(md_text, root, custom) for _, _, _, md_text in loaded]
+    parts = [(t, p.get("url", ""), m.get("status", ""), m.get("experiments", ""), build_id(t, b))
+             for (p, m, t, _), b in zip(loaded, bodies)]
+    ledger = s.get("reviews", "")
     ok = True
     for k, (post, meta, title, md_text) in enumerate(loaded, 1):
-        body = render(md_text, root, custom)
-        bid = build_id(title, body)
+        body = bodies[k - 1]
+        bid = parts[k - 1][4]
         name = s.get("name", "")
         series_line = "" if not name or name.strip() == title.strip() else \
             f'<p class="series-line">Part of the series: {html.escape(name)}</p>'
@@ -423,13 +450,21 @@ def build(toml_path):
                 .replace("{{REVIEW}}", tick)
                 .replace("{{TOC}}", toc(body))
                 .replace("{{BODY}}", body)
-                .replace("{{SERIESNAV}}", series_nav(parts, k))
+                .replace("{{SERIESNAV}}", series_nav(parts, k, ledger))
                 .replace("{{FOOTER}}", s.get("footer", "")))
         out = root / "site" / post["out"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
         print(f"wrote {out.relative_to(root)} ({len(page) // 1024} KB, build {bid})")
         ok &= check(page, post["source"], root, meta.get("experiments", ""), meta.get("status", ""))
+    if len(loaded) > 1:
+        out = root / "site" / "reviews" / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(review_ledger(s.get("name", "")))
+        print(f"wrote {out.relative_to(root)} (the series' review ledger)")
+        if not ledger and any(p[2] == "unfinished" for p in parts):
+            print("  NOTE no review ledger link in blog.toml ([series] reviews = \"…\"): a review tick shows on "
+                  "its own page only. Publish site/reviews/index.html once (publishing.md, \"The review ledger\").")
     return ok
 
 
@@ -486,6 +521,7 @@ def init(target, series, parts):
     if not cfg.exists():
         cfg.write_text(
             f'[series]\nname = "{series}"\nkind = "Research diary"\nfigures = "fig"\n'
+            'reviews = ""  # link of the series\' review ledger, after its first publish (site/reviews/index.html)\n'
             'footer = ""   # e.g. \'Code: <a href="https://github.com/org/repo">github.com/org/repo</a>\'\n\n'
             + "\n".join(posts))
     shutil.copy(SKILL / "assets" / "AUTHOR_GUIDE.md", target / "AUTHOR_GUIDE.md")

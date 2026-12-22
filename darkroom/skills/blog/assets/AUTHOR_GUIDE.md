@@ -16,7 +16,9 @@ posts are republished to the same links.
   reviewed this post: mark it finished". Tick it when you have read the post and are happy with it,
   or tell Claude the post is approved; either way Claude sets `status: finished` the next time it
   works on the series, the label turns green and the box goes away. If the post changes after your
-  tick, the box clears and asks you to tick again; `date` sets the date in the line above the title.
+  tick, the box clears and asks you to tick again. In your own view the tick shows at once on
+  that page and on the series cards of every other post; readers see it after Claude's next
+  rebuild; `date` sets the date in the line above the title.
 - Everything between the title and the first `##` heading is working notes: not published.
 - `## Important notes …` and `## Open points …` sections are not published. Put requests for the
   next build there.

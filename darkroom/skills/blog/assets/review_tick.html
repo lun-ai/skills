@@ -12,8 +12,10 @@
    the viewer owns the page and the page's database answers. Ticking saves one record,
    review/state = {reviewed, build, at}, which Claude reads on its next visit to the series.
    A tick that names this build also turns this page's own label, and this post's series card, to
-   "finished" at once in the owner's view. The stored page, the other posts' cards and the source
-   change only when Claude rebuilds the series. */
+   "finished" at once in the owner's view. Each read and each save is announced to the page
+   (window.darkroomReview, event "darkroom:review"), and review_series.html passes it to the
+   series' review ledger, which turns this post's card on the other posts too. The stored pages
+   and the source change only when Claude rebuilds the series. */
 (function () {
   var box = document.getElementById("review");
   if (!box || !window.claude || !window.claude.use) return;
@@ -45,9 +47,15 @@
     tick.checked = same;
     box.classList.toggle("ticked", same);
     label(same);
-    if (same) note.textContent = "Ticked on " + day(rec.at) + ". This page now reads finished, in your view only. Claude makes it permanent, for readers and on the other posts, the next time it works on the series. Untick to take it back.";
+    window.darkroomReview = {rec: rec};
+    try { document.dispatchEvent(new CustomEvent("darkroom:review", {detail: {rec: rec}})); } catch (e) {}
+    // with a review ledger on the page, the tick also shows on the other posts' series cards
+    var wide = !!document.getElementById("review-ledger");
+    if (same) note.textContent = "Ticked on " + day(rec.at) + (wide
+      ? ". This post now reads finished here and on the series cards of every post, in your view only. Claude makes it permanent, for readers, the next time it works on the series. Untick to take it back."
+      : ". This page now reads finished, in your view only. Claude makes it permanent, for readers and on the other posts, the next time it works on the series. Untick to take it back.");
     else if (on) note.textContent = "You ticked an earlier version on " + day(rec.at) + ". The post has changed since: tick again once this version is reviewed.";
-    else note.textContent = "Only you see this box. Tick it once the post is reviewed: the label turns to finished at once, and Claude updates the rest of the series the next time it works on it.";
+    else note.textContent = "Only you see this box. Tick it once the post is reviewed: the label turns to finished at once" + (wide ? ", on every post of the series in your view," : ",") + " and Claude makes it permanent the next time it works on the series.";
   }
   // the series cards come after this script, so wait for the whole page before showing a tick
   var ready = new Promise(function (go) {

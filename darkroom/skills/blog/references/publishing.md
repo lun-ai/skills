@@ -24,10 +24,11 @@ title and rendered body, so a tick names the version the author read. It does no
 only the status, the date or the series cards change.
 
 A tick that names the live build also turns that page's own label and its own series card to
-`finished` at once, and unticking turns them back. This happens in the owner's view only: the
-stored page, the cards on the other posts and the source's `status` change when Claude acts on
-the tick (below). So a page that looks finished to the author is not proof that the approval was
-carried through; read the tick and the source.
+`finished` at once, and unticking turns them back. In a series with a review ledger (below) the
+same tick turns that post's card on every other post too. All of this happens in the owner's
+view only: the stored pages and the source's `status` change when Claude acts on the tick
+(below). So a page that looks finished to the author is not proof that the approval was carried
+through; read the tick and the source.
 
 Switching it on, once per post, with the artifact tools:
 
@@ -59,6 +60,49 @@ Reading the ticks, before any build:
    A refusal that says the page declares no database: the page predates the tick, so switch it on.
 
 Never write `review/state` yourself: the record stands for the author's own act.
+
+## The review ledger
+
+Each post is its own page with its own database, and no page can read another page's. Without
+more, a tick on part 3 shows on part 3 alone: the author moves to part 4 and its card for part 3
+still reads `unfinished`. The review ledger carries the tick across. It is one more page per
+series, `site/reviews/index.html`, which every build of a series of two or more posts writes
+from `assets/review_ledger.html`. It has one database, with a copy of each post's tick at
+`ticks/<part>`.
+
+While any post of the series is unfinished, every post, the finished ones too, is built with
+one block under its series cards (`assets/review_series.html`, placed by build.py
+`review_series`). For the page's owner the block shows the ledger live, as an embed; this post
+hands the ledger its own tick, the ledger answers with every post's tick, and each unfinished
+card whose tick names that post's live build (the card's `data-build`) reads `finished`.
+Readers get none of it: the block stays hidden unless the viewer owns the page, and the ledger
+is never shared.
+
+Switching it on, once per series:
+
+1. Build, then publish `site/reviews/index.html` as a new artifact titled "Review ledger:
+   <series name>", with `contract` set to the current runtime contract version. Leave it
+   private: only the author's own view ever opens it.
+2. `declare_capabilities` on it with
+   `"db": {"rules": [{"path": "ticks", "read": "owner", "write": "owner"}]}`.
+3. Write its link into `blog.toml` as `reviews = "…"` under `[series]`, rebuild, and republish
+   every post. A post page whose contract reads `0.0.0` is republished with `contract` set to
+   the current version, or nothing embeds.
+4. Check it as the author would, or ask them to: open two posts, tick one, open the other. The
+   ticked post's card reads `finished` there, and a box under the series cards lists the ticked
+   parts.
+
+Rules that keep it honest:
+
+- The ledger's copies are for display. The record Claude reads and acts on is still each post's
+  own `review/state`; never read an approval from the ledger, and never write `ticks/…` yourself.
+- A tick made before the series had a ledger reaches it the next time the author opens that
+  post. Until then the other posts do not show it.
+- The ledger page is the same for every build. Republish it only when
+  `assets/review_ledger.html` changes; a republish keeps its database.
+- Once every post is finished the build leaves the block out, and the ledger is simply unused.
+- The embed needs the Claude web or desktop app; where embeds do not run, the block shows one
+  line with a link to the ledger and the cards keep their built labels.
 
 ## The edit loop: dodge and burn
 

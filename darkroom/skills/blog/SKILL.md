@@ -158,10 +158,14 @@ Build. Every post must report `ok`. Publish and link the posts as
 [references/publishing.md](references/publishing.md) describes, and record the links in
 `blog.toml` and in memory. Switch on the review tick of every post that is not finished
 (publishing.md, "The review tick"), and tell the author it is there: they review on the page and
-tick the box, with no message to write.
+tick the box, with no message to write. In a series of two or more posts, also publish the
+series' **review ledger** once and link it in `blog.toml` (publishing.md, "The review ledger"):
+it is what makes a tick on one post show on the series cards of every other post, so the label
+does not fall back to `unfinished` when the author moves to the next page.
 
 Done when every post is published, the series cards link to each other, every unfinished post's
-page answers a read of its review tick, and the author has every link.
+page answers a read of its review tick, a series with an unfinished post has its review ledger
+linked (the build prints a NOTE while it has none), and the author has every link.
 
 ## 6. Dodge and burn
 
@@ -172,6 +176,8 @@ each post's status and build id, then read the tick of every post that is not fi
 build id matches is the author's approval: run "When the author approves a post" below for that
 post before anything else, because a rebuild after an edit changes the build id and the tick
 would no longer name what is on the page. Say in your reply which posts were ticked.
+A series that predates the review ledger (`build.py review` prints "review ledger (not
+published…)") gets one on this visit, as publishing.md, "The review ledger", describes.
 
 The author edits the markdown and says "rebuild". Run the edit loop in
 [references/publishing.md](references/publishing.md): commit the author's edits on their own,
@@ -239,6 +245,18 @@ call to decide.
 
 <!--
 CHANGE LOG
+v18 2026-12-22: review ledger. A tick now shows on the series cards of every post, not on its
+  own page alone. Each post keeps its tick in its own page's database, which no other page can
+  read; the build now writes one ledger page per series (assets/review_ledger.html to
+  site/reviews/index.html, linked as `reviews` in blog.toml) and puts a block under every post's
+  series cards (assets/review_series.html, build.py review_series) that shows the ledger to the
+  owner as a live embed, hands it this post's tick and takes every post's tick back; cards carry
+  data-part and data-build. Still the owner's view only, and Claude still reads each post's own
+  review/state. The author, on the enzyme series: "the review finish to unfinished worked only
+  for that page and not broadcasted. when i change to another page, the unfinished label is
+  reverted." Tested in the author's Chrome on private copies of the built parts 3 and 4 of that
+  series with a test ledger: a tick on part 3 read finished on part 4's cards after moving
+  there, and unticking it read unfinished again.
 v17 2026-12-17: a review tick turns the page's own label and series card to finished at once, in
   the owner's view only (assets/review_tick.html; publishing.md "The review tick"). Carrying the
   approval through the series is unchanged. The author asked for the tick to update the
