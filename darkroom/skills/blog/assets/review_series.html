@@ -1,16 +1,17 @@
 <style>
-/* The series' review ledger: shown under the series cards, to the page's owner only. */
-.review-ledger{margin-top:16px}
-.review-ledger a{font-size:14px;color:var(--muted)}
+/* Carries review ticks across the series. Never visible: no height, pinned to the top of the window so it
+   loads at once (an embed scrolled out of view does not load; keep the title). */
+.review-ledger{position:fixed;top:0;left:0;width:100%;height:0;overflow:hidden;pointer-events:none}
 </style>
-<div class="review-ledger" id="review-ledger" data-ledger="{{LEDGER}}" data-part="{{PART}}" title="Review ticks across the series" hidden><a href="{{LEDGER}}">Review ticks across the series</a></div>
+<div class="review-ledger" id="review-ledger" data-ledger="{{LEDGER}}" data-part="{{PART}}" title="Review ticks across the series" hidden></div>
 <script>
 /* Carries review ticks across the series. A post's tick is saved in that post's own database,
-   which the other posts cannot read. So every post of a series with an unfinished part shows the
-   series' review ledger (one more page, with one database) to the owner: this post hands the
-   ledger its own tick, and the ledger answers with every post's tick. A card whose tick names
-   that post's live build then reads "finished" here too. In the owner's view only: the stored
-   pages and the source change when Claude acts on the tick. */
+   which the other posts cannot read. So every post of a series with an unfinished part loads the
+   series' review ledger (one more page, with one database) out of sight, for the owner only: this
+   post hands the ledger its own tick, and the ledger answers with every post's tick. A card whose
+   tick names that post's live build then reads "finished" here too. Nothing is shown for it: the
+   cards are the whole display. In the owner's view only: the stored pages and the source change
+   when Claude acts on the tick. */
 (function () {
   var el = document.getElementById("review-ledger");
   if (!el || !window.claude || !window.claude.use) return;
@@ -46,18 +47,12 @@
       return embed.render(el, call()).then(function (h) {
         handle = h;
         h.onMessage(function (m) { if (m && m.ticks && typeof m.ticks === "object") cards(m.ticks); });
-        // a post shared more widely than the ledger may not show it: say so, in place of the platform's notice
+        // a post shared more widely than the ledger may not load it: then the cards stay as built
         var shut = function (s) {
           if (s !== "blocked" || !handle) return;
           handle = null;
           try { h.remove(); } catch (e) {}
-          el.textContent = "Only you see this. Review ticks cannot show on this post until the series' review ledger is shared as widely as the post is: ";
-          var a = document.createElement("a");
-          a.href = link;
-          a.textContent = "open the review ledger and share it the same way";
-          el.appendChild(a);
-          el.style.fontSize = "14px";
-          el.style.color = "var(--muted)";
+          el.hidden = true;
         };
         shut(h.status);
         if (h.onStatus) h.onStatus(function (s) { shut(s && s.status); });

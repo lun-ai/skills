@@ -72,17 +72,20 @@ from `assets/review_ledger.html`. It has one database, with a copy of each post'
 
 While any post of the series is unfinished, every post, the finished ones too, is built with
 one block under its series cards (`assets/review_series.html`, placed by build.py
-`review_series`). For the page's owner the block shows the ledger live, as an embed; this post
-hands the ledger its own tick, the ledger answers with every post's tick, and each unfinished
+`review_series`). The block shows nothing, ever: it has no height and no text. For the page's
+owner it loads the ledger out of sight, as a live embed; this post hands the ledger its own tick, the ledger answers with every post's tick, and each unfinished
 card whose tick names that post's live build (the card's `data-build`) reads `finished`.
-Readers get none of it: the block stays hidden unless the viewer owns the page, and the
-ledger's records are readable by the owner alone.
+Readers get none of it: the block does nothing unless the viewer owns the page, and the
+ledger's records are readable by the owner alone. The cards are the whole display. Do not give
+the block a visible box, list, link or note: the author asked for the labels to follow the tick
+and for nothing else on the page. It is pinned to the top of the window with no height, because
+an embed that is scrolled out of view, or hidden outright (opacity 0, a 1px box), does not load.
 
 **The ledger must be shared as widely as the most widely shared post.** A page shows an embed
 only if everyone who can open the page can open the embedded page too, and that holds for the
 owner's own view: on a post shared by public link, a private ledger is refused ("This artifact
-can't be shown here. Sharing settings don't allow it."). The block then shows the owner one
-line saying so, with a link to the ledger. Claude cannot change sharing, so when any post is
+can't be shown here. Sharing settings don't allow it."). The block then drops the embed without a word and the cards
+keep their built labels, so nothing on the page says why. Claude cannot change sharing, so when any post is
 shared, ask the author to share the ledger the same way from its Share menu, and say what that
 exposes: the ledger page itself, which tells any other visitor only that the ticks are shown
 to the author; the records stay owner-only under the `ticks` rule.
@@ -98,9 +101,9 @@ Switching it on, once per series:
    every post. A post page whose contract reads `0.0.0` is republished with `contract` set to
    the current version, or nothing embeds.
 4. Check it as the author would, or ask them to: open two posts, tick one, open the other. The
-   ticked post's card reads `finished` there, and a box under the series cards lists the ticked
-   parts. Open one post at each sharing level the series has: a shared post shows the "cannot
-   show" line until the ledger is shared to match.
+   ticked post's card reads `finished` there, and nothing else on either page has changed.
+   Open one post at each sharing level the series has: on a post shared more widely than the
+   ledger the cards do not follow the tick, and the fix is the ledger's sharing.
 
 Rules that keep it honest:
 
@@ -111,8 +114,8 @@ Rules that keep it honest:
 - The ledger page is the same for every build. Republish it only when
   `assets/review_ledger.html` changes; a republish keeps its database.
 - Once every post is finished the build leaves the block out, and the ledger is simply unused.
-- The embed needs the Claude web or desktop app; where embeds do not run, the block shows one
-  line with a link to the ledger and the cards keep their built labels.
+- The embed needs the Claude web or desktop app; where embeds do not run, the cards keep
+  their built labels.
 
 ## The edit loop: dodge and burn
 

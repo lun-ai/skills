@@ -260,6 +260,14 @@ v18 2026-12-22: review ledger. A tick now shows on the series cards of every pos
   that series, where the three public posts refused the private ledger: a post shows an embed
   only if all its viewers can open it, the owner's view included. The block now says so to the
   owner in one line, and publishing.md asks for the ledger to be shared as widely as the posts.
+  Later the same day the block was made invisible. The author, seeing the ledger box under the
+  cards: "This is not what I asked. ... You're just adding additional components. These are not
+  really informative. Just make sure when I go onto the other page, the unfinished remain
+  unfinished and the finished review pages are updated accordingly." The block now has no
+  height, no text and no note when refused; it is pinned to the top of the window because a
+  hidden embed (opacity 0 in a 1px box, or scrolled out of view) did not load in the test.
+  Retested on the same private copies: tick and untick on part 3 reached the ledger without
+  scrolling, and part 4's card followed, with nothing added to either page.
 v17 2026-12-17: a review tick turns the page's own label and series card to finished at once, in
   the owner's view only (assets/review_tick.html; publishing.md "The review tick"). Carrying the
   approval through the series is unchanged. The author asked for the tick to update the
