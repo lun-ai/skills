@@ -75,14 +75,23 @@ one block under its series cards (`assets/review_series.html`, placed by build.p
 `review_series`). For the page's owner the block shows the ledger live, as an embed; this post
 hands the ledger its own tick, the ledger answers with every post's tick, and each unfinished
 card whose tick names that post's live build (the card's `data-build`) reads `finished`.
-Readers get none of it: the block stays hidden unless the viewer owns the page, and the ledger
-is never shared.
+Readers get none of it: the block stays hidden unless the viewer owns the page, and the
+ledger's records are readable by the owner alone.
+
+**The ledger must be shared as widely as the most widely shared post.** A page shows an embed
+only if everyone who can open the page can open the embedded page too, and that holds for the
+owner's own view: on a post shared by public link, a private ledger is refused ("This artifact
+can't be shown here. Sharing settings don't allow it."). The block then shows the owner one
+line saying so, with a link to the ledger. Claude cannot change sharing, so when any post is
+shared, ask the author to share the ledger the same way from its Share menu, and say what that
+exposes: the ledger page itself, which tells any other visitor only that the ticks are shown
+to the author; the records stay owner-only under the `ticks` rule.
 
 Switching it on, once per series:
 
 1. Build, then publish `site/reviews/index.html` as a new artifact titled "Review ledger:
-   <series name>", with `contract` set to the current runtime contract version. Leave it
-   private: only the author's own view ever opens it.
+   <series name>", with `contract` set to the current runtime contract version. It starts
+   private, which is enough while every post is private; see the sharing rule above.
 2. `declare_capabilities` on it with
    `"db": {"rules": [{"path": "ticks", "read": "owner", "write": "owner"}]}`.
 3. Write its link into `blog.toml` as `reviews = "…"` under `[series]`, rebuild, and republish
@@ -90,7 +99,8 @@ Switching it on, once per series:
    the current version, or nothing embeds.
 4. Check it as the author would, or ask them to: open two posts, tick one, open the other. The
    ticked post's card reads `finished` there, and a box under the series cards lists the ticked
-   parts.
+   parts. Open one post at each sharing level the series has: a shared post shows the "cannot
+   show" line until the ledger is shared to match.
 
 Rules that keep it honest:
 

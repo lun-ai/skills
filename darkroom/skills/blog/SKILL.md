@@ -256,7 +256,10 @@ v18 2026-12-22: review ledger. A tick now shows on the series cards of every pos
   for that page and not broadcasted. when i change to another page, the unfinished label is
   reverted." Tested in the author's Chrome on private copies of the built parts 3 and 4 of that
   series with a test ledger: a tick on part 3 read finished on part 4's cards after moving
-  there, and unticking it read unfinished again.
+  there, and unticking it read unfinished again. Rolled out the same day to parts 1 to 5 of
+  that series, where the three public posts refused the private ledger: a post shows an embed
+  only if all its viewers can open it, the owner's view included. The block now says so to the
+  owner in one line, and publishing.md asks for the ledger to be shared as widely as the posts.
 v17 2026-12-17: a review tick turns the page's own label and series card to finished at once, in
   the owner's view only (assets/review_tick.html; publishing.md "The review tick"). Carrying the
   approval through the series is unchanged. The author asked for the tick to update the

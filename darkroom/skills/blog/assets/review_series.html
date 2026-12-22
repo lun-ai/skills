@@ -46,7 +46,22 @@
       return embed.render(el, call()).then(function (h) {
         handle = h;
         h.onMessage(function (m) { if (m && m.ticks && typeof m.ticks === "object") cards(m.ticks); });
-        h.update(call());  // asks the ledger to answer again, now that someone listens
+        // a post shared more widely than the ledger may not show it: say so, in place of the platform's notice
+        var shut = function (s) {
+          if (s !== "blocked" || !handle) return;
+          handle = null;
+          try { h.remove(); } catch (e) {}
+          el.textContent = "Only you see this. Review ticks cannot show on this post until the series' review ledger is shared as widely as the post is: ";
+          var a = document.createElement("a");
+          a.href = link;
+          a.textContent = "open the review ledger and share it the same way";
+          el.appendChild(a);
+          el.style.fontSize = "14px";
+          el.style.color = "var(--muted)";
+        };
+        shut(h.status);
+        if (h.onStatus) h.onStatus(function (s) { shut(s && s.status); });
+        if (handle) h.update(call());  // asks the ledger to answer again, now that someone listens
       });
     });
   }).catch(function () { el.hidden = true; });
