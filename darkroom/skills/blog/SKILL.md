@@ -91,7 +91,7 @@ and nothing new was run.
 
 ## 2. Choose the story
 
-Use the grilling skill. One question at a time, each with a recommendation: audience, where it
+Use the `plan:grilling` skill. One question at a time, each with a recommendation: audience, where it
 opens, which pieces go in, how to cite flawed or superseded results, what to do with unfinished
 work. If the author states their own narrative, take it. Split into one post per question the work
 asked.
@@ -140,8 +140,8 @@ section. The idea map opens the post on the series; the work history closes it o
 taken in this post. It is one connected diagram that says, for each task, why it was done, what
 it found, and why that finding prompted the follow-up work.
 
-Then the result figures: built-in chart blocks first, then lieflat-charts, excalidraw-diagram or
-answer-me-with-html.
+Then the result figures: built-in chart blocks first, then `visual:lieflat-charts`, `visual:excalidraw-diagram` or
+`visual:answer-me-with-html`.
 
 Done when each post opens on an idea map whose shape shows how the post follows from the earlier
 ones, with no sentence a mark could replace, whose question the sections answer and whose

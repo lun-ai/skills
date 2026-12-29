@@ -91,7 +91,7 @@ Draw it:
 ```
 # fig/<name>.toml  (format in the header of scripts/ideamap.py)
 python3 "$SKILL_DIR/scripts/ideamap.py" fig/<name>.toml          # -> fig/<name>.excalidraw
-cd <excalidraw-diagram skill>/references && uv run python render_excalidraw.py <abs path>.excalidraw
+cd ~/.claude/skills/visual/skills/excalidraw-diagram/references && uv run python render_excalidraw.py <abs path>.excalidraw
 ```
 
 `ideamap.py` places the nodes, routes the lines, fixes the font (monospace), sizes and palette to
@@ -165,7 +165,7 @@ Draw it:
 ```
 # fig/<name>-history.toml  (format in the header of scripts/history.py)
 python3 "$SKILL_DIR/scripts/history.py" fig/<name>-history.toml  # -> fig/<name>-history.excalidraw
-cd <excalidraw-diagram skill>/references && uv run python render_excalidraw.py <abs path>.excalidraw
+cd ~/.claude/skills/visual/skills/excalidraw-diagram/references && uv run python render_excalidraw.py <abs path>.excalidraw
 ```
 
 `history.py` numbers and places the boxes, wraps the lines, routes the forks and warns on a task
@@ -179,11 +179,11 @@ matches, and every `why` and `so` traces to the record or the author. Commit the
 | Need | Use | Lands in the post as |
 |---|---|---|
 | Bars, lines, dose curves, small multiples | built-in `chart` block (see AUTHOR_GUIDE.md) | inline SVG; the data stays editable in the markdown |
-| Any richer data chart: scatter, heatmap, dumbbell, distribution, waterfall | **lieflat-charts** skill: chart mode, Mono palette unless the series needs colour, a pure-SVG template | extract the `<svg>` into `fig/name.svg`, delete its title, subtitle and source text, keep or add the axis titles, then `<!-- svg: fig/name.svg \| caption -->` |
-| The post's idea map | `scripts/ideamap.py`, then the excalidraw-diagram renderer | `![caption](fig/name.png)` |
-| The post's work history | `scripts/history.py`, then the excalidraw-diagram renderer | `![caption](fig/name-history.png)` |
-| A mechanism, pipeline, architecture or a before/after concept | **excalidraw-diagram** skill, in its default simple and sparse mode, with the idea map's style: `roughness: 0`, `fontFamily: 3`, background `#fffdf9`, the `--s1/--s2/--s3` colours, grey `#aaa498` connectors, ≤ 8 nodes | render to PNG with its renderer into `fig/name.png`, then `![caption](fig/name.png)` |
-| A standalone explainer of a mechanism, too large for one figure (rare) | **answer-me-with-html** skill (`am render`) | its own page, published separately and linked from a post |
+| Any richer data chart: scatter, heatmap, dumbbell, distribution, waterfall | **`visual:lieflat-charts`** skill: chart mode, Mono palette unless the series needs colour, a pure-SVG template | extract the `<svg>` into `fig/name.svg`, delete its title, subtitle and source text, keep or add the axis titles, then `<!-- svg: fig/name.svg \| caption -->` |
+| The post's idea map | `scripts/ideamap.py`, then the `visual:excalidraw-diagram` renderer | `![caption](fig/name.png)` |
+| The post's work history | `scripts/history.py`, then the `visual:excalidraw-diagram` renderer | `![caption](fig/name-history.png)` |
+| A mechanism, pipeline, architecture or a before/after concept | **`visual:excalidraw-diagram`** skill, in its default simple and sparse mode, with the idea map's style: `roughness: 0`, `fontFamily: 3`, background `#fffdf9`, the `--s1/--s2/--s3` colours, grey `#aaa498` connectors, ≤ 8 nodes | render to PNG with its renderer into `fig/name.png`, then `![caption](fig/name.png)` |
+| A standalone explainer of a mechanism, too large for one figure (rare) | **`visual:answer-me-with-html`** skill (`am render`) | its own page, published separately and linked from a post |
 | An existing result figure from the project | copy into `fig/` | `![caption](fig/name.png)`. Redraw it as a chart block when its own title or annotations are heavy, or when its axes fail the readout rules |
 
 ## Checks before a figure goes in

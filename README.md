@@ -1,12 +1,5 @@
 # Skills: Research Paper Writing
 
-> Some skills in this repository came from Prof. Peng Sida (彭思达)'s notes:
-> https://pengsida.notion.site/c1a22465a0fa4b15a12985223916048e
-> Prof. Peng's original repository:
-> https://github.com/pengsida/learning_research
-> I sincerely thank Prof. Peng for openly sharing these valuable experiences.
-> My contribution is organization, structured adaptation, and packaging as reusable Skills.
-
 ## Repository Overview
 
 This repository currently provides **58 skills**, organized into the
@@ -219,3 +212,10 @@ Then ask concrete tasks in Gemini (for example, rewriting an Abstract with claim
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](./LICENSE).
+
+## Acknowledgements
+
+A few of the paper-writing skills started from Prof. Sida Peng's
+[notes on doing research](https://pengsida.notion.site/c1a22465a0fa4b15a12985223916048e)
+([learning_research](https://github.com/pengsida/learning_research)), first packaged as skills
+by Xudong Cai. The repository has since been reorganised and extended well beyond them.

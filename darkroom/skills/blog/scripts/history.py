@@ -20,7 +20,7 @@ Spec (TOML), tasks in the order they are numbered, which is the order of the pos
     after = "fit100"                 # the task whose finding prompted this one; none on the first
     so = "would other texts have given the same lens?"   # why that finding prompted this task
 
-Render with the excalidraw-diagram skill's render_excalidraw.py, then view the PNG.
+Render with the visual:excalidraw-diagram skill's render_excalidraw.py, then view the PNG.
 """
 import json
 import math

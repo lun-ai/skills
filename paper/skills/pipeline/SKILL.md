@@ -23,7 +23,7 @@ end-to-end from a single command.
 
 This skill is about **infrastructure**, not prose. It covers repository layout, data flow
 conventions, figure/table/number wiring, Makefile orchestration, and the iterative
-update cycle. For help writing actual paper text, prompt the user to use a writing skill or use an appropriate writing skill from the skill repo.
+update cycle. For help writing actual paper text, use `paper:writing`, or `nature:writing` for a Nature-family journal.
 
 ---
 

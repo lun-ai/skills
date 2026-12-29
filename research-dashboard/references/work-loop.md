@@ -10,7 +10,7 @@
    test exempt: a free re-score that changes which arm looks best is a new experiment. First
    reserve its `E###` and add it to the map as `planned`
    ([research-map.md](research-map.md)). A new *arm* inside an already-agreed experiment is
-   grilled the same way but does not take a new number. Let grilling interview the user about
+   grilled the same way but does not take a new number. Let `plan:grilling` interview the user about
    the hypothesis, the arms and what each holds fixed, the dataset, the metric, the budget and
    the stopping point. Then write the agreed design into `e###/setup.md`
    ([experiment-files.md](experiment-files.md)), with a Source for every value, before

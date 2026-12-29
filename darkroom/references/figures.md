@@ -17,7 +17,7 @@ caption. The figure says how to read it; the caption, or the slide's title, says
 
 ## Readouts (every data chart)
 
-This applies to every chart however it is made: chart block, lieflat-charts, matplotlib, or a
+This applies to every chart however it is made: chart block, `visual:lieflat-charts`, matplotlib, or a
 figure copied from the project.
 
 - **Each axis has a plain-language title** saying what is measured and in what unit, written for

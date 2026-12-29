@@ -30,7 +30,7 @@ Spec (TOML). Top-level keys come first, then the posts in order, each with its n
     revises = "other_id"             # optional: this idea replaced that one (dashed arrow)
     back_to = "other_id"             # optional: this result sent the work back to that idea
 
-Render with the excalidraw-diagram skill's render_excalidraw.py, then view the PNG.
+Render with the visual:excalidraw-diagram skill's render_excalidraw.py, then view the PNG.
 """
 import json
 import math

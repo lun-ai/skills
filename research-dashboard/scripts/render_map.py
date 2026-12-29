@@ -8,7 +8,7 @@ answer-me-with-html (default): writes pages/research-map.am.md next to the dashb
   pages/research-map.html with the answer-me-with-html CLI, and links both from the Map section.
 ascii: writes the map as a ```text block into the Map section.
 excalidraw: links pages/research-map.excalidraw from the Map section; draw or redraw that file
-  with the excalidraw-diagram skill from the registry.
+  with the visual:excalidraw-diagram skill from the registry.
 Without --format, the format already declared in the Map section is kept.
 """
 import argparse
@@ -178,11 +178,11 @@ def main():
     else:
         body = ("Format: excalidraw · open the map: "
                 "[pages/research-map.excalidraw](pages/research-map.excalidraw)\n\n"
-                "Drawn with the excalidraw-diagram skill from the registry; redraw it after "
+                "Drawn with the visual:excalidraw-diagram skill from the registry; redraw it after "
                 "every registry change.")
         if not (dash.parent / "pages" / "research-map.excalidraw").exists():
             print("! pages/research-map.excalidraw does not exist yet: draw it with the "
-                  "excalidraw-diagram skill from the registry")
+                  "visual:excalidraw-diagram skill from the registry")
     dash.write_text(replace_map(text, body))
     print(f"Map section of {dash.name} now uses format {fmt}")
 
