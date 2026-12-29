@@ -37,7 +37,7 @@ is a takeaway, and it lives in `e###/interpretation.md`, not `results.md`.
 
 When a result, a comparison or an explanation for an experiment is better read as a page than
 as chat (several arms, a flow, a ranked list of findings), make it with the
-`answer-me-with-html` skill. The reporting order above applies to the page as well: the
+`visual:answer-me-with-html` skill. The reporting order above applies to the page as well: the
 setting first, then the numbers in a table, then limitations and what was not done. Then:
 
 - Render it into the effort's `pages/` folder with `-o`, named after the experiment:
@@ -51,5 +51,5 @@ setting first, then the numbers in a table, then limitations and what was not do
 - Run `scripts/render_map.py` and `scripts/check_map.py`. `check_map.py` reports any linked
   page that does not exist.
 - In chat, give the conclusion in two or three lines plus the page link, as the
-  `answer-me-with-html` skill asks. `e###/results.md` still holds the Results table; the page
+  `visual:answer-me-with-html` skill asks. `e###/results.md` still holds the Results table; the page
   presents it, it does not replace it.

@@ -63,7 +63,7 @@ pages/research-map.html  ← map page, generated from the registry by scripts/re
 pages/e###-<slug>.html   ← any other HTML page for an experiment, linked from results.md
 ```
 
-The map is an HTML page made with the **`answer-me-with-html`** skill (default). ASCII and
+The map is an HTML page made with the **`visual:answer-me-with-html`** skill (default). ASCII and
 Excalidraw are the alternatives. Pages are always written into `pages/` beside the
 dashboard, never left in the CLI's default folder.
 
@@ -79,7 +79,7 @@ dashboard, never left in the CLI's default folder.
 | About to launch a full run; a smoke run before scale-up; a launch is refused by the protocol guard; writing an experiment's setup requirements; adding a system to the protocol; building result tables (protocol audit) | [skills/experiment-protocol/SKILL.md](skills/experiment-protocol/SKILL.md) |
 | Old dashboard with setup and results inside topic files | Leave it; propose the move ([references/experiment-files.md](references/experiment-files.md#dashboards-that-keep-setup-and-results-in-topic-files)) |
 | Old dashboard with per-area `Q1, Q2` numbering | Leave it as it is; keep its scheme |
-| Making any HTML page for an experiment (report, explainer) | [references/reporting.md](references/reporting.md#html-pages), then the `answer-me-with-html` skill |
+| Making any HTML page for an experiment (report, explainer) | [references/reporting.md](references/reporting.md#html-pages), then the `visual:answer-me-with-html` skill |
 | Designing, building, running, analysing one experiment | [references/work-loop.md](references/work-loop.md) |
 | About to run any empirical test, including a free re-score | [references/setting-block.md](references/setting-block.md), [templates/setting-block.md](templates/setting-block.md) |
 | Steering by a small evaluation set | [references/small-eval-sets.md](references/small-eval-sets.md) |
@@ -103,8 +103,8 @@ experiment):
 python3 <skill-dir>/scripts/check_experiments.py path/to/DASHBOARD.md E007   # files, links, sources, produced-by lines
 ```
 
-`render_map.py` uses the CLI bundled with the sibling `answer-me-with-html` skill
-(`../answer-me-with-html/scripts/am.mjs`; override with `--am` or `AM_MJS`) and needs Node.js
+`render_map.py` uses the CLI bundled with the sibling `visual:answer-me-with-html` skill
+(`../visual/skills/answer-me-with-html/scripts/am.mjs`; override with `--am` or `AM_MJS`) and needs Node.js
 20 or newer. Pass `--format ascii` or `--format excalidraw` to switch formats.
 
 ## Non-negotiables
@@ -117,7 +117,7 @@ These hold in every situation. Each links to its full rule.
 2. **Map first.** The research map sits above the experiment list. Update the registry in
    the same edit as the fact it records (registration, status change, new arm, new
    implementation), then re-render the map page. Never edit the page by hand.
-3. **Grill new experiments** with the `grilling` skill before building. A free offline
+3. **Grill new experiments** with the `plan:grilling` skill before building. A free offline
    re-analysis whose number the user might act on counts. [work-loop.md](references/work-loop.md)
 4. **Post the empirical setting block before the first command of any test.**
    [setting-block.md](references/setting-block.md)

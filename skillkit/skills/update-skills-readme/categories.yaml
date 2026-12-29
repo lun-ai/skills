@@ -1,0 +1,89 @@
+# Maps skill directories to skills-catalog categories for the
+# update-skills-readme skill. Category order here determines the order
+# tables appear in README.md / README_zh.md. Skills are sorted
+# alphabetically within each category when rendered.
+# Skills inside a plugin group (a top-level dir with .claude-plugin/plugin.json
+# and skills/<name>/SKILL.md) are listed as <group>:<name>, e.g. nature:writing.
+categories:
+  - name: "Learning"
+    skills:
+      - learn:guide
+      - learn:AI-mental-gym
+      - learn:AI-mental-gym-checklist
+      - learn:cornerman
+      - learn:explain-concept
+      - learn:flyover
+  - name: "Writing & Polishing"
+    skills:
+      - paper:guide
+      - paper:writing
+      - nature:polishing
+      - nature:writing
+      - blog
+  - name: "Reviewing & Feedback"
+    skills:
+      - paper:reviewer
+      - nature:response
+      - nature:reviewer
+  - name: "Literature, Reading & Citation"
+    skills:
+      - nature:academic-search
+      - nature:citation
+      - nature:reader
+      - paper:library
+      - paper:summarizer
+  - name: "Manuscript Pipeline & Data"
+    skills:
+      - dataset-card
+      - nature:data
+      - nature:figure
+      - paper:manuscript
+      - paper:pipeline
+  - name: "Planning & Ideation"
+    skills:
+      - plan:guide
+      - plan:decision-mapping
+      - plan:framework-design-alternatives
+      - plan:grill-experiment
+      - plan:grill-me
+      - plan:grill-with-docs
+      - plan:grilling
+      - plan:reflect
+      - plan:research-ideation
+      - research-dashboard
+  - name: "Presentation"
+    skills:
+      - darkroom:blog
+      - darkroom:slides
+      - darkroom:video
+      - nature:paper2ppt
+  - name: "Visual Explanation"
+    skills:
+      - visual:guide
+      - visual:answer-me-with-html
+      - visual:excalidraw-diagram
+      - visual:lieflat-charts
+  - name: "Codebase Design & Prototyping"
+    skills:
+      - code:guide
+      - code:improve-codebase-architecture
+      - code:prototype
+      - code:setup-matt-pocock-skills
+  - name: "Notes & Handoff"
+    skills:
+      - handoff
+      - obsidian-vault
+  - name: "Skill Tooling"
+    skills:
+      - skillkit:guide
+      - skillkit:find-skills
+      - skillkit:skill-improver
+      - skillkit:update-skills-readme
+      - skillkit:writing-great-skills
+  - name: "Compute & Gateways"
+    skills:
+      - infra:guide
+      - infra:magpie-switch-back
+      - infra:slurm
+      - infra:slurm-gpu-probe
+      - infra:switchboard

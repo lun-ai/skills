@@ -21,7 +21,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_map import map_format, map_source, parse, section, status_word  # noqa: E402
 
-DEFAULT_AM = Path(__file__).resolve().parents[2] / "answer-me-with-html" / "scripts" / "am.mjs"
+SKILLS_ROOT = Path(__file__).resolve().parents[2]
+# grouped in the visual family; the flat path covers installations of single skills
+AM_PATHS = [SKILLS_ROOT / d / "answer-me-with-html" / "scripts" / "am.mjs" for d in ("visual/skills", ".")]
+DEFAULT_AM = next((p for p in AM_PATHS if p.exists()), AM_PATHS[0])
 OPEN = {"planned", "designing", "running"}
 BADGE = {"done": "ok done", "running": "warn running", "abandoned": "no abandoned"}
 

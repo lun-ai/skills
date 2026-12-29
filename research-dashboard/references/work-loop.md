@@ -1,6 +1,6 @@
 # The work loop, per experiment
 
-1. **When a new experiment is needed, register it and invoke the `grilling` skill before
+1. **When a new experiment is needed, register it and invoke the `plan:grilling` skill before
    building anything.** A new experiment is any *test* whose design has not yet been agreed
    with the user, not just any new *training run*: a new question, arm or condition, a new
    dataset or split, a new metric or grading scheme, a confound-isolating comparison (step 9),

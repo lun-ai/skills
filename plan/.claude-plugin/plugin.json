@@ -1,0 +1,6 @@
+{
+  "name": "plan",
+  "description": "Plan-before-building family with one entry point: guide (which skill for which need), grilling interviews, decision maps, reflection lenses, architecture alternatives, and research ideation.",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}

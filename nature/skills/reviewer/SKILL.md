@@ -25,7 +25,7 @@ response. If the user wants rebuttal writing, route to `nature:response`.
 
 If the target venue is not Nature/CNS-family, or the user wants numeric
 per-dimension scores (novelty/clarity/soundness/impact) calibrated across a
-broad range of conferences and journals, use `ai-paper-reviewer`
+broad range of conferences and journals, use `paper:reviewer`
 instead.
 
 ## Default stance
