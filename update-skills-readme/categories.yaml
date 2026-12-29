@@ -13,12 +13,13 @@ categories:
       - flyover
   - name: "Writing & Polishing"
     skills:
-      - ai-paper-writing
+      - paper:guide
+      - paper:writing
       - nature:polishing
       - nature:writing
   - name: "Reviewing & Feedback"
     skills:
-      - ai-paper-reviewer
+      - paper:reviewer
       - nature:response
       - nature:reviewer
   - name: "Literature, Reading & Citation"
@@ -26,16 +27,16 @@ categories:
       - nature:academic-search
       - nature:citation
       - nature:reader
-      - paper-library
-      - paper-summarizer
+      - paper:library
+      - paper:summarizer
   - name: "Manuscript Pipeline & Data"
     skills:
       - dataset-card
       - nature:data
       - lieflat-charts
       - nature:figure
-      - paper-manuscript
-      - programmatic-manuscript-pipeline
+      - paper:manuscript
+      - paper:pipeline
   - name: "Planning & Ideation"
     skills:
       - decision-mapping

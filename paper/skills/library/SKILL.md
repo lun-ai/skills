@@ -1,5 +1,5 @@
 ---
-name: paper-library
+name: library
 description: Keep a local library of research papers as parsed markdown with one comparable note per paper and a generated topic index, and find research gaps in it on demand. Use when the user wants to add, import, re-fetch, summarise, sort or re-index papers in a local collection, asks "what's in my library on X", wants to build a paper database for a research area, or wants to check an idea for novelty, find gaps, or brainstorm directions against the papers they keep. Also when a project has a papers/ folder with BIBLIOGRAPHY.md or LIBRARY.md.
 ---
 

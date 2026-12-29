@@ -1,5 +1,5 @@
 ---
-name: ai-paper-reviewer
+name: reviewer
 description: >
   Use this skill whenever the user wants Claude to review an academic paper for submission to a conference or journal. Triggers include: any mention of "review my paper", "paper review", "peer review", "submission feedback", "reviewer comments", or when the user shares a paper (PDF or text) and names a target venue (e.g., NeurIPS, ACL, ICML, CVPR, ICLR, EMNLP, Nature, Science, CHI, SIGCOMM, VLDB, etc.). Also trigger when the user asks for scores, novelty assessment, or feedback on a paper's chances of acceptance. Use this skill even if the venue is not explicitly named — if a paper is shared for review purposes, this skill applies.
 ---

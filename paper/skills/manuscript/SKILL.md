@@ -1,5 +1,5 @@
 ---
-name: paper-manuscript
+name: manuscript
 description: >
   Generic pipeline for updating a LaTeX manuscript from source code: regenerate
   tables and figures, audit numerical claims against generated data, check for
@@ -226,6 +226,18 @@ Undefined acronyms, causal language without supporting measurement.
 
 ---
 
+## Related skills
+
+- `paper:guide` is the entry point for paper work and says which skill covers which stage.
+- `paper:pipeline` builds a reproducible manuscript build (`make paper-*` targets and a
+  number ledger). In a repository built with it, run `make paper-check` first, then use
+  `numbers_source/paper_numbers.tsv` as the expected source in Step 3 instead of
+  re-deriving each value. This skill does not need that layout: a plain
+  `update_manuscript.sh` is enough.
+- `paper:writing` and `nature:writing` cover prose drafting; this skill only audits.
+
+---
+
 ## Extension guide — writing a repo-specific skill
 
 Create `.claude/skills/<name>/SKILL.md` inside the repository. At minimum, provide:
@@ -233,7 +245,7 @@ Create `.claude/skills/<name>/SKILL.md` inside the repository. At minimum, provi
 ```markdown
 # <Paper Title> Manuscript Pipeline
 
-Extends the generic `paper-manuscript` skill.
+Extends the generic `paper:manuscript` skill.
 
 ## Paths
 MANUSCRIPT = <absolute path>

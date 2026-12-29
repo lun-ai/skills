@@ -11,16 +11,17 @@
 
 ## Repository Overview
 
-This repository currently provides **48 skills**, organized into the
+This repository currently provides **51 skills**, organized into the
 following groups. Each skill is a self-contained package: its directory
 contains a `SKILL.md` with the core workflow and usage rules, plus any
 supporting `references/`.
 
-Related skills are grouped as a plugin family: the `nature/` directory holds
+Related skills are grouped as plugin families: the `nature/` and `paper/` directories each hold
 `.claude-plugin/plugin.json` and one skill per `skills/<name>/` folder. Claude
 Code loads such a folder as a group, so its skills are invoked with a prefix
-(`nature:writing`, `nature:polishing`, ...) and can be enabled or disabled
-together.
+(`nature:writing`, `paper:manuscript`, ...) and can be enabled or disabled
+together. For paper work, start from `paper:guide`: it maps each stage to the skill
+that covers it, across both families.
 
 <!-- SKILLS-CATALOG:START -->
 ### Learning & Skill-Building
@@ -36,7 +37,8 @@ together.
 
 | Skill | Description |
 |---|---|
-| [ai-paper-writing](./ai-paper-writing/) | Rewrite ML/CV/NLP papers section-by-section for clarity, flow, and reviewer-facing presentation, with claim-evidence checks. |
+| [paper:guide](./paper/skills/guide/) | Entry point for paper work: maps each stage (read, build, draft, polish, audit, review, respond) to the skill that covers it. |
+| [paper:writing](./paper/skills/writing/) | Rewrite ML/CV/NLP papers section-by-section for clarity, flow, and reviewer-facing presentation, with claim-evidence checks. |
 | [nature:polishing](./nature/skills/polishing/) | Polish, restructure, or translate academic prose into Nature-leaning English, plus LaTeX layout/typesetting fixes. |
 | [nature:writing](./nature/skills/writing/) | Draft or restructure Nature-style manuscript sections (abstract, intro, methods, etc.) from claims, results, and notes. |
 | [blog](./blog/) | Full-lifecycle blog engine from [claude-blog](https://github.com/AgriciDaniel/claude-blog) (MIT): one `/blog` entry routing to 31 bundled sub-skills (write, rewrite, analyze, SEO/GEO, schema, translate, audit, ...) under `blog/skills/`. |
@@ -45,7 +47,7 @@ together.
 
 | Skill | Description |
 |---|---|
-| [ai-paper-reviewer](./ai-paper-reviewer/) | Simulate a venue-calibrated peer reviewer: numeric scores (novelty/clarity/soundness/impact), strengths/weaknesses, and a revision roadmap. |
+| [paper:reviewer](./paper/skills/reviewer/) | Simulate a venue-calibrated peer reviewer: numeric scores (novelty/clarity/soundness/impact), strengths/weaknesses, and a revision roadmap. |
 | [nature:response](./nature/skills/response/) | Draft, audit, or revise point-by-point reviewer response letters and rebuttals for Nature-family manuscript revisions. |
 | [nature:reviewer](./nature/skills/reviewer/) | Simulate 3 Nature-style referee reports plus a cross-review synthesis, grounded in Nature's official editorial criteria. |
 
@@ -56,8 +58,8 @@ together.
 | [nature:academic-search](./nature/skills/academic-search/) | Multi-source literature search, citation verification, and reference management (PubMed, CrossRef, arXiv, Scopus, BibTeX/RIS conversion). |
 | [nature:citation](./nature/skills/citation/) | Add strict Nature/CNS-family citations to manuscript text, splitting passages into segments and exporting reference-manager files. |
 | [nature:reader](./nature/skills/reader/) | Build full-paper Chinese-English side-by-side, figure/table-aware Markdown readers from a paper's PDF, DOI, or text. |
-| [paper-library](./paper-library/) | Keep a local library of papers as parsed markdown with comparable notes and a generated topic index, and find research gaps against it on demand. |
-| [paper-summarizer](./paper-summarizer/) | Summarize research papers with precise location references so readers can quickly find core ideas and navigate to relevant parts. |
+| [paper:library](./paper/skills/library/) | Keep a local library of papers as parsed markdown with comparable notes and a generated topic index, and find research gaps against it on demand. |
+| [paper:summarizer](./paper/skills/summarizer/) | Summarize research papers with precise location references so readers can quickly find core ideas and navigate to relevant parts. |
 
 ### Manuscript Pipeline & Data
 
@@ -67,8 +69,8 @@ together.
 | [nature:data](./nature/skills/data/) | Prepare or audit Nature-ready Data Availability statements, repository plans, dataset citations, and FAIR metadata checklists. |
 | [lieflat-charts](./lieflat-charts/) | Template-driven HTML charts and full-page bilingual reports (Lupi, Basics, Glance, Maps, Interactive galleries) with semantic colour presets. |
 | [nature:figure](./nature/skills/figure/) | Create, audit, or polish submission-grade Nature-style multi-panel figures in Python (matplotlib/seaborn) or R (ggplot2). |
-| [paper-manuscript](./paper-manuscript/) | Generic LaTeX manuscript pipeline: regenerate tables/figures, audit numerical claims, check formatting, and verify cross-references. |
-| [programmatic-manuscript-pipeline](./programmatic-manuscript-pipeline/) | Set up a reproducible LaTeX paper pipeline where every figure, table, and number traces to curated source data. |
+| [paper:manuscript](./paper/skills/manuscript/) | Generic LaTeX manuscript pipeline: regenerate tables/figures, audit numerical claims, check formatting, and verify cross-references. |
+| [paper:pipeline](./paper/skills/pipeline/) | Set up a reproducible LaTeX paper pipeline where every figure, table, and number traces to curated source data. |
 
 ### Planning & Ideation
 
@@ -134,9 +136,10 @@ copy out the directories you need (each skill is self-contained).
 
 ### 1) Codex
 
-> Grouped skills (`nature/skills/<name>/`) are nested one level deeper than Codex
+> Grouped skills (`nature/skills/<name>/`, `paper/skills/<name>/`) are nested one level deeper than Codex
 > and Gemini scan. If they are not picked up, copy or symlink the folders you
-> need to the top level: `ln -s nature/skills/writing "$CODEX_HOME/skills/nature-writing"`.
+> need to the top level: `ln -s nature/skills/writing "$CODEX_HOME/skills/nature-writing"`,
+> `ln -s paper/skills/writing "$CODEX_HOME/skills/paper-writing"`.
 
 ```bash
 git clone https://github.com/lun-ai/skills.git "$CODEX_HOME/skills"
@@ -148,7 +151,7 @@ git clone https://github.com/lun-ai/skills.git "$CODEX_HOME/skills"
 Usage example:
 
 ```text
-Use $ai-paper-writing to improve my paper's Introduction.
+Use $paper-writing to improve my paper's Introduction.
 ```
 
 ### 2) CC (Claude Code)
@@ -171,7 +174,7 @@ git clone https://github.com/lun-ai/skills.git .claude/skills
 > If the target directory already exists, clone to a temporary location and
 > merge instead: `git clone https://github.com/lun-ai/skills.git /tmp/skills && cp -R /tmp/skills/. "$HOME/.claude/skills/"`.
 
-In prompts, explicitly request a skill by name, for example: `Please use the ai-paper-writing skill`.
+In prompts, explicitly request a skill by name, for example: `Please use the research-ideation skill`.
 Grouped skills take their group prefix: `Please use the nature:polishing skill`.
 
 ### 3) Gemini

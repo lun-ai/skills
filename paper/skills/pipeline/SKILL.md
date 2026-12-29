@@ -1,5 +1,5 @@
 ---
-name: programmatic-manuscript-pipeline
+name: pipeline
 description: >
   Programmatic research manuscript pipeline — automates figure/table regeneration and
   number traceability for LaTeX papers. Use when the user wants to: set up a reproducible
@@ -11,7 +11,7 @@ description: >
   to the manuscript", "make the paper reproducible", or structuring a paper repo so
   changing one data file updates everything downstream. Covers the full pipeline: raw
   data → curated artifacts → figures → tables → number macros → PDF. Does NOT cover
-  prose drafting — use academic-paper-writer for that.
+  prose drafting — use paper:writing or nature:writing for that.
 ---
 
 # Manuscript Pipeline
@@ -37,7 +37,7 @@ Before starting any task, determine what the user needs:
 - **Adding/modifying/deleting a paper number** → read `references/number-rules.md`
 - **Updating the pipeline after new results** → read `references/update-cycle.md`
 - **Understanding the data flow** → read the Architecture section below
-- **Final pre-submission audit (typos, numerical claims, cross-references)** → after `make paper-check` passes, use the `paper-manuscript` skill (see Complementary Skills below)
+- **Final pre-submission audit (typos, numerical claims, cross-references)** → after `make paper-check` passes, use the `paper:manuscript` skill (see Complementary Skills below)
 
 ---
 
@@ -227,13 +227,13 @@ Change the upstream collector, regenerate, and let the macro system propagate.
 ## Complementary Skills
 
 This skill covers infrastructure, not correctness auditing or prose. Once the
-pipeline is set up and `make paper-check` passes, use the `paper-manuscript`
+pipeline is set up and `make paper-check` passes, use the `paper:manuscript`
 skill for a final pass: it audits numerical claims in prose, checks
 typos/formatting/spelling consistency, and verifies cross-references (its
 Steps 2–4).
 
 Because every figure, table, and number here already carries provenance in
-`numbers_source/paper_numbers.tsv` / `.json`, point `paper-manuscript`'s Step
+`numbers_source/paper_numbers.tsv` / `.json`, point `paper:manuscript`'s Step
 2a ("trace each number to its source") at that ledger as the "Expected
 source" instead of re-deriving values from table fragments or script output.
 

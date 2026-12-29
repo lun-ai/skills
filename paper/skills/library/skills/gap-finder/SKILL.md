@@ -1,10 +1,10 @@
 ---
 name: gap-finder
 description: >
-  Sub-skill of paper-library. On demand, checks an idea against the library: sharpens the idea
+  Sub-skill of paper:library. On demand, checks an idea against the library: sharpens the idea
   into a testable claim first, then finds the closest work, what it left undone, and whether
   the idea is new. With only topics and no idea, proposes a few candidate ideas from tensions
-  in the library instead of listing gaps. Reached from the paper-library router, or by "is
+  in the library instead of listing gaps. Reached from the paper:library router, or by "is
   this novel", "find the gap", "what hasn't been done on X", "brainstorm directions".
 ---
 

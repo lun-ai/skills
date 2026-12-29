@@ -1,17 +1,17 @@
 ---
 name: library-keeper
 description: >
-  Sub-skill of paper-library. Maintains the library: bootstrap a new one, adopt an existing
+  Sub-skill of paper:library. Maintains the library: bootstrap a new one, adopt an existing
   bibliography, add papers (fetch, convert to markdown, write the note), fill summaries and
   compare fields, sort into topics, re-fetch revised papers, rebuild and check the index.
-  Reached from the paper-library router, or by "add this paper", "import these", "update the
+  Reached from the paper:library router, or by "add this paper", "import these", "update the
   library", "re-sort the topics", "fill in the notes".
 ---
 
 # Library keeper
 
 Formats: [../../references/format.md](../../references/format.md). `S` below is the
-paper-library skill directory, `L` the library directory.
+paper:library skill directory, `L` the library directory.
 
 ## Bootstrap
 

@@ -29,7 +29,7 @@ experiment whose status is Running or Done).
 **Automatically**, without asking, at these points:
 
 1. **Before a write-up draws on an experiment.** A paper section, report, slide deck or blog
-   post (including the `darkroom`, `blog`, `paper-manuscript` and `ai-paper-writing` skills)
+   post (including the `darkroom`, `blog`, `paper:manuscript` and `paper:writing` skills)
    that will describe E###'s setup or quote its results. Skip only when `e###/checks.md`
    already has a check dated on or after the registry's Updated date with no open mismatch.
 2. **When an experiment's status becomes Done.**

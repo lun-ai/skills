@@ -1,5 +1,5 @@
 ---
-name: paper-summarizer
+name: summarizer
 description: >
   Summarise academic research papers with precise location references so the user can quickly grasp core ideas,
   methods, and findings — and then navigate directly to the parts that matter most to them.

@@ -1,0 +1,6 @@
+{
+  "name": "paper",
+  "description": "Research paper family with one entry point: guide (which skill for which stage), writing, reviewer, manuscript audit, reproducible manuscript pipeline, summarizer, and paper library.",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}
