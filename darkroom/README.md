@@ -1,10 +1,10 @@
 # Darkroom
 
-The project's plan files, logs and results are the **negatives**. A post and a deck are both
-**prints**, developed from them and never invented. Claude develops, checks and prints. The
+The project's plan files, logs and results are the **negatives**. A post, a deck and a video are
+all **prints**, developed from them and never invented. Claude develops, checks and prints. The
 author's words stay the author's.
 
-Darkroom is a group of two sub-skills. This file says which one to follow and holds the rules
+Darkroom is a group of three sub-skills. This file says which one to follow and holds the rules
 both share. It is not a skill itself: the group has no top-level `SKILL.md`, so each sub-skill is
 listed and triggered under its own name.
 
@@ -14,10 +14,12 @@ listed and triggered under its own name.
 |---|---|---|
 | A blog post or series, a write-up of what was tried, "rebuild", a `blog.toml` exists | [skills/blog/SKILL.md](skills/blog/SKILL.md) | `darkroom:blog` |
 | A deck, a talk, a presentation, a `.pptx` or Google Slides file, a `LINK.txt` exists | [skills/slides/SKILL.md](skills/slides/SKILL.md) | `darkroom:slides` |
+| A narrated explainer video (MP4) for a post or a paper, an animation of the paper's figures, a video folder with a `manifest.json` exists | [skills/video/SKILL.md](skills/video/SKILL.md) | `darkroom:video` |
 
 Each sub-skill works on its own and can be named directly, by the user or by another skill. When
 both are wanted for one project, do the blog first: the deck then reuses the series' negatives
-(`retrospective.md`), its story and its figures instead of gathering them again.
+(`retrospective.md`), its story and its figures instead of gathering them again. A video
+accompanies a post: when the post exists, the video follows its order and wording.
 
 Read the shared ground below, then the sub-skill's file in full. A sub-skill reached directly
 sends its reader back here for the shared ground.
@@ -65,14 +67,19 @@ darkroom/
   references/figures.md       shared: readout rules for every data chart
   skills/blog/                darkroom:blog    SKILL.md, references/, scripts/, assets/
   skills/slides/              darkroom:slides  SKILL.md, references/, scripts/
+  skills/video/               darkroom:video   SKILL.md, scripts/, assets/
   .claude-plugin/plugin.json  makes the folder a group, so the sub-skills are darkroom:<name>
 ```
 
-A rule that both sub-skills need goes in this file or in `references/`, once. A rule only one
+A rule that more than one sub-skill needs goes in this file or in `references/`, once. A rule only one
 needs goes in that sub-skill's folder.
 
 <!--
 CHANGE LOG
+v13 2026-12-22: third sub-skill, darkroom:video (skills/video): a narrated explainer MP4 built from
+  the paper's figures, at the author's request after the ProClaim LinkedIn video. Its own history
+  is in skills/video/SKILL.md. Outstanding there: whether a small table that is itself a paper
+  figure may appear in a video, given rule 6.
 v12 2026-12-09: shared rule "a visualisation, never a table" (under rule 6), with a replacement
   guide in references/figures.md. The author: "avoid using tables, always use visualisations over
   tables", after finding a table of lens words in the metacognition series not comprehensible.

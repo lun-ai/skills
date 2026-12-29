@@ -1,0 +1,256 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TITLE in 90 seconds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* One paper-toned stage that plays the scenes in order, one idea each.
+   All sizes are in cqmin (1% of the stage's shorter side), so 16:9 and 1:1 render from the same page.
+   Edit the scenes in <div class="stage">; leave the script at the bottom alone. */
+:root {
+  --bg: #f6f4ee; --paper: #fffdf9; --ink: #1e1d1a; --muted: #6a665d; --rule: #e2ddd2; --grid: #e8e3d8;
+  --accent: #a9502c;            /* the one emphasis colour */
+  --hue-a: #0b7a80; --hue-b: #c26a00; --hue-c: #2e8b3d;   /* three more hues: set them to the paper figure's own colours */
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55 }
+.wrap { max-width: 920px; margin: 0 auto; padding: 32px 16px 56px; display: grid; gap: 18px }
+
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--paper); color: var(--ink);
+  border-radius: 8px; border: 1px solid var(--rule); overflow: hidden; container-type: size; justify-self: center }
+.stage[data-format="square"] { aspect-ratio: 1 / 1; max-width: 600px }
+
+.scene { position: absolute; inset: 0; padding: 8cqmin 9cqmin; display: flex; flex-direction: column; justify-content: center; gap: 4cqmin;
+  opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s }
+.scene.active { opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s }
+
+/* text */
+.label { font-family: var(--mono); font-size: 2.4cqmin; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.h { font-family: var(--display); font-weight: 400; font-size: 7cqmin; line-height: 1.1; letter-spacing: -0.012em; margin: 0; text-wrap: balance; max-width: 24ch }
+.h.m { font-size: 5.8cqmin; max-width: none }
+.sub { font-size: 3.2cqmin; color: var(--muted); margin: 0; max-width: 52ch; text-wrap: pretty }
+.a { color: var(--accent) } .ha { color: var(--hue-a) } .hb { color: var(--hue-b) } .hc { color: var(--hue-c) }
+
+/* entrance: an element with class "rise" fades up at --d seconds into its scene.
+   Write --d by hand, or give the element data-cue="N" to start it with spoken sentence N of the scene. */
+.scene.active .rise { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0s) }
+@keyframes rise { from { opacity: 0; transform: translateY(2cqmin) } to { opacity: 1; transform: none } }
+
+/* layouts */
+.split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 6cqmin; align-items: center }
+.split.figfirst { grid-template-columns: .8fr 1.2fr }   /* when the figure needs the room more than the words do */
+.stage[data-format="square"] .split { grid-template-columns: 1fr; gap: 4cqmin }
+.col { display: flex; flex-direction: column; gap: 4cqmin }
+
+/* paper figures: PNG on a white ground, blended into the paper tone */
+.fig { position: relative; overflow: hidden; background: var(--paper) }
+.fig img { display: block; width: 100%; height: auto; mix-blend-mode: multiply }
+.fig.tall { height: var(--fh, 46cqh); align-self: flex-start }   /* height-limited figure (a table, a portrait panel) */
+.fig.tall img { height: 100%; width: auto }
+.fig.small { max-width: 62cqmin; justify-self: center }
+
+/* numbered points, in the figure's hues */
+.point { display: flex; align-items: center; gap: 4cqmin }
+.point .h { max-width: none; font-size: 5.6cqmin }
+.num { flex: none; width: 9cqmin; height: 9cqmin; border-radius: 50%; display: grid; place-items: center;
+  font: 600 5cqmin var(--body); color: #fff; background: var(--c, var(--accent)) }
+.pair { display: grid; gap: 1.6cqmin } .pair .sub { font-size: 3.8cqmin; color: var(--ink); max-width: none }
+
+/* spotlight and ring over a figure. Position with --x --y --w --h (percent of the figure).
+   Keep a mark 1% inside the figure's edge: the figure clips anything beyond it.
+   .spot veils the rest of the figure; .ring only outlines. Both appear at --d and leave at --out (omit to stay). */
+.spot, .ring { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  border-radius: 1.6cqmin; opacity: 0; pointer-events: none; outline: .4cqmin solid var(--c, var(--accent)) }
+.spot { box-shadow: 0 0 0 200cqmax rgba(255, 253, 249, .78) }
+.ring { background: color-mix(in srgb, var(--c, var(--accent)) 8%, transparent) }
+.scene.active .spot, .scene.active .ring {
+  animation: markin .5s ease var(--d, 0s) both, markout .5s ease var(--out, 99999s) forwards }
+@keyframes markin { from { opacity: 0 } to { opacity: 1 } }
+@keyframes markout { from { opacity: 1 } to { opacity: 0 } }
+
+/* bars: --v is the value as a percentage of the track; class "me" marks the bars the sentence is about.
+   A row with class "rise" and data-cue="N" appears, and fills, when sentence N starts. */
+.bars { display: grid; gap: 2.4cqmin; max-width: 110cqmin }
+.bar { display: grid; grid-template-columns: 30cqmin 1fr 10cqmin; align-items: center; gap: 2.4cqmin; font-size: 3cqmin }
+.bar .trk { height: 1.4cqmin; background: var(--grid); border-radius: 99px; position: relative; overflow: hidden }
+.bar .trk i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--muted); border-radius: inherit;
+  transition: width 1.2s cubic-bezier(.2, .8, .2, 1) var(--d, .4s) }
+.scene.active .bar .trk i { width: calc(var(--v) * 1%) }
+.bar .val { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--muted) }
+.bar.me .trk i { background: var(--accent) }
+.bar.me .val, .bar.me span:first-child { color: var(--accent) }
+.bars[style*="--mark"] .trk::after { content: ""; position: absolute; left: calc(var(--mark) * 1%); top: 0; bottom: 0; width: .3cqmin; background: var(--ink); opacity: .55 }
+
+/* quoted example */
+.claim { font-family: var(--display); font-style: italic; font-size: 6cqmin; line-height: 1.2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5cqmin 3cqmin }
+.tag { font-family: var(--mono); font-style: normal; font-size: 2.4cqmin; letter-spacing: .06em; padding: .3em .7em; border-radius: 4px; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent) }
+
+.prog { position: absolute; left: 9cqmin; right: 9cqmin; bottom: 4cqmin; display: flex; gap: 1cqmin }
+.prog button { flex: 1; height: 5px; padding: 0; border: 0; background: var(--grid); border-radius: 99px; cursor: pointer; position: relative; overflow: hidden }
+.prog button i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--muted) }
+.controls { display: flex; justify-content: center; gap: 8px }
+.btn { font: 500 .88rem var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 8px 14px; border-radius: 8px; cursor: pointer }
+</style>
+
+<div class="wrap">
+  <div class="stage" id="stage" data-format="wide" role="region" aria-label="Animated explainer">
+
+    <!-- One <section class="scene"> per narration line, in the same order as narration.json.
+         data-dur and data-cues are written by narrate.py: do not edit them by hand.
+         The first scene carries class "active". Delete the patterns you do not use. -->
+
+    <!-- PATTERN question: the opening question beside the paper's motivating figure -->
+    <section class="scene active" data-dur="8000">
+      <div class="split">
+        <div class="col">
+          <div class="label rise">PROJECT · VENUE YEAR</div>
+          <h2 class="h rise" style="--d:.2s;max-width:17ch">The question the work answers, with <span class="a">its key phrase</span> marked?</h2>
+        </div>
+        <div class="fig rise" style="--d:.9s"><img src="figs/motivation.png" alt="What the figure shows, in one sentence."></div>
+      </div>
+    </section>
+
+    <!-- PATTERN points: two or three numbered points, each appearing with its spoken sentence -->
+    <section class="scene" data-dur="10000">
+      <div class="label rise">VENUE YEAR</div>
+      <h2 class="h m rise" style="--d:.2s">We show that <span class="a">two things matter</span>.</h2>
+      <div class="point rise" data-cue="2"><span class="num" style="--c:var(--hue-a)">1</span><h2 class="h">The first <span class="ha">thing</span></h2></div>
+      <div class="point rise" data-cue="3"><span class="num" style="--c:var(--hue-b)">2</span><h2 class="h">The second <span class="hb">thing</span></h2></div>
+    </section>
+
+    <!-- PATTERN figure: a full-width paper figure with one sentence under it -->
+    <section class="scene" data-dur="12000">
+      <div class="label rise">HOW IT WORKS</div>
+      <div class="fig rise" style="--d:.2s"><img src="figs/overview.png" alt="What the figure shows."></div>
+      <p class="sub rise" data-cue="2">The one sentence the viewer should take from this figure.</p>
+    </section>
+
+    <!-- PATTERN spotlight: the same figure, with parts lit in turn as they are named.
+         --x --y --w --h are percentages of the figure; data-cue starts a mark, data-until ends it. -->
+    <section class="scene" data-dur="11000">
+      <div class="label rise">TWO PARTS</div>
+      <div class="fig"><img src="figs/overview.png" alt="The same figure, with two parts highlighted in turn.">
+        <i class="spot" data-cue="2" data-until="3" style="--x:30%;--y:4%;--w:24%;--h:84%;--c:var(--hue-a)"></i>
+        <i class="spot" data-cue="3" style="--x:57%;--y:4%;--w:24%;--h:62%;--c:var(--hue-b)"></i></div>
+      <div class="pair">
+        <p class="sub rise" data-cue="2"><span class="ha">(1)</span> What the first part does</p>
+        <p class="sub rise" data-cue="3"><span class="hb">(2)</span> What the second part does</p>
+      </div>
+    </section>
+
+    <!-- PATTERN tall figure: a headline over a height-limited figure -->
+    <section class="scene" data-dur="14000">
+      <div class="label rise">THE DATA</div>
+      <h2 class="h m rise" style="--d:.1s"><span class="a">N things</span> from somewhere</h2>
+      <div class="fig tall rise" style="--d:.8s"><img src="figs/data.png" alt="What the figure shows."></div>
+      <p class="sub rise" data-cue="2">Why this data can be trusted, in plain words.</p>
+    </section>
+
+    <!-- PATTERN bars: the one chart of numbers. --mark draws a reference line at that percentage. -->
+    <section class="scene" data-dur="10000">
+      <div class="label rise">FINDING</div>
+      <h2 class="h m rise" style="--d:.1s">The finding, as a <span class="a">sentence</span>.</h2>
+      <div class="bars" style="--mark:50">
+        <div class="bar rise" data-cue="2"><span>Group one</span><div class="trk"><i style="--v:86"></i></div><span class="val">0.86</span></div>
+        <div class="bar me rise" data-cue="2"><span>Group two</span><div class="trk"><i style="--v:46"></i></div><span class="val">0.46</span></div>
+      </div>
+      <p class="sub rise" data-cue="3">What the bars measure and what the line marks.</p>
+    </section>
+
+    <!-- PATTERN close-up: a finding beside a crop of the figure it belongs to, with a ring on the part named.
+         .fig.small caps a square or tall crop; drop "small" and add "figfirst" to .split for a wide, detailed one. -->
+    <section class="scene" data-dur="9000">
+      <div class="split">
+        <div class="col">
+          <div class="label rise">FINDING</div>
+          <h2 class="h rise" style="--d:.2s;max-width:16ch">The finding, with <span class="ha">its key phrase</span> marked.</h2>
+          <p class="sub rise" style="--d:3s">The comparison it rests on, in plain words.</p>
+        </div>
+        <div class="fig small"><img src="figs/overview_part.png" alt="The part of the figure this finding is about.">
+          <i class="ring" style="--d:1.6s;--x:13%;--y:49.5%;--w:76%;--h:13%"></i></div>
+      </div>
+    </section>
+
+    <!-- PATTERN example: one concrete case in the paper's own words -->
+    <section class="scene" data-dur="9000">
+      <div class="label rise">AN EXAMPLE</div>
+      <div class="claim rise" style="--d:.2s">“An example sentence from the data.” <span class="tag rise" style="--d:1.4s">LABEL</span></div>
+      <p class="sub rise" data-cue="2">What happened to it and why that matters.</p>
+    </section>
+
+    <!-- PATTERN links: where to find the work -->
+    <section class="scene" data-dur="4500">
+      <div class="label rise">PAPER, CODE AND DATA</div>
+      <h2 class="h m rise" style="--d:.1s;white-space:nowrap">arxiv.org/abs/<span class="a">0000.00000</span></h2>
+      <h2 class="h m rise" style="--d:.5s;white-space:nowrap">github.com/org/<span class="a">repo</span></h2>
+    </section>
+
+    <nav class="prog" id="prog" aria-label="Scenes"></nav>
+  </div>
+
+  <div class="controls"><button class="btn" id="play" type="button">Pause</button></div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll('.scene'));
+  var prog = document.getElementById('prog');
+  var playBtn = document.getElementById('play');
+
+  // data-cue="N" starts an element with spoken sentence N of its scene; data-until="N" ends a mark there.
+  scenes.forEach(function (s) {
+    var cues = (s.dataset.cues || '').split(',').filter(Boolean).map(Number);
+    function at(n) { return cues.length ? cues[Math.min(+n, cues.length) - 1] : 0 }
+    s.querySelectorAll('[data-cue]').forEach(function (el) { el.style.setProperty('--d', at(el.dataset.cue) + 's') });
+    s.querySelectorAll('[data-until]').forEach(function (el) { el.style.setProperty('--out', (at(el.dataset.until) - .4) + 's') });
+  });
+
+  var segs = scenes.map(function (s, k) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Scene ' + (k + 1));
+    b.appendChild(document.createElement('i'));
+    b.addEventListener('click', function () { go(k) });
+    prog.appendChild(b);
+    return b;
+  });
+
+  var idx = 0, playing = true, t0 = performance.now(), elapsed = 0;
+
+  function go(k) {
+    idx = (k + scenes.length) % scenes.length;
+    scenes.forEach(function (s) { s.classList.remove('active') });
+    void stage.offsetWidth; // restart CSS animations
+    scenes[idx].classList.add('active');
+    segs.forEach(function (b, j) { b.firstChild.style.width = j < idx ? '100%' : '0' });
+    elapsed = 0; t0 = performance.now();
+  }
+
+  function frame(now) {
+    if (playing) {
+      var p = (elapsed + now - t0) / +scenes[idx].dataset.dur;
+      segs[idx].firstChild.style.width = Math.min(100, p * 100) + '%';
+      if (p >= 1) go(idx + 1);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (playing) { elapsed += performance.now() - t0 } else { t0 = performance.now() }
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(idx + 1);
+    else if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+
+  go(0);
+  requestAnimationFrame(frame);
+})();
+</script>
