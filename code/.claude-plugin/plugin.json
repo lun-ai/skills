@@ -1,0 +1,6 @@
+{
+  "name": "code",
+  "description": "Codebase design family with one entry point: guide, throwaway prototypes, architecture review, and per-repo setup for the engineering skills.",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}

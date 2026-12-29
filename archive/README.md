@@ -4,7 +4,7 @@ Retired skills. A skill moved here is no longer loaded by Claude Code, because s
 discovered at the top level of this repository, and it is left out of the catalog in the main
 `README.md`.
 
-To restore one, move its folder back to the top level and run `update-skills-readme`.
+To restore one, move its folder into the family it fits (or the top level) and run `skillkit:update-skills-readme`.
 
 | Skill | Retired | Reason |
 |---|---|---|

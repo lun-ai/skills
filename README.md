@@ -1,7 +1,5 @@
 # Skills: Research Paper Writing
 
-[中文介绍](./README_zh.md).
-
 > Some skills in this repository came from Prof. Peng Sida (彭思达)'s notes:
 > https://pengsida.notion.site/c1a22465a0fa4b15a12985223916048e
 > Prof. Peng's original repository:
@@ -11,27 +9,44 @@
 
 ## Repository Overview
 
-This repository currently provides **51 skills**, organized into the
+This repository currently provides **57 skills**, organized into the
 following groups. Each skill is a self-contained package: its directory
 contains a `SKILL.md` with the core workflow and usage rules, plus any
 supporting `references/`.
 
-Related skills are grouped as plugin families: the `nature/` and `paper/` directories each hold
-`.claude-plugin/plugin.json` and one skill per `skills/<name>/` folder. Claude
-Code loads such a folder as a group, so its skills are invoked with a prefix
-(`nature:writing`, `paper:manuscript`, ...) and can be enabled or disabled
-together. For paper work, start from `paper:guide`: it maps each stage to the skill
-that covers it, across both families.
+Related skills are grouped as plugin families. Each family folder holds
+`.claude-plugin/plugin.json` and one skill per `skills/<name>/` folder. Claude Code loads
+such a folder as a group, so its skills are invoked with a prefix (`plan:grilling`,
+`paper:manuscript`, ...) and can be enabled or disabled together.
+
+| Family | Start from | For |
+|---|---|---|
+| `paper` | `paper:guide` | Papers and manuscripts, from reading to rebuttal; also routes to `nature` |
+| `nature` | `paper:guide` | Nature-family writing, figures, citations and response letters |
+| `darkroom` | [its README](./darkroom/README.md) | Blog posts, slides and videos about the user's own work |
+| `plan` | `plan:guide` | Interviews, decision maps and ideation before building |
+| `learn` | `learn:guide` | Understanding a topic or preparing for an interview |
+| `visual` | `visual:guide` | Explainer pages, diagrams and chart reports |
+| `code` | `code:guide` | Prototypes and codebase architecture |
+| `skillkit` | `skillkit:guide` | Finding, writing and fixing skills |
+| `infra` | `infra:guide` | Slurm, GPUs and AI gateways |
+
+`research-dashboard` and `blog` stand alone and route to sub-skills of their own.
+`dataset-card`, `handoff` and `obsidian-vault` are single skills. For the skills moved out of
+the top level, the old name is the part after the colon; `paper:guide` lists the shortened
+paper names.
 
 <!-- SKILLS-CATALOG:START -->
-### Learning & Skill-Building
+### Learning
 
 | Skill | Description |
 |---|---|
-| [AI-mental-gym](./AI-mental-gym/) | Guide hands-on coding reps for any build-from-scratch topic via concept briefs, gap-fill skeletons, and critique — without giving away solutions. |
-| [AI-mental-gym-checklist](./AI-mental-gym-checklist/) | Generate a phased CHECKLIST.md of gym-able build items and depth-checkpoint questions for a new build-from-scratch learning project. |
-| [cornerman](./cornerman/) | Prepare for a specific technical interview from its spec: a time-budgeted prep checklist, then timed mock rounds, drills and warm-ups with feedback. |
-| [flyover](./flyover/) | Get a fast high-level view of an unfamiliar topic: map its key concepts, explain each in your own words, and get corrected. |
+| [learn:guide](./learn/skills/guide/) | Entry point for learning a topic: breadth, one concept, building it yourself, or interview preparation. |
+| [learn:AI-mental-gym](./learn/skills/AI-mental-gym/) | Guide hands-on coding reps for any build-from-scratch topic via concept briefs, gap-fill skeletons, and critique — without giving away solutions. |
+| [learn:AI-mental-gym-checklist](./learn/skills/AI-mental-gym-checklist/) | Generate a phased CHECKLIST.md of gym-able build items and depth-checkpoint questions for a new build-from-scratch learning project. |
+| [learn:cornerman](./learn/skills/cornerman/) | Prepare for a specific technical interview from its spec: a time-budgeted prep checklist, then timed mock rounds, drills and warm-ups with feedback. |
+| [learn:explain-concept](./learn/skills/explain-concept/) | Explain a complex or technical concept in an easy-to-understand way using a fable or toy story. |
+| [learn:flyover](./learn/skills/flyover/) | Get a fast high-level view of an unfamiliar topic: map its key concepts, explain each in your own words, and get corrected. |
 
 ### Writing & Polishing
 
@@ -67,7 +82,6 @@ that covers it, across both families.
 |---|---|
 | [dataset-card](./dataset-card/) | Produce a Datasheets-for-Datasets card with a Hugging Face header whose statistics — scale, label noise ceiling, duplicates, group structure, leakage — are computed from the data files rather than quoted. |
 | [nature:data](./nature/skills/data/) | Prepare or audit Nature-ready Data Availability statements, repository plans, dataset citations, and FAIR metadata checklists. |
-| [lieflat-charts](./lieflat-charts/) | Template-driven HTML charts and full-page bilingual reports (Lupi, Basics, Glance, Maps, Interactive galleries) with semantic colour presets. |
 | [nature:figure](./nature/skills/figure/) | Create, audit, or polish submission-grade Nature-style multi-panel figures in Python (matplotlib/seaborn) or R (ggplot2). |
 | [paper:manuscript](./paper/skills/manuscript/) | Generic LaTeX manuscript pipeline: regenerate tables/figures, audit numerical claims, check formatting, and verify cross-references. |
 | [paper:pipeline](./paper/skills/pipeline/) | Set up a reproducible LaTeX paper pipeline where every figure, table, and number traces to curated source data. |
@@ -76,15 +90,15 @@ that covers it, across both families.
 
 | Skill | Description |
 |---|---|
-| [decision-mapping](./decision-mapping/) | Turn a loose idea into a sequenced map of investigation tickets, then drive them to resolution one at a time. |
-| [explain-concept](./explain-concept/) | Explain a complex or technical concept in an easy-to-understand way using a fable or toy story. |
-| [framework-design-alternatives](./framework-design-alternatives/) | Brainstorm alternative architectures for a software framework, library, SDK, or protocol, with trade-offs for each option. |
-| [grill-experiment](./grill-experiment/) | Interview that walks an experimental design through fourteen aspects, from prior beliefs to decision rules, until each is settled or open. |
-| [grill-me](./grill-me/) | Stress-test a plan or design through a relentless structured interview. |
-| [grill-with-docs](./grill-with-docs/) | Stress-test a plan through a relentless interview while producing ADRs and a glossary along the way. |
-| [grilling](./grilling/) | Interview the user relentlessly about a plan or design before building starts. |
-| [reflect](./reflect/) | Pause mid-task and offer a menu of reflection lenses — pivotal question, failure backtrace, real problem, standard-answer critique, contradicting variables, fact/interpretation/test split, act-as-me. |
-| [research-ideation](./research-ideation/) | Develop a research idea into a concrete proposal, paper plan, or experimental design through structured questioning. |
+| [plan:guide](./plan/skills/guide/) | Entry point for thinking a plan through: which interview, map, lens or ideation skill fits the need. |
+| [plan:decision-mapping](./plan/skills/decision-mapping/) | Turn a loose idea into a sequenced map of investigation tickets, then drive them to resolution one at a time. |
+| [plan:framework-design-alternatives](./plan/skills/framework-design-alternatives/) | Brainstorm alternative architectures for a software framework, library, SDK, or protocol, with trade-offs for each option. |
+| [plan:grill-experiment](./plan/skills/grill-experiment/) | Interview that walks an experimental design through fourteen aspects, from prior beliefs to decision rules, until each is settled or open. |
+| [plan:grill-me](./plan/skills/grill-me/) | Stress-test a plan or design through a relentless structured interview. |
+| [plan:grill-with-docs](./plan/skills/grill-with-docs/) | Stress-test a plan through a relentless interview while producing ADRs and a glossary along the way. |
+| [plan:grilling](./plan/skills/grilling/) | Interview the user relentlessly about a plan or design before building starts. |
+| [plan:reflect](./plan/skills/reflect/) | Pause mid-task and offer a menu of reflection lenses — pivotal question, failure backtrace, real problem, standard-answer critique, contradicting variables, fact/interpretation/test split, act-as-me. |
+| [plan:research-ideation](./plan/skills/research-ideation/) | Develop a research idea into a concrete proposal, paper plan, or experimental design through structured questioning. |
 | [research-dashboard](./research-dashboard/) | Track a multi-question research/engineering effort as a dashboard of areas, each with its own effort-scoped plan file, updated as work lands. |
 
 ### Presentation
@@ -95,37 +109,50 @@ that covers it, across both families.
 | [darkroom:slides](./darkroom/skills/slides/) | Build a talk as a browser-edited deck that explains with icons, schematics and colour instead of text, exported to PowerPoint at the end. |
 | [nature:paper2ppt](./nature/skills/paper2ppt/) | Turn a paper, preprint, or reading notes into a Chinese PPTX deck for journal clubs, group meetings, or talks. |
 
-### Engineering & Prototyping
+### Visual Explanation
 
 | Skill | Description |
 |---|---|
-| [excalidraw-diagram](./excalidraw-diagram/) | Create Excalidraw diagram JSON files that argue visually — workflows, architectures, repo layouts — with a Playwright render-and-check loop. Vendored from [coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill). |
-| [improve-codebase-architecture](./improve-codebase-architecture/) | Scan a codebase for architecture-deepening opportunities, presented as a visual HTML report with guided follow-up. |
-| [prototype](./prototype/) | Build a throwaway prototype — a runnable terminal app for logic questions or multiple toggleable UI variations. |
-| [setup-matt-pocock-skills](./setup-matt-pocock-skills/) | One-time repo setup for the engineering skills: issue tracker, triage labels, and domain doc layout. |
+| [visual:guide](./visual/skills/guide/) | Entry point for showing something: page, diagram, chart report, manuscript figure or slides. |
+| [visual:answer-me-with-html](./visual/skills/answer-me-with-html/) | Turn an answer into a one-page visual HTML explainer from a short Markdown draft, using the bundled CLI. |
+| [visual:excalidraw-diagram](./visual/skills/excalidraw-diagram/) | Create Excalidraw diagram JSON files that argue visually — workflows, architectures, repo layouts — with a Playwright render-and-check loop. Vendored from [coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill). |
+| [visual:lieflat-charts](./visual/skills/lieflat-charts/) | Template-driven HTML charts and full-page bilingual reports (Lupi, Basics, Glance, Maps, Interactive galleries) with semantic colour presets. |
 
-### Notes & Knowledge
+### Codebase Design & Prototyping
 
 | Skill | Description |
 |---|---|
+| [code:guide](./code/skills/guide/) | Entry point for codebase design: prototype, architecture review, or repository setup. |
+| [code:improve-codebase-architecture](./code/skills/improve-codebase-architecture/) | Scan a codebase for architecture-deepening opportunities, presented as a visual HTML report with guided follow-up. |
+| [code:prototype](./code/skills/prototype/) | Build a throwaway prototype — a runnable terminal app for logic questions or multiple toggleable UI variations. |
+| [code:setup-matt-pocock-skills](./code/skills/setup-matt-pocock-skills/) | One-time repo setup for the engineering skills: issue tracker, triage labels, and domain doc layout. |
+
+### Notes & Handoff
+
+| Skill | Description |
+|---|---|
+| [handoff](./handoff/) | Compact the current conversation into a handoff document another agent can pick up. |
 | [obsidian-vault](./obsidian-vault/) | Search, create, and organize notes in an Obsidian vault with wikilinks and index notes. |
 
-### Skill & Repo Tooling
+### Skill Tooling
 
 | Skill | Description |
 |---|---|
-| [find-skills](./find-skills/) | Discover and install agent skills matching a capability the user is looking for. |
-| [handoff](./handoff/) | Compact the current conversation into a handoff document another agent can pick up. |
-| [skill-improver](./skill-improver/) | Analyze a session where a skill misfired and iteratively improve that skill's instructions. Use only when explicitly requested. |
-| [update-skills-readme](./update-skills-readme/) | Regenerate the categorized skills catalog in README.md and README_zh.md from the current skill directories in this repo. |
-| [writing-great-skills](./writing-great-skills/) | Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable. |
+| [skillkit:guide](./skillkit/skills/guide/) | Entry point for working on skills, with the rules for grouping them in this repository. |
+| [skillkit:find-skills](./skillkit/skills/find-skills/) | Discover and install agent skills matching a capability the user is looking for. |
+| [skillkit:skill-improver](./skillkit/skills/skill-improver/) | Analyze a session where a skill misfired and iteratively improve that skill's instructions. Use only when explicitly requested. |
+| [skillkit:update-skills-readme](./skillkit/skills/update-skills-readme/) | Regenerate the categorized skills catalog in README.md from the current skills in this repo. |
+| [skillkit:writing-great-skills](./skillkit/skills/writing-great-skills/) | Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable. |
 
-### HPC & Infrastructure
+### Compute & Gateways
 
 | Skill | Description |
 |---|---|
-| [slurm](./slurm/) | General strategies for orchestrating HPC work through Slurm: job submission, resource requests, and lifecycle management. |
-| [slurm-gpu-probe](./slurm-gpu-probe/) | Probe Slurm GPU availability by type and node — free/used counts, start-time estimates — to plan GPU-heavy jobs. |
+| [infra:guide](./infra/skills/guide/) | Entry point for compute and model access: Slurm jobs, free GPUs, and AI gateways. |
+| [infra:magpie-switch-back](./infra/skills/magpie-switch-back/) | Move Claude Code from the magpie gateway back to the Claude subscription and recover the sessions it stranded. |
+| [infra:slurm](./infra/skills/slurm/) | General strategies for orchestrating HPC work through Slurm: job submission, resource requests, and lifecycle management. |
+| [infra:slurm-gpu-probe](./infra/skills/slurm-gpu-probe/) | Probe Slurm GPU availability by type and node — free/used counts, start-time estimates — to plan GPU-heavy jobs. |
+| [infra:switchboard](./infra/skills/switchboard/) | Use the EMBL-EBI managed AI gateway: API calls, model choice, keys, budgets, and error troubleshooting. |
 <!-- SKILLS-CATALOG:END -->
 
 ## Installation
@@ -136,7 +163,7 @@ copy out the directories you need (each skill is self-contained).
 
 ### 1) Codex
 
-> Grouped skills (`nature/skills/<name>/`, `paper/skills/<name>/`) are nested one level deeper than Codex
+> Grouped skills (`<family>/skills/<name>/`) are nested one level deeper than Codex
 > and Gemini scan. If they are not picked up, copy or symlink the folders you
 > need to the top level: `ln -s nature/skills/writing "$CODEX_HOME/skills/nature-writing"`,
 > `ln -s paper/skills/writing "$CODEX_HOME/skills/paper-writing"`.
@@ -174,7 +201,7 @@ git clone https://github.com/lun-ai/skills.git .claude/skills
 > If the target directory already exists, clone to a temporary location and
 > merge instead: `git clone https://github.com/lun-ai/skills.git /tmp/skills && cp -R /tmp/skills/. "$HOME/.claude/skills/"`.
 
-In prompts, explicitly request a skill by name, for example: `Please use the research-ideation skill`.
+In prompts, explicitly request a skill by name, for example: `Please use the dataset-card skill`.
 Grouped skills take their group prefix: `Please use the nature:polishing skill`.
 
 ### 3) Gemini

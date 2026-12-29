@@ -1,0 +1,6 @@
+{
+  "name": "skillkit",
+  "description": "Skills for working on skills, with one entry point: guide, find and install, write, improve after a failure, and refresh this repository's catalog.",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "visual",
+  "description": "Visual explanation family with one entry point: guide, one-page HTML explainers, Excalidraw diagrams, and template-driven HTML charts and reports.",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}

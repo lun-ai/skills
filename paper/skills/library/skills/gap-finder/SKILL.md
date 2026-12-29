@@ -25,9 +25,9 @@ Get the idea into this form before searching anything:
 > **consequence**.
 
 If the user's idea does not fill all four slots, ask for the missing ones, one question at a
-time, each with your recommended answer (the `grilling` skill's manner). Stop when the four
+time, each with your recommended answer (the `plan:grilling` skill's manner). Stop when the four
 slots are filled; this is a few questions, not a design review. For the full design, hand
-over to `grill-experiment` afterwards.
+over to `plan:grill-experiment` afterwards.
 
 **If the user has topics but no idea,** do not list gaps. Read `COMPARE.md` for those topics
 and offer three candidate claims in the form above, each built from a tension you can point

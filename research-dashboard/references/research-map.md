@@ -105,9 +105,9 @@ current registry and statuses.
 
 ## The map page
 
-**Default format: `answer-me-with-html`.** `scripts/render_map.py` turns the registry and the
+**Default format: `answer-me-with-html` (the `visual:answer-me-with-html` skill).** `scripts/render_map.py` turns the registry and the
 experiment list into a draft (`pages/research-map.am.md`), renders it into
-`pages/research-map.html` with the bundled CLI of the `answer-me-with-html` skill, and rewrites
+`pages/research-map.html` with the bundled CLI of the `visual:answer-me-with-html` skill, and rewrites
 the `### Map` section to link both:
 
 ```markdown
@@ -151,7 +151,7 @@ experiment's topic-file section and from its registry Links cell. `check_map.py`
 linked `.html` file that does not exist.
 
 The CLI needs Node.js 20 or newer. If `node` is missing or older, follow the
-`answer-me-with-html` skill's instructions, which ask the user before installing anything.
+`visual:answer-me-with-html` skill's instructions, which ask the user before installing anything.
 Otherwise use the ASCII format for that session and say so.
 
 **Other formats.** Choose one with `--format`; later runs keep it:
@@ -160,7 +160,7 @@ Otherwise use the ASCII format for that session and say so.
   branches, experiments are leaves, and each leaf shows its `uses:` and `from:` inline. Use it
   when the user reads the dashboard in a terminal or has no Node.js.
 - **`excalidraw`** links `pages/research-map.excalidraw` from the Map section. Draw the file
-  with the `excalidraw-diagram` skill from the registry, for presentations and meetings.
+  with the `visual:excalidraw-diagram` skill from the registry, for presentations and meetings.
   `render_map.py` writes only the link, so redraw the file after every registry change.
   `check_map.py` warns when an experiment is missing from the drawing.
 

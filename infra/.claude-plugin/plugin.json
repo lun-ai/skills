@@ -1,0 +1,6 @@
+{
+  "name": "infra",
+  "description": "Compute and model-gateway family with one entry point: guide, Slurm job practice, GPU availability, the EMBL-EBI AI gateway, and leaving the magpie gateway.",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}

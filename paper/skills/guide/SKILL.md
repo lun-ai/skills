@@ -37,6 +37,7 @@ it. If a request spans stages, run them in the order of the table.
 | Polish | tighten prose, translate, fix LaTeX layout | `nature:polishing` (journal), `paper:writing` (ML venue) |
 | Figures and data | submission-grade multi-panel figure | `nature:figure` |
 | | data availability statement, repository plan | `nature:data` |
+| | dataset statistics or a dataset section computed from the files | `dataset-card` |
 | Regenerate and audit | rerun tables and figures, check every number in the prose against its source, typos, cross-references | `paper:manuscript` |
 | Review before submission | simulate a reviewer for a named conference or journal | `paper:reviewer` |
 | | simulate Nature-style referees | `nature:reviewer` |
