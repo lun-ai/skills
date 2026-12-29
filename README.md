@@ -9,7 +9,7 @@
 
 ## Repository Overview
 
-This repository currently provides **57 skills**, organized into the
+This repository currently provides **58 skills**, organized into the
 following groups. Each skill is a self-contained package: its directory
 contains a `SKILL.md` with the core workflow and usage rules, plus any
 supporting `references/`.
