@@ -84,7 +84,8 @@ regenerate `numbers_source/`, and use `\PaperNumber{...}` in the caption.
 
 ### Step 7: Wire the Makefile
 
-Add the figure to the root Makefile so it runs with `make paper-figures FIGURE=<name>`.
+Nothing to add: the Makefile finds every `make.py` under `figures/fig_*/`,
+`figures/supp/*/` and `figures/analyses/*/`. Check with `make paper-figures FIGURE=<name>`.
 
 ### Step 8: Include it in the manuscript
 
@@ -125,7 +126,7 @@ make paper-check
 ## How To Delete A Figure
 
 1. Remove `\includegraphics` and references from `main_development.tex`
-2. Remove from Makefile `paper-figures` target
+2. Nothing to remove from the Makefile: it finds figure modules by their folder
 3. Delete the source directory (if no other figure imports it)
 4. Delete visual outputs under `figures/outputs/`
 5. Remove `publishing_exports(context)` and update publishing tests

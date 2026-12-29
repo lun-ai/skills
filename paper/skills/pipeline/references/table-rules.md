@@ -7,7 +7,8 @@ while reusable data processing and number provenance belong upstream in `paper_a
 
 ## Core Rules
 
-1. Table source code lives under `tables/supp/supp_table_<name>/`.
+1. Table source code lives under `tables/supp/supp_table_<name>/`, or under
+   `tables/table_<name>/` for a main-text table.
 2. Final `.tex` snippets live under `tables/outputs/` and are included from
    `main_development.tex` with `\input{tables/outputs/...}`.
 3. Numeric cells in generated `.tex` snippets use `\PaperNumber{...}` macros.
@@ -77,7 +78,8 @@ def publishing_exports(_context: PublishingContext) -> list[PublishingExport]:
 
 ### Step 6: Wire the Makefile
 
-Add to the root Makefile `paper-tables` target.
+Nothing to add: the Makefile finds every `make.py` under `tables/table_*/` and
+`tables/supp/*/`. Check with `make paper-tables TABLE=<name>`.
 
 ### Step 7: Include in the manuscript
 
@@ -118,7 +120,7 @@ make paper-check
 ## How To Delete A Table
 
 1. Remove `\input{tables/outputs/...}` from `main_development.tex`
-2. Remove from Makefile `paper-tables` target
+2. Nothing to remove from the Makefile: it finds table modules by their folder
 3. Delete the source directory under `tables/supp/`
 4. Delete the generated `.tex` snippet under `tables/outputs/`
 5. Remove `publishing_exports(context)` and update publishing tests

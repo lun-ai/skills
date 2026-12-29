@@ -144,7 +144,7 @@ any operation.
 
 ### 2. Tables → `references/table-rules.md`
 
-- Source code in `tables/supp/supp_table_<name>/make.py`
+- Source code in `tables/supp/supp_table_<name>/make.py`, or `tables/table_<name>/make.py` for a main-text table
 - Reads curated data from `paper_artifacts/`
 - Writes `.tex` snippets to `tables/outputs/`
 - Numeric cells use `\PaperNumber{MacroName}`, never hard-coded values
@@ -185,7 +185,7 @@ make paper-publishing-artifacts               # Editor-facing TSV exports
 
 make paper-readable                           # Generate readable main.tex from development source
 
-make paper-pdf                                # Compile PDF (pdflatex + bibtex)
+make paper-pdf                                # Compile PDF (latexmk)
 
 make paper-check                              # Run all reproducibility checks and tests
 ```

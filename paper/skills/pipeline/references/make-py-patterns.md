@@ -191,6 +191,8 @@ if __name__ == "__main__":
 
 ### Import resolution
 
+The Makefile runs every `make.py` with the repository root on `PYTHONPATH`, so the
+`sys.path.insert` line only matters when a file is run by hand.
 Figure `make.py` files are typically 3 levels deep from the repo root. Table files are
 4 levels deep. Use `sys.path.insert(0, str(Path(__file__).resolve().parents[N]))` where
 N gets you to the repo root.

@@ -177,7 +177,9 @@ inputs, and operation summary are correct.
 
 ## Macro Naming Conventions
 
-Use CamelCase with a descriptive prefix matching the number group:
+Use CamelCase with a descriptive prefix matching the number group. A name holds letters
+and digits only and starts with a capital letter; `make paper-numbers` rejects any other
+name, a name used twice, and a number with an empty provenance field.
 
 - `ExperimentSampleCount` — not `N` or `n_samples`
 - `ModelAAccuracy` — not `acc_a`
