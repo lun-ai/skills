@@ -3,7 +3,7 @@
 Every number depends on every file its function opens, so keep a function to one set of files.
 `what` says what was measured, in plain words. It never says what a result means.
 """
-from hub import experiment
+from hub import experiment  # noqa: F401  (used by the functions you add below)
 
 # @experiment("E001")
 # def accuracy(h):

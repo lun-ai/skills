@@ -35,7 +35,8 @@ paper/
 
 1. Copy `kit/paper.py`, `kit/paper.toml` and `kit/figures/` from this folder into the paper folder. The
    paper may be its own repository, for example one that Overleaf reads.
-2. Set `main` and `hub` in `paper.toml`. Rename `fig_example.py`, or delete it.
+2. Set `main` and `hub` in `paper.toml`. `figures/example.py` is a pattern only: the build runs files named
+   `fig_*.py`, so copy it to `fig_<name>.py` when the paper gets its first figure.
 3. In the preamble: `\usepackage{booktabs,graphicx}` and `\input{generated/numbers.tex}`. If the
    manuscript is in another folder than `paper.py`, write the paths from the manuscript's folder.
 4. Run `paper.py build`, then `paper.py check`.
@@ -57,6 +58,7 @@ python paper/paper.py build     # Python 3.11; the figures need matplotlib
 | A table | `h.table` in the hub, then `\input{generated/tables/Name.tex}`. For a special layout, write the `tabular` by hand with `\PaperNumber{Name}` in each number cell |
 | A figure | `figures/fig_<name>.py`, reading `Ledger("generated/numbers.json")`: `.series("Name")`, `.shown("Name")`, or `.data("Name")` for a file with many points. Save to `figures/out/`. Write the names as plain strings, so the check can see them |
 | A comparison in the text | `% check: NameA > NameB` at the end of the line. Also `A - B >= 5`, `Low > 0`, `A > B > C` |
+| A typed number that is meant (a label, a setting, a cited value) | `% typed: <why>` at the end of the line. The check then lists it as a note |
 
 A figure script draws and computes nothing that the text reports. For journal figures, `nature:figure`
 gives the style; the values still come from the hub. Remove a number, table or figure by deleting its
@@ -94,7 +96,8 @@ Look at every "possible typed result": turn it into a hub number, or tell the au
 
 1. `check --final` lists what is missing. Out-of-date numbers go back to `project:hub`.
 2. If the author approves the paper's numbers, record it:
-   `hub.py approve --used paper/checked.json --evidence "<their words, date>"`. Then build again.
+   `hub.py approve --used paper/checked.json --evidence "<their words, date>"`. `checked.json` holds
+   the numbers in the text, the tables and the figures. Then build again.
 3. Run `project:checker` on each experiment the methods section describes.
 4. `paper.py pdf` compiles with latexmk. `paper.py readable` writes a copy of the main file with every
    number filled in, for a venue or a co-author who needs plain text.

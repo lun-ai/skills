@@ -48,6 +48,8 @@ python hub/hub.py run --exp E004 --name heldout \
 
 - The script writes the stamp: time, Slurm job, commit, command, settings, and a fingerprint of every
   code file, settings file, input and output. Nobody types a stamp or edits one.
+- Paths are read as you type them, from the folder you run the command in. Stamps store them relative
+  to the project.
 - Files named in the command are found by themselves, and so are the project's Python files they
   import. Name the rest: `--input` for data the code opens on its own, `--code` for code started
   another way, `--settings` for a settings file. **A file that is not in the stamp cannot make a
@@ -103,6 +105,11 @@ python hub/hub.py check    # exit 1 if build/ is behind; for CI or a commit hook
 | `unstamped` | no stamped run wrote the file |
 | `smoke run only` | it comes from a small test run |
 
+A number from a full run that read a smoke run's output is also `smoke run only`.
+
+**Build where the results are.** A build opens the result files, so it runs on the machine that has
+them. Another machine reads the committed `hub/build/`; the blog and the paper need nothing else.
+
 The time of a run is recorded and never used to decide this. The hub does not rerun experiments: it
 says what to rerun, and the user decides on anything costly. Commit `hub/` after a build.
 
@@ -123,7 +130,8 @@ python hub/hub.py approve SteerOutcomeTwo --evidence "Lun, 2026-12-30: 'the stee
 - A number that is not current needs `--accept "<the author's reason>"`, for example for an old,
   expensive run. A new cause of staleness ends the acceptance.
 - **Takeaways are the author's.** Record one with `hub.py takeaway "... {{num: Name}} ..." --evidence
-  "..."` only when they said it or approved the wording. Do not offer your own reading; the status
+  "..."` only when they said it or approved the wording. A result in it is `{{num: Name}}`; a
+  setting is `{{setting: 2}}`; a bare number is refused. Do not offer your own reading; the status
   page flags a takeaway whose numbers moved.
 
 ## How readers use it

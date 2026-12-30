@@ -290,7 +290,8 @@ def test_blog_draft_and_finished(b):
     out = b.blog()
     page = (b.root / "blog/site/part1/index.html").read_text()
     assert "part1.md: ok" in out and "3 number(s) not ready" in out
-    assert "87.2%</text>" not in page and "87.2%" in page and "41 of 41" in page and "{{" not in page and "check:" not in page
+    assert ">87.2</text>" in page and ">75.0</text>" in page  # the bars print the hub's digits
+    assert "87.2%" in page and "41 of 41" in page and "{{" not in page and "check:" not in page
     used = json.loads((b.root / "blog/numbers_used/part1.json").read_text())
     assert used == {"AccHint": "87.2%", "AccPlain": "75.0%", "Wins": "41 of 41"}
     b.edit("blog/part1.md", "status: unfinished", "status: finished")
@@ -346,8 +347,8 @@ def t(p):
     p.analyse()
     p.hub("build")
     (p.root / "paper/figures").mkdir(parents=True)
-    for f in ("paper.py", "paper.toml", "figures/fig_example.py"):
-        p.write(f"paper/{f}", (PAPER / f).read_text(encoding="utf-8").replace('led.series("Accuracy")', 'led.series("Acc")'))
+    for f, to in (("paper.py", "paper.py"), ("paper.toml", "paper.toml"), ("figures/example.py", "figures/fig_example.py")):
+        p.write(f"paper/{to}", (PAPER / f).read_text(encoding="utf-8").replace('led.series("Accuracy")', 'led.series("Acc")'))
     p.write("paper/main.tex", TEX)
     p.paper("build")
     return p
@@ -417,3 +418,82 @@ def test_the_pdf_compiles_and_an_unknown_name_stops_it(t):
     assert (t.root / "paper/build/main.pdf").stat().st_size > 1000
     t.edit("paper/main.tex", "AccHint}, above", "Nope}, above")
     assert "Unknown paper number: Nope" in t.paper("pdf", ok=False)
+
+
+# ---------------------------------------------------------------- found in the error check of 2026-12-30
+
+def test_run_reads_paths_from_the_folder_it_is_started_in(p):
+    r = subprocess.run([sys.executable, "../hub/hub.py", "run", "--exp", "E001", "--name", "full", "--out", "../results/summary.json",
+                        "--", sys.executable, "analyse.py", "../data/in.json", "../results/summary.json"],
+                       cwd=p.root / "scripts", env=ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    s = json.loads((p.root / "hub/runs/E001-full.json").read_text())
+    assert set(s["outputs"]) == {"results/summary.json"} and set(s["inputs"]) == {"data/in.json"}
+    assert set(s["code"]) == {"scripts/analyse.py", "scripts/helpers.py"}
+    assert p.status() == "current"
+
+
+def test_a_smoke_run_upstream_keeps_numbers_from_being_final(p):
+    p.analyse("--smoke", name="smoke")
+    p.write("scripts/second.py", "import json\nd = json.load(open('results/summary.json'))\njson.dump(d, open('results/two.json', 'w'))\n")
+    p.hub("run", "--exp", "E001", "--name", "second", "--out", "results/two.json", "--input", "results/summary.json", "--",
+          sys.executable, "scripts/second.py")
+    p.edit("hub/definitions.py", 'h.json("results/summary.json")', 'h.json("results/two.json")')
+    p.edit("hub/definitions.py", 'h.data("Raw", "results/summary.json"', 'h.data("Raw", "results/two.json"')
+    assert p.status() == "smoke run only"
+
+
+def test_a_data_file_may_be_binary(p):
+    p.analyse()
+    (p.root / "results/points.bin").write_bytes(bytes(range(256)))
+    p.write("hub/definitions.py", DEFINITIONS + '    h.data("Points", "results/summary.json", what="x")\n'
+            '\n\n@experiment("E001")\ndef points(h):\n    h.data("Bin", "results/points.bin", what="Raw points")\n')
+    p.hub("build")
+    assert (p.root / "hub/build/data/Bin.bin").read_bytes() == bytes(range(256))
+    p.hub("check")
+    assert p.ledger()["data"]["Bin"]["status"] == "unstamped"
+
+
+def test_a_takeaway_may_name_a_setting(p):
+    p.analyse()
+    p.hub("takeaway", "At strength {{setting: 2}} the hint reaches {{num: AccHint}}", "--evidence", "Lun said so")
+    assert "At strength 2 the hint reaches 87.2%" in (p.root / "hub/build/STATUS.md").read_text()
+
+
+def test_numbers_only_a_figure_shows_can_be_approved(t):
+    t.write("paper/figures/fig_raw.py", 'from reader import Ledger\nopen("figures/out/raw.txt", "w").write(Ledger("generated/numbers.json").data("Raw").read_text())\n')
+    t.paper("build")
+    assert "Raw (data" in t.paper("check", "--final", ok=False)
+    t.paper("reviewed")
+    assert "Raw" in json.loads((t.root / "paper/checked.json").read_text())
+    t.hub("approve", "--used", "paper/checked.json", "--evidence", "Lun: ok")
+    t.paper("build")
+    assert "ok (final)" in t.paper("check", "--final")
+
+
+def test_a_typed_number_can_be_declared(t):
+    t.edit("paper/main.tex", r"\input{generated/tables/AccTable.tex}", "\\begin{tabular}{lr}\nLayer & 45 \\\\ % typed: a setting\n\\end{tabular}")
+    out = t.paper("check")
+    assert "typed number in a table" not in out and "kept by a `% typed:` mark" in out
+
+
+def test_no_bytecode_is_left_in_the_hub_or_the_paper(t):
+    env = {k: v for k, v in ENV.items() if k != "PYTHONDONTWRITEBYTECODE"}
+    t.write("blog/blog.toml", '[series]\nname = "S"\nhub = "../hub/build/numbers.json"\n[[posts]]\nsource = "part1.md"\nout = "part1"\n')
+    t.write("blog/part1.md", POST)
+    for cmd in (["hub/hub.py", "build"], ["paper/paper.py", "build"], ["paper/paper.py", "check"], [str(BLOG), "blog/blog.toml"]):
+        subprocess.run([sys.executable, *cmd], cwd=t.root, env=env, capture_output=True)
+    assert [f for d in ("hub", "paper/generated") for f in (t.root / d).rglob("__pycache__")] == []
+
+
+def test_a_new_series_has_a_place_for_the_hub(p):
+    import tomllib
+    p(sys.executable, BLOG, "init", "blog", "--series", "S", "--parts", "2")
+    cfg = tomllib.loads((p.root / "blog/blog.toml").read_text())
+    assert cfg["series"]["hub"] == "" and len(cfg["posts"]) == 2
+    out = p.blog(ok=False)  # the empty scaffold still asks for its experiments line, as before, and nothing else breaks
+    assert "experiments:" in out and "Traceback" not in out and "hub" not in out
+
+
+def test_the_kit_has_no_figure_that_runs_before_it_is_adapted():
+    assert list((PAPER / "figures").glob("fig_*.py")) == []

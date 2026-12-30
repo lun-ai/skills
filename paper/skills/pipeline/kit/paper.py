@@ -12,6 +12,7 @@ In the manuscript:
     \\PaperNumber{Name}                      a number from the hub
     \\input{generated/tables/Name.tex}       a table from the hub (needs booktabs)
     % check: NameA > NameB                  a comparison the sentence makes
+    % typed: a label, not a result          on a line whose typed number is meant
 
 This script never computes a result: a missing or wrong number is fixed in the hub.
 Standard library only, Python 3.11.
@@ -29,6 +30,7 @@ import sys
 import tomllib
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # keep generated/ free of __pycache__
 HERE = Path(__file__).resolve().parent
 GEN = HERE / "generated"
 CHECKED = HERE / "checked.json"
@@ -146,6 +148,16 @@ def used_in(lines: list[tuple[str, int, str]]) -> dict[str, list[str]]:
     return used
 
 
+def drawn_by_figures(led) -> set:
+    """Hub names that a figure script uses. A name must be written as a plain string to be seen."""
+    figures = "\n".join(f.read_text(encoding="utf-8") for f in sorted((HERE / "figures").glob("fig_*.py")))
+    drawn = {n for n in {*led.numbers, *led._data} if re.search(rf"""["']{n}["']""", figures)}
+    for s, d in led._series.items():
+        if re.search(rf"""["']{s}["']""", figures):
+            drawn |= set(d["numbers"])
+    return drawn
+
+
 def check(final: bool) -> int:
     main, hub = config()
     if not main.exists() or not (GEN / "numbers.json").exists():
@@ -169,11 +181,7 @@ def check(final: bool) -> int:
     used = used_in(lines)
     for n in sorted(set(used) - set(led.numbers)):
         errors.append(f"{used[n][0]} uses {n or 'an empty name'}, which is not in the hub")
-    figures = "\n".join(f.read_text(encoding="utf-8") for f in sorted((HERE / "figures").glob("fig_*.py")))
-    drawn = {n for n in {*led.numbers, *led._data} if re.search(rf"""["']{n}["']""", figures)}
-    for s, d in led._series.items():
-        if re.search(rf"""["']{s}["']""", figures):
-            drawn |= set(d["numbers"])
+    drawn = drawn_by_figures(led)
     for line in led.not_ready((set(used) & set(led.numbers)) | drawn):
         (errors if final else notes).append(f"not ready for a final version: {line}")
     for where, k, t in own:
@@ -184,9 +192,13 @@ def check(final: bool) -> int:
     # numbers typed by hand
     table_depth = 0
     for where, k, t in own:
+        meant = bool(re.search(r"%\s*typed:\s*\S", t))  # the author says this typed number is a label or a setting
         t = COMMENT.sub("", t)
         table_depth += len(re.findall(r"\\begin\{tabular", t))
-        if table_depth and "&" in t:
+        if meant:
+            if re.search(r"\d", t):
+                notes.append(f"{where}:{k} typed number kept by a `% typed:` mark: {t.strip()[:80]}")
+        elif table_depth and "&" in t:
             for c in re.split(r"(?<!\\)&", re.sub(r"\\\\.*", "", t)):
                 if re.fullmatch(r"\s*(?:\\\w+\{)?\$?[-+]?\d[\d.,{}]*(?:\\%)?\$?\}?\s*", c):
                     errors.append(f"{where}:{k} typed number in a table: {c.strip()}")
@@ -241,7 +253,7 @@ def reviewed() -> int:
     main, _ = config()
     led = ledger(GEN / "numbers.json")
     lines = [(f.name, k, t) for f in sources(main) for k, t in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)]
-    names = sorted(set(used_in(lines)) & set(led.numbers))
+    names = sorted((set(used_in(lines)) & set(led.numbers)) | drawn_by_figures(led))  # the figures' numbers too
     CHECKED.write_text(json.dumps({n: led.display(n) for n in names}, indent=1) + "\n", encoding="utf-8")
     print(f"recorded {len(names)} number(s) as read. `hub.py approve --used` takes the same file")
     return 0
@@ -250,6 +262,10 @@ def reviewed() -> int:
 def readable() -> int:
     main, _ = config()
     led = ledger(GEN / "numbers.json")
+    unknown = sorted(set(MACRO.findall(COMMENT.sub("", main.read_text(encoding="utf-8")))) - set(led.numbers))
+    if unknown:
+        print(f"not in the hub: {', '.join(unknown)}")
+        return 1
     fill = lambda m: latex(led.display(m[1])) if m[1] else m[0]
     text = re.sub(r"(?<!\\)%.*|\\PaperNumber\{(\w+)\}", fill, main.read_text(encoding="utf-8"))
     out = main.with_name(f"{main.stem}_readable.tex")

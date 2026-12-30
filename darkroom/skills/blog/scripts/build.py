@@ -102,6 +102,10 @@ def _nums(s):
 def chart_bars(spec):
     groups = [g.strip() for g in spec["groups"].split(",")]
     series = [(n, SERIES_CLS[i % len(SERIES_CLS)], _nums(v)) for i, (n, v) in enumerate(spec["series"])]
+    # `values: as written` prints each value as it is typed in the block: a series from the results hub
+    # then shows the same digits as the text
+    written = [[x for x in re.split(r"[,\s]+", v.strip()) if x] for _, v in spec["series"]]
+    as_written = spec.get("values", "").lower() == "as written"
     lo, hi = _nums(spec.get("y", "")) or [min(0, min(min(v) for _, _, v in series) * 1.15),
                                            max(0, max(max(v) for _, _, v in series) * 1.15)]
     ylines, ypad, xpad = _axis_space(spec)
@@ -124,11 +128,11 @@ def chart_bars(spec):
     for gi, g in enumerate(groups):
         cx = left + gw * (gi + .5)
         x = cx - bw * len(series) / 2
-        for _, cls, vals in series:
+        for si, (_, cls, vals) in enumerate(series):
             v = vals[gi]
             p.append(f'<rect class="bar {cls}" x="{x:.1f}" y="{min(Y(v), zero):.1f}" width="{bw - 3:.1f}" height="{abs(zero - Y(v)):.1f}" rx="2"/>')
             if show_values:
-                p.append(_t(x + (bw - 3) / 2, Y(v) - 5 if v >= 0 else Y(v) + 13, _fmt(v), "val", "middle"))
+                p.append(_t(x + (bw - 3) / 2, Y(v) - 5 if v >= 0 else Y(v) + 13, written[si][gi] if as_written else _fmt(v), "val", "middle"))
             x += bw
         p.append(_t(cx, bot + 20, g, "tick", "middle"))
     svg = f'<svg class="chart" viewBox="0 0 {w} {h}" role="img"{_unread(spec, False)} aria-label="{html.escape(spec.get("caption", "bar chart"))}">{"".join(p)}</svg>'
@@ -335,6 +339,7 @@ def open_hub(root, setting):
     path = (root / setting).resolve()
     if not path.exists():
         raise SystemExit(f"blog.toml: hub = \"{setting}\" does not exist; run hub.py build")
+    sys.dont_write_bytecode = True  # keep the hub folder free of __pycache__
     spec = importlib.util.spec_from_file_location("hub_reader", path.parent.parent / "reader.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -352,13 +357,20 @@ def from_hub(md_text, led):
                 return m.group(0)
             problems.append(f"{kind} {name} is not in the hub")
             return f"[no {name}]"
-        if kind == "series":
-            return ", ".join(f"{v:g}" for v in led.series(name))
+        if kind == "series":  # the digits the hub prints, without unit, total or thousands commas
+            return ", ".join(re.sub(r"(?: of [\d,]+)?%?$", "", led.display(n)).replace(",", "") for n in led.series_names(name))
         shown = led.display(name)
         return shown if kind == "num" else f"{{{{{kind}: {shown} | hub {name}}}}}"
 
+    def as_written(m):
+        body = m.group(1)
+        if re.search(r"\{\{\s*series\s*:", body) and not re.search(r"^\s*values\s*:", body, flags=re.M):
+            body += "values: as written\n"
+        return f"```chart\n{body}```"
+
     problems += led.failed_checks(HUB_CHECK.findall(md_text))
     text = HUB_CHECK.sub("", md_text)
+    text = re.sub(r"^```chart[ \t]*\n(.*?)^```[ \t]*$", as_written, text, flags=re.S | re.M)
     prose = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     typed = [m.group(2) for m in MACRO.finditer(prose) if m.group(1) == "result" and not HUB_MACRO.fullmatch(m.group(0))]
     if typed:
@@ -608,7 +620,7 @@ def build(toml_path):
             info["used"] |= led.used
             info["not_ready"] = led.not_ready(info["used"])
             out = root / "numbers_used" / f"{post['out']}.json"
-            out.parent.mkdir(exist_ok=True)
+            out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps({n: led.display(n) for n in sorted(info["used"])}, indent=1) + "\n")
     parts = [(t, p.get("url", ""), m.get("status", ""), m.get("experiments", ""), build_id(t, b))
              for (p, m, t, _), b in zip(loaded, bodies)]

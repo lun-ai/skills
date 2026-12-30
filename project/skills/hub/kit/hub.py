@@ -31,6 +31,7 @@ import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # keep hub/ free of __pycache__
 HUB = Path(__file__).resolve().parent
 ROOT = HUB.parent
 sys.path.insert(0, str(HUB))
@@ -62,12 +63,16 @@ def read_json(path: Path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
-def write(path: Path, text: str) -> None:
-    """Write through a temporary file, so a stopped job never leaves half a file."""
+def write(path: Path, content) -> None:
+    """Write text or bytes through a temporary file, so a stopped job never leaves half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
-    tmp.write_text(text, encoding="utf-8", newline="\n") if sys.version_info >= (3, 10) else tmp.write_text(text, encoding="utf-8")
+    tmp.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
     os.replace(tmp, path)
+
+
+def same(path: Path, content) -> bool:
+    return path.exists() and path.read_bytes() == (content if isinstance(content, bytes) else content.encode("utf-8"))
 
 
 class Fingerprints:
@@ -150,20 +155,21 @@ def cmd_run(a) -> int:
         raise HubError("a run name holds letters, digits, dots, dashes and underscores only")
     if not re.search(rf"^\[{a.exp}\]", (HUB / "experiments.toml").read_text(encoding="utf-8"), re.M):
         raise HubError(f"{a.exp} is not registered in hub/experiments.toml")
-    outs = [rel(o) for o in a.out]
-    code, settings, inputs = {rel(c) for c in a.code}, {rel(s) for s in a.settings}, {rel(i) for i in a.input}
+    here = lambda x: rel(Path(x).resolve())  # paths are read as typed, from the folder the command runs in
+    outs = [here(o) for o in a.out]
+    code, settings, inputs = {here(c) for c in a.code}, {here(s) for s in a.settings}, {here(i) for i in a.input}
     for word in command:
         word = word.split("=", 1)[1] if word.startswith("--") and "=" in word else word
         p = Path(word)
-        if not p.is_file() or rel(p) in outs or Path(sys.executable).name == p.name:
+        if not p.is_file() or here(p) in outs or Path(sys.executable).name == p.name:
             continue
         inside = ROOT in p.resolve().parents
         if p.suffix.lower() in CODE and inside:
-            code.add(rel(p))
+            code.add(here(p))
         elif p.suffix.lower() in SETTINGS:
-            settings.add(rel(p))
+            settings.add(here(p))
         elif inside:
-            inputs.add(rel(p))
+            inputs.add(here(p))
     for c in list(code):
         for script in ([at(c)] if at(c).is_file() else at(c).rglob("*.py")):
             code |= {rel(f) for f in local_imports(script.resolve(), set())}
@@ -260,11 +266,14 @@ class Freshness:
                     now = self.fp.of(n)
                     if now != h:
                         why.append(f"{word} {n} {'is gone' if now is None else 'changed'} since the run")
+            smoke = s["kind"] == "smoke"
             for n in s["inputs"]:
                 up = self.stamp_of(n)
-                if up is not None and up is not s and self.state(n)[0] == "out of date":
-                    why.append(f"input {n} is out of date itself")
-            smoke = s["kind"] == "smoke"
+                if up is not None and up is not s:  # the input is another run's output
+                    above = self.state(n)[0]
+                    if above == "out of date":
+                        why.append(f"input {n} is out of date itself")
+                    smoke = smoke or above == "smoke run only"
             result = ("out of date" if why else "smoke run only" if smoke else "current", why, s)
         self.memo[name] = result
         return result
@@ -429,7 +438,7 @@ def compute() -> tuple[dict, dict]:
         cell = lambda c: ledger["numbers"][c["number"]]["display"] if "number" in c else c["text"]
         files[f"tables/{name}.tsv"] = _tsv([t["columns"], *([cell(c) for c in r] for r in t["rows"])])
     for d in ledger["data"].values():
-        files[d["file"]] = at(d["from"]).read_text(encoding="utf-8")
+        files[d["file"]] = at(d["from"]).read_bytes()
     files["STATUS.md"] = status_page(reg, ledger, fresh)
     return files, ledger
 
@@ -474,6 +483,7 @@ def status_page(reg: dict, ledger: dict, fresh: Freshness) -> str:
     kept = read_json(HUB / "takeaways.json", [])
     for t in kept:
         text = re.sub(r"\{\{\s*num\s*:\s*(\w+)\s*\}\}", lambda m: led.display(m[1]) if m[1] in nums else f"[{m[1]} is gone]", t["text"])
+        text = re.sub(r"\{\{\s*setting\s*:\s*(.*?)\s*\}\}", r"\1", text)
         moved = [f"{n} was {v}" for n, v in t["numbers"].items() if n not in nums or nums[n]["display"] != v]
         out.append(f"- {text} ({t['on']})" + (f" **Check with the author: {'; '.join(moved)}.**" if moved else ""))
     out += [] if kept else ["None."]
@@ -485,8 +495,8 @@ def left_over(files: dict) -> list[str]:
 
 
 def cmd_build(a) -> int:
-    old = read_json(BUILD / "numbers.json") or {"numbers": {}, "data": {}}
-    old = {**old["numbers"], **old["data"]}
+    old = read_json(BUILD / "numbers.json") or {}
+    old = {**old.get("numbers", {}), **old.get("data", {})}
     files, ledger = compute()
     for name, text in files.items():
         write(BUILD / name, text)
@@ -507,7 +517,7 @@ def cmd_build(a) -> int:
 
 def cmd_check(a) -> int:
     files, ledger = compute()
-    stale = [n for n, text in files.items() if not (BUILD / n).exists() or (BUILD / n).read_text(encoding="utf-8") != text]
+    stale = [n for n, content in files.items() if not same(BUILD / n, content)]
     extra = left_over(files)
     if stale or extra:
         print(f"hub/build is behind ({', '.join(stale + extra)}): run hub.py build")
@@ -557,7 +567,7 @@ def cmd_takeaway(a) -> int:
     names = re.findall(r"\{\{\s*num\s*:\s*(\w+)\s*\}\}", a.text)
     bare = re.sub(r"\{\{.*?\}\}|\bE\d{3,}\b|\b[A-Za-z][\w.-]*\d[\w.-]*", "", a.text)
     if re.search(r"\d", bare):
-        raise HubError("a typed number in the takeaway: write it as {{num: Name}}")
+        raise HubError("a typed number in the takeaway: write a result as {{num: Name}} and a setting as {{setting: 2}}")
     if not a.evidence.strip():
         raise HubError("--evidence must say when and how the author said it")
     led = Ledger(ledger)
@@ -656,6 +666,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "run" and any("=" not in s for s in a.set):
         ap.error("--set takes KEY=VALUE")
+    if a.cmd != "run" and sys.version_info < (3, 11):
+        print("hub: this command needs Python 3.11 or newer, for example: uv run --python 3.12 python hub/hub.py " + a.cmd, file=sys.stderr)
+        return 1
     try:
         return a.f(a)
     except HubError as e:

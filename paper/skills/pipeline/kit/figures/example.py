@@ -1,4 +1,4 @@
-"""Example figure. Rename it to fig_<name>.py, change it, and delete this one.
+"""Example figure. Copy it to fig_<name>.py and change the names to ones your hub has.
 
 `paper.py build` runs every figures/fig_*.py from the paper folder. Values come from the hub by name.
 """

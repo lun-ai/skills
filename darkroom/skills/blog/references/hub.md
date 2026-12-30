@@ -11,7 +11,8 @@ relative to `blog.toml`. `project:hub` defines the numbers and says which are cu
 | A comparison the text makes, watched by the build | `<!-- check: SteerOutcomeThree > SteerOutcomeTwo -->` |
 | A setup value that looks like a result | `{{setting: 50%}}`, as before |
 
-The page shows the value as the hub prints it. A check may also read `A - B >= 5` or `Low > 0`; it
+The page shows the value as the hub prints it. A bar chart whose series comes from the hub prints the
+same digits on its bars. A check may also read `A - B >= 5` or `Low > 0`; it
 compares the printed numbers. Put one beside every sentence in the closing that says higher, lower,
 best or no difference.
 
