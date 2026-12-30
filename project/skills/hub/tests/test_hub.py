@@ -253,7 +253,7 @@ experiments: E001
 
 ## 0. Motivation
 
-Why.
+Why: an early try reached {{num: AccHint}}.
 
 ## 1. The test (30 Dec 2026)
 
@@ -268,7 +268,7 @@ type: bars
 ylabel: Share judged correctly, in percent
 groups: plain, hint
 series: accuracy = {{series: Acc}}
-caption: The hint reaches {{num: AccHint}}.
+caption: The hint raises the share judged correctly.
 ```
 
 ## What the results say, in plain words

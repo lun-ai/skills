@@ -27,7 +27,7 @@ figure copied from the project.
   stand for. `0 / 0.5 / 1` alone tells the reader nothing.
 - **No undefined shorthand on the figure.** A metric name, a code or an abbreviation gets replaced
   by what it measures. Keep the term in brackets only if the print uses it.
-- **Everything that encodes something is named on the figure or in the caption's first clause**:
+- **Everything that encodes something is named on the figure**:
   reference lines (say what the line is), bands (say what they span), dashes, panels, colours.
   Legend entries stand alone: `thinking off`, not `off`.
 - **Then keep it sparse.** Axis titles are the words a chart earns: they may run to about ten words,
@@ -39,8 +39,9 @@ figure copied from the project.
 ✓ y: `Probe accuracy on held-out steps (0.5 = chance, 1 = perfect)`
 ✗ y: `AUROC`
 
-**The caption** has at most one clause on how to read anything the figure could not label, then what
-to see. If it is mostly definitions, move them onto the axes.
+**The caption is light**: one short sentence in plain words of your own, saying what to see. No result
+numbers, ranges or extra findings: the values are on the marks. If something needs defining, put it on
+the axis or the legend.
 
 **The cold read.** View the rendered figure and cover the caption and the prose (on a slide: the
 title and the speaker notes). Pick one mark and say in a full sentence what it means ("in quarter
@@ -76,5 +77,6 @@ published, such as a retrospective or a slide outline, may keep their tables.
 - One palette per print, and a colour means the same thing everywhere in it.
 - The numbers in a figure match the text and every other figure. A figure is a number too.
 - No table is left in the print: each one has been drawn, following the section above.
-- Alt text and caption say what the reader should see, not what the chart type is.
+- Alt text and caption say what the reader should see, not what the chart type is, in one short, plain
+  sentence.
 - A figure that shows an example or a sketch, not a result, says so next to it.

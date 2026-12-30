@@ -60,14 +60,14 @@ In the closing, each question holds at most three result numbers, each written a
 that reads a results hub it is a name instead, `{{result: AccuracyHint}}`, and charts use
 `{{series: Accuracy}}`: the values update by themselves, so change them in the hub, not here. A setup number that looks
 like a result is written `{{setting: 50%}}` and is not counted. If you type a number there without
-a macro, the build points it out and Claude adds the macro and its source. Elsewhere in the post
-result numbers are not limited.
+a macro, the build points it out and Claude adds the macro and its source. Captions
+hold no result numbers.
 
 ## Charts: data lives in the markdown
 
 Write a fenced block tagged `chart`. Charts carry no titles, but each axis says in plain words what
 it measures, and a score's axis says what its ends mean. Say what the reader should see in the
-`caption`. The build reports `CHECK` on a chart missing `ylabel`, a lines chart missing `xlabel`, or
+`caption`, in one short, plain sentence with no result numbers. The build reports `CHECK` on a chart missing `ylabel`, a lines chart missing `xlabel`, or
 a `ref` with no label.
 
 ````
@@ -108,7 +108,8 @@ printed on the marks. The build flags a table it finds. Two or three numbers go 
 - `<!-- svg: fig/name.svg | caption -->` inlines an SVG file, for charts made with another tool.
 - Keep text inside figures to a minimum: no titles, short labels, but keep the axis titles. The
   figure says how to read it; the caption says what to see.
-- Put the text explaining a result above its figure, with the caption beneath the figure.
+- Captions are light: one short, plain sentence, at most 30 words, no result numbers. The build flags
+  a heavier one. The words about the result go in the closing.
 - Each post opens on an idea map (`fig/<name>.png`): a graph of the series' ideas up to that post,
   with what held up, what was refuted or revised, where the work looped back, and under it the
   post's question, what would refute it and your credence. To change it, edit `fig/<name>.toml`

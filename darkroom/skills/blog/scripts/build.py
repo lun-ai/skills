@@ -223,6 +223,7 @@ def parse_chart_block(body):
 # Only the number is published. Outside the closing, result numbers are neither counted nor capped.
 
 RESULT_CAP = 3
+CAPTION_WORDS = 30
 CLOSING = re.compile(r"what the results say\b|the (?:\w+ )?questions?, answered\b", re.I)
 RESULT_TITLE = re.compile(r"(?:(?:key|main|overall|our|the) )*(?:results?|findings?|outcomes?|takeaways?|answers?|conclusions?"
                           r"|what (?:we found|came out|it shows?|this shows?|the results?\b.*))\b", re.I)
@@ -249,6 +250,22 @@ def _loose(text):
                    r"|\b(?:Claude|Opus|Sonnet|Haiku|Fable|GPT|Gemini|Gemma|Qwen|Llama|Mistral|DeepSeek)[ -]\d+\.\d+",
                    " ", MACRO.sub(" ", text))
     return [m.group(0) for line in plain.splitlines() if not line.startswith("#") for m in RESULT_LIKE.finditer(line)]
+
+
+def heavy_captions(page):
+    """Captions that are too long or carry result numbers (writing.md, "Captions"). Read from the
+    built page, so it covers every figure: chart blocks, images, SVG files and charts.py."""
+    problems = []
+    for cap in re.findall(r"<figcaption>(.*?)</figcaption>", page, flags=re.S):
+        text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", cap)).split())
+        why = []
+        if len(text.split()) > CAPTION_WORDS:
+            why.append(f"{len(text.split())} words, at most {CAPTION_WORDS}")
+        if _loose(text):
+            why.append(f"result numbers ({_some(_loose(text))})")
+        if why:
+            problems.append(f'heavy caption "{text[:40]}...": ' + " and ".join(why))
+    return problems
 
 
 def _some(items):
@@ -541,6 +558,7 @@ def check(page, src, root, experiments="x", status="", md_text="", hub_problems=
     if status == "finished" and not_ready:
         problems.append("a finished post shows numbers that are not ready: " + "; ".join(not_ready))
     guard, notes = result_guard(md_text, experiments)
+    guard += heavy_captions(page)
     if status != "finished":
         problems += guard
     if status != "finished" and not ('id="review"' in page and "review/state" in page):
@@ -561,7 +579,7 @@ def check(page, src, root, experiments="x", status="", md_text="", hub_problems=
         problems.append(f"chart without {gaps}")
     print(f"  {src}: " + ("ok" if not problems else "CHECK " + "; ".join(problems)))
     if guard and status == "finished":  # approved as it is: reported, never a failure
-        print(f"  NOTE {src} is finished and predates the one-result-section rule ({len(guard)} point(s)); leave it unless the author asks.")
+        print(f"  NOTE {src} is finished and predates the result-section and caption rules ({len(guard)} point(s)); leave it unless the author asks.")
     if not_ready and status != "finished":
         print(f"  NOTE {src} shows {len(not_ready)} number(s) not ready for a finished post: {_some(list(not_ready))}")
     for note in notes if status != "finished" else []:
@@ -711,7 +729,7 @@ Why this step was taken.
 
 **Evaluation.** How it was scored: what is compared, the measure and what its values mean. No results here.
 
-<!-- Then the figure, if the section has one, with a caption saying what to see. No result text here: the build flags any
+<!-- Then the figure, if the section has one, with a caption of one short, plain sentence and no result numbers. No result text here: the build flags any
 paragraph after the setting. Results go in the closing below. No tables. See AUTHOR_GUIDE.md. -->
 
 ## What the results say, in plain words

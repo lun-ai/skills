@@ -6,7 +6,7 @@ relative to `blog.toml`. `project:hub` defines the numbers and says which are cu
 | To show | Write |
 |---|---|
 | A result in the closing | `{{result: SteerOutcomeTwo}}` |
-| A result anywhere else, such as a caption | `{{num: SteerOutcomeTwo}}` |
+| A result elsewhere in the text, never in a caption | `{{num: SteerOutcomeTwo}}` |
 | The values of a chart line | `series: performative = {{series: SteerOutcome}}` |
 | A comparison the text makes, watched by the build | `<!-- check: SteerOutcomeThree > SteerOutcomeTwo -->` |
 | A setup value that looks like a result | `{{setting: 50%}}`, as before |

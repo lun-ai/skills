@@ -64,13 +64,13 @@ page, a meta line, a question for a title, and prose carrying the results.
   [references/writing.md](references/writing.md), "Section layout".
 - Paragraphs, not bullets, and **no tables**. Each step's key result sits in **one** figure: a
   chart, a diagram or a ranked list, with axes a newcomer can read, the values printed on the
-  marks, and a caption that says what to see. Anything that would have been a table is drawn
+  marks, and a caption of one short, plain sentence with no result numbers. Anything that would have been a table is drawn
   (the shared figures.md says how); two or three numbers go in the sentence. The caption
   says what to see; the words about the result go in the closing. Many sections need no figure.
 - **One result section per post: the closing**, `## What the results say, in plain words`, straight
   after the last numbered section. It answers each question the post asked, in bold, in two or
   three plain sentences, with **at most three result numbers per question**, each written as
-  `{{result: Name}}` when the project has a results hub, or `{{result: 87.2% | source}}` when it has none. Outside it result numbers are not limited. The build fails a post
+  `{{result: Name}}` when the project has a results hub, or `{{result: 87.2% | source}}` when it has none. Captions carry none. The build fails a post
   with result text inside a section, with no closing or more than one, or with a fourth number
   under one question
   ([references/writing.md](references/writing.md), "The closing" and "Result numbers").
@@ -170,9 +170,8 @@ ones, with no sentence a mark could replace, whose question the sections answer 
 refuting conditions and credence came from the record or the author, each post closes on a work
 history whose tasks match its sections and whose reasons came from the record or the author,
 each figure makes
-one point, carries no title or source text, has a caption saying what to see, and matches the
-numbers in the text, each data chart passes the cold read in the shared figures.md, and each result
-figure's caption says what to see.
+one point, carries no title or source text, has a caption of one short, plain sentence with no result numbers, and matches the
+numbers in the text, each data chart passes the cold read in the shared figures.md.
 
 ## 5. Print
 
@@ -232,8 +231,12 @@ brought in line on the next rebuild. Move that text into the closing, adding the
 is none, then shorten it there to at most three result numbers per question, as macros. Text on why the next step
 was taken moves in front of the next section's core, and limits move to "What was not tested
 here". This holds for sentences the author wrote too, changing only what the move needs. A number
-that does not fit must be on a figure first. The reply quotes the new closing and lists every
+that does not fit stays on a figure's marks or leaves the post; it never goes into a caption. The reply quotes the new closing and lists every
 number removed and where it can still be read.
+
+An unfinished post with a heavy caption (the build's `CHECK`) gets a new one on the next rebuild,
+written as writing.md, "Captions", describes. A result that was only in the caption is dropped from the
+post, or goes in the closing when it answers a question there. The reply lists what was dropped.
 
 A post that still holds a table gets a figure in its place on the next rebuild, as the shared
 figures.md describes; the build flags each table it finds. A post that still opens on a radial question map (a centre question with one-word branches) gets
@@ -286,6 +289,12 @@ call to decide.
 
 <!--
 CHANGE LOG
+v22 2026-12-30: light captions. One short, plain sentence of at most 30 words with no result numbers
+  (writing.md "Captions"), checked by build.py heavy_captions on every kind of figure. v20 had said
+  result numbers were not limited "in a caption for example", and that a number cut from the text
+  "must be on a figure first"; part 3 of the persona series then came back with a block of numbers
+  under each figure. Both lines are gone. The author: "I'm not going to read through every number",
+  "The caption should be relatively lighter weight and in comprehensible language in your own words".
 v21 2026-12-30: a series can read the results hub (project:hub): {{result: Name}}, {{num: Name}},
   {{series: Name}} and check comments; typed results fail there, stale or unapproved numbers fail a
   finished post, and approving a post approves its numbers. Series without a hub build as before.

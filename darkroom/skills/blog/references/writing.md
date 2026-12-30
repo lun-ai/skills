@@ -119,7 +119,7 @@ is the overall description of the results.
   where one is needed. Two or three sentences each, and no more.
 - **Only what the post already showed.** No new result and no advice. Meaning only where the record
   or the author states it. Say how far the answer reaches ("in the four fields we tested").
-- **At most three result numbers per question**, captions included. See "Result numbers" below.
+- **At most three result numbers per question.** See "Result numbers" below.
 
 The shape, with made-up content:
 
@@ -145,15 +145,36 @@ The shape, with made-up content:
 - Keep the author's voice when editing: change only what was asked or what is factually wrong. Fix
   plain typos when asked, and list every change.
 
+## Captions: one short, plain sentence
+
+The author does not read a block of numbers under a figure, and neither does a reader of a public
+report. A caption helps someone see the figure; it does not report the result again.
+
+- **One sentence, in your own words**, saying what to see. A second short one only when the figure
+  cannot be read without it. At most 30 words.
+- **No result numbers**: no values, ranges, intervals or counts. They are on the marks, and the few
+  that matter are in the closing.
+- **No extra results.** What the figure does not show (another measure, a side check, a baseline)
+  does not go under it. Say what the marks mean on the axis or the legend, and how the score was
+  made in the Evaluation paragraph.
+
+✓ "The performative vector pushes answers towards the wanted result, and more so at the higher strength."
+✗ "Performative on outcome: +14.9 (+7.2 to +22.6) at strength 2 and +27.3 (+20.6 to +34.3) at
+strength 3. The opposite score fell by 10.6 and 19.8 points, and coherence by 4.2 and 8.2."
+
+The build reports `CHECK` for a caption that is too long or holds a result number, on every kind of
+figure.
+
 ## Result numbers: at most three per result point
 
 The author reads results from the figures. The closing says what they show and names only the
-numbers a reader must remember. **Outside the closing there is no limit** on result numbers, in a
-caption for example, and no macro is needed; the rule there is that no result section exists.
+numbers a reader must remember. Outside the closing there is no
+result section, and a caption holds no result numbers ("Captions" above). Elsewhere, such as in the
+reason for a step, they are not limited and need no macro.
 
 - **At most three in each result point.** A result point is one answered question: from its bold
   question to the next one. The closing as a whole has no limit. Fewer is better. Keep the number
-  that answers the question and the one it is compared with; leave the rest on the figures. Where many numbers say the same
+  that answers the question and the one it is compared with; leave the rest on the figures' marks, never in their captions. Where many numbers say the same
   thing, say the pattern ("nearly always, in all three models").
 - **With a results hub, write the name:** `{{result: SteerOutcomeTwo}}`. The build fills in the value
   and flags a typed one ([hub.md](hub.md)). The next point is for a series without a hub.
