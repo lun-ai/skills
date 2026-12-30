@@ -25,7 +25,8 @@ question → experiment → run → hub → blog, slides, video
 | Check before a full run | `project:protocol` | the setup | a pass or fail |
 | Run, stamp, build | `project:hub` | code, settings, data | named numbers, tables, chart values, `STATUS.md` |
 | Check a setup | `project:checker` | the setup file, the code, the stamps | a list of mismatches |
-| Write for readers | `darkroom:blog`, `darkroom:slides`, `darkroom:video` | names from the hub | posts; the author's approval of a post also approves its numbers |
+| Write for readers | `darkroom:blog` | names from the hub | posts; the author's approval of a post also approves its numbers |
+| Present | `darkroom:slides`, `darkroom:video` | values copied from `hub/build/numbers.json`; no program checks them yet | a deck, a video |
 | Write the paper | `paper:pipeline` | names from the hub | LaTeX tables, figures, PDF, and a checked text |
 
 **The one rule: a result is never typed.** It is a name that the hub fills in. An agent that wants
