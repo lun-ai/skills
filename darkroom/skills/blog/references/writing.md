@@ -155,6 +155,8 @@ caption for example, and no macro is needed; the rule there is that no result se
   question to the next one. The closing as a whole has no limit. Fewer is better. Keep the number
   that answers the question and the one it is compared with; leave the rest on the figures. Where many numbers say the same
   thing, say the pattern ("nearly always, in all three models").
+- **With a results hub, write the name:** `{{result: SteerOutcomeTwo}}`. The build fills in the value
+  and flags a typed one ([hub.md](hub.md)). The next point is for a series without a hub.
 - **Each one is a macro.** Write `{{result: 87.2% | results/e001/summary.json, evidence over
   outcome}}`. The page shows only `87.2%`; the source after the bar is never published, and it is
   what the number is checked against. One macro holds one number, or one count such as `41 of 41`.

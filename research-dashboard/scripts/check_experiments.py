@@ -3,12 +3,12 @@
 
 Usage: python3 check_experiments.py path/to/DASHBOARD.md [E### ...]
 
-Structural layer of the dashboard-checker: required files per status, links from the
+Structural layer of project:checker: required files per status, links from the
 registry, required headings, a Source for every value in setup.md tables, repository paths
 that resolve, a "Produced by:" line under every results table, review states on run
 sections, numbers in the dashboard and interpretation that do not appear in results.md, and
 whether a fact check was logged after the last update. It does not judge whether a value is
-right; that is the checker's factual layer (skills/dashboard-checker/SKILL.md).
+right; that is the checker's factual layer (the project:checker skill).
 Exits 1 if any error is found; warnings alone exit 0.
 """
 import re
@@ -236,10 +236,10 @@ def check_experiment(eid, reg_row, status, d, dash, root, errors, warnings):
         last = max(checked) if checked else None
         if not last:
             warnings.append(f"{eid}: done but never fact-checked (no e{num}/checks.md entry); "
-                            "run the dashboard-checker")
+                            "run project:checker")
         elif DATE.fullmatch(updated) and last < updated:
             warnings.append(f"{eid}: last fact check {last} is before the last update "
-                            f"{updated}; run the dashboard-checker")
+                            f"{updated}; run project:checker")
 
 
 def main(argv):

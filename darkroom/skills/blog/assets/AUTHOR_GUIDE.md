@@ -56,7 +56,9 @@ three plain sentences. Read it to check that the post answered what it asked.
 ## Result numbers
 
 In the closing, each question holds at most three result numbers, each written as a macro:
-`{{result: 87.2% | where it comes from}}`. The page shows only `87.2%`. A setup number that looks
+`{{result: 87.2% | where it comes from}}`. The page shows only `87.2%`. In a series
+that reads a results hub it is a name instead, `{{result: AccuracyHint}}`, and charts use
+`{{series: Accuracy}}`: the values update by themselves, so change them in the hub, not here. A setup number that looks
 like a result is written `{{setting: 50%}}` and is not counted. If you type a number there without
 a macro, the build points it out and Claude adds the macro and its source. Elsewhere in the post
 result numbers are not limited.

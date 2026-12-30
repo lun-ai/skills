@@ -23,7 +23,7 @@
    already on the map) over inventing a parallel one, unless the user wants otherwise.
 3. **Post the empirical setting block, then execute.** Before the first command of any
    empirical test, including a free offline re-analysis, post the block
-   ([setting-block.md](setting-block.md)) in chat, unprompted, every time. Then proceed
+   ([setting-block.md](../../project/skills/experiments/references/setting-block.md)) in chat, unprompted, every time. Then proceed
    without waiting, with three exceptions: the test is a new experiment still being grilled
    (step 1), it spends real money or shared wall-clock, or the block itself surfaced a design
    problem. In those cases stop on the block and let the user answer.
@@ -34,7 +34,7 @@
    fact before you pay for the full run, and often changes the plan. In a project with an
    experiment protocol, this smoke test is also the protocol's smoke run. The smoke-verifier
    report and the comparison must give PASS before the full launch.
-   [../skills/experiment-protocol/SKILL.md](../skills/experiment-protocol/SKILL.md)
+   `project:protocol`
 5. **Implement the minimal instrumentation.** No fields, flags or abstractions beyond what the
    experiment needs. If the user steers toward "simpler, non-redundant" over "more
    structured", take it. A log-only capture beats a new schema field when nothing downstream
@@ -71,8 +71,8 @@
    job IDs, and any new HTML page in Links). Re-render the map with `scripts/render_map.py`. Append the producing job's ID to the
    experiment heading once that job has finished and the user has approved its results. Run
    `scripts/check_map.py` and `scripts/check_experiments.py`. When the status becomes Done,
-   or a rerun superseded a run, run the dashboard-checker
-   ([../skills/dashboard-checker/SKILL.md](../skills/dashboard-checker/SKILL.md)). Disclose
+   or a rerun superseded a run, run `project:checker`
+   (`project:checker`). Disclose
    any exception to a stated cross-cutting invariant in Cross-cutting notes. Don't let a
    necessary core-library fix pass silently because the plan said "no core-library changes".
 13. **A finding from a scratch analysis is written back like any other.** A test run from a

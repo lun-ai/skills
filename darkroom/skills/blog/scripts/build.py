@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import html
 import importlib.util
+import json
 import math
 import re
 import shutil
@@ -234,6 +235,7 @@ def expand_macros(text):
 
 
 def _one_number(value):
+    value = re.sub(r"(?<=\d),(?=\d{3})", "", value)
     return len(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(\d) (?:out )?of (?:the )?\d+", r"\1", value))) == 1
 
 
@@ -314,6 +316,58 @@ def result_guard(md_text, experiments=""):
         elif closings[0] != numbered[-1] + 1:
             problems.append("the closing result section must come straight after the last numbered section")
     return problems, notes
+
+
+# ------------------------------------------------------------------ numbers from the results hub
+# With `hub = "../hub/build/numbers.json"` under [series], result values are never typed in a post:
+#   {{result: Name}}   a result in the closing      {{num: Name}}   a result anywhere else
+#   {{series: Name}}   the values of a chart line   <!-- check: A > B -->   a comparison the text makes
+# project:hub builds the numbers and says which are up to date and approved.
+
+HUB_MACRO = re.compile(r"\{\{\s*(result|num|series|setting)\s*:\s*([A-Z][A-Za-z0-9]*)\s*\}\}")
+HUB_CHECK = re.compile(r"<!--\s*check:(.*?)-->", re.S)
+
+
+def open_hub(root, setting):
+    """The hub's ledger, read with the hub's own reader.py; None for a series without a hub."""
+    if not setting:
+        return None
+    path = (root / setting).resolve()
+    if not path.exists():
+        raise SystemExit(f"blog.toml: hub = \"{setting}\" does not exist; run hub.py build")
+    spec = importlib.util.spec_from_file_location("hub_reader", path.parent.parent / "reader.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.Ledger(path)
+
+
+def from_hub(md_text, led):
+    """The text with every hub name replaced by its value, and what is wrong with it."""
+    problems = []
+
+    def value(m):
+        kind, name = m.groups()
+        if name not in (led._series if kind == "series" else led.numbers):
+            if kind == "setting":
+                return m.group(0)
+            problems.append(f"{kind} {name} is not in the hub")
+            return f"[no {name}]"
+        if kind == "series":
+            return ", ".join(f"{v:g}" for v in led.series(name))
+        shown = led.display(name)
+        return shown if kind == "num" else f"{{{{{kind}: {shown} | hub {name}}}}}"
+
+    problems += led.failed_checks(HUB_CHECK.findall(md_text))
+    text = HUB_CHECK.sub("", md_text)
+    prose = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    typed = [m.group(2) for m in MACRO.finditer(prose) if m.group(1) == "result" and not HUB_MACRO.fullmatch(m.group(0))]
+    if typed:
+        problems.append(f"result(s) typed by hand: {_some(typed)}; use {{{{result: Name}}}} from the hub")
+    for block in re.findall(r"^```chart[ \t]*\n(.*?)^```", prose, flags=re.S | re.M):
+        lines = re.findall(r"^\s*series:[^\n]*?=(.*)$", block, flags=re.M)
+        if not re.search(r"^\s*typed:\s*\S", block, flags=re.M) and any(re.search(r"\d", HUB_MACRO.sub("", x)) for x in lines):
+            problems.append("a chart with typed values; use {{series: Name}}, or say why in a `typed:` line")
+    return HUB_MACRO.sub(value, text), problems
 
 
 def _strip_quoted(text):
@@ -470,8 +524,10 @@ def review_box(status, bid):
     return (SKILL / "assets" / "review_tick.html").read_text().replace("{{BUILD}}", bid).strip()
 
 
-def check(page, src, root, experiments="x", status="", md_text=""):
-    problems = []
+def check(page, src, root, experiments="x", status="", md_text="", hub_problems=(), not_ready=()):
+    problems = list(hub_problems)
+    if status == "finished" and not_ready:
+        problems.append("a finished post shows numbers that are not ready: " + "; ".join(not_ready))
     guard, notes = result_guard(md_text, experiments)
     if status != "finished":
         problems += guard
@@ -494,6 +550,8 @@ def check(page, src, root, experiments="x", status="", md_text=""):
     print(f"  {src}: " + ("ok" if not problems else "CHECK " + "; ".join(problems)))
     if guard and status == "finished":  # approved as it is: reported, never a failure
         print(f"  NOTE {src} is finished and predates the one-result-section rule ({len(guard)} point(s)); leave it unless the author asks.")
+    if not_ready and status != "finished":
+        print(f"  NOTE {src} shows {len(not_ready)} number(s) not ready for a finished post: {_some(list(not_ready))}")
     for note in notes if status != "finished" else []:
         print(f"  NOTE {src} {note}")
     return not problems
@@ -504,23 +562,32 @@ def load(toml_path):
     root = toml_path.parent
     cfg = tomllib.loads(toml_path.read_text())
     s = cfg["series"]
+    led = open_hub(root, s.get("hub"))
     custom = {}
     if (root / "charts.py").exists():
         spec = importlib.util.spec_from_file_location("charts", root / "charts.py")
         mod = importlib.util.module_from_spec(spec)
+        mod.HUB = led  # charts.py takes its values from here: HUB.series("Name")
         spec.loader.exec_module(mod)
         custom = getattr(mod, "CHARTS", {})
-    loaded = []
+    everywhere = set(led.used) if led else set()  # charts.py may read values as it loads
+    loaded, hub = [], []
     for post in cfg["posts"]:
         meta, text = front_matter((root / post["source"]).read_text())
         title, md_text = split_sections(text)
+        info = {"problems": [], "used": set(everywhere)}
+        if led:
+            led.used.clear()
+            md_text, info["problems"] = from_hub(md_text, led)
+            info["used"] |= led.used
+        hub.append(info)
         loaded.append((post, meta, title, md_text))
-    return root, s, custom, loaded
+    return root, s, custom, loaded, led, hub
 
 
 def review(toml_path):
     """Print, for every post, what a review tick is compared with. Nothing is written."""
-    root, s, custom, loaded = load(toml_path)
+    root, s, custom, loaded, led, hub = load(toml_path)
     for k, (post, meta, title, md_text) in enumerate(loaded, 1):
         bid = build_id(title, render(md_text, root, custom))
         print(f"part {k}  status={meta.get('status', '') or '-'}  build={bid}  {post.get('url', '') or '(not published)'}")
@@ -529,10 +596,20 @@ def review(toml_path):
 
 
 def build(toml_path):
-    root, s, custom, loaded = load(toml_path)
+    root, s, custom, loaded, led, hub = load(toml_path)
     template = (root / s["template"]).read_text() if s.get("template") else (SKILL / "assets" / "template.html").read_text()
     # every post's build id is needed before any page is written: each page's series cards carry them
-    bodies = [render(md_text, root, custom) for _, _, _, md_text in loaded]
+    bodies = []
+    for (post, _, _, md_text), info in zip(loaded, hub):
+        if led:
+            led.used.clear()
+        bodies.append(render(md_text, root, custom))
+        if led:  # what the author reads on this page; hub.py approve --used takes this file
+            info["used"] |= led.used
+            info["not_ready"] = led.not_ready(info["used"])
+            out = root / "numbers_used" / f"{post['out']}.json"
+            out.parent.mkdir(exist_ok=True)
+            out.write_text(json.dumps({n: led.display(n) for n in sorted(info["used"])}, indent=1) + "\n")
     parts = [(t, p.get("url", ""), m.get("status", ""), m.get("experiments", ""), build_id(t, b))
              for (p, m, t, _), b in zip(loaded, bodies)]
     ledger = s.get("reviews", "")
@@ -578,7 +655,8 @@ def build(toml_path):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
         print(f"wrote {out.relative_to(root)} ({len(page) // 1024} KB, build {bid})")
-        ok &= check(page, post["source"], root, meta.get("experiments", ""), meta.get("status", ""), md_text)
+        ok &= check(page, post["source"], root, meta.get("experiments", ""), meta.get("status", ""), md_text,
+                    hub[k - 1]["problems"], hub[k - 1].get("not_ready", ()))
     if len(loaded) > 1:
         out = root / "site" / "reviews" / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -648,6 +726,7 @@ def init(target, series, parts):
         cfg.write_text(
             f'[series]\nname = "{series}"\nkind = "Research diary"\nfigures = "fig"\n'
             'reviews = ""  # link of the series\' review ledger, after its first publish (site/reviews/index.html)\n'
+            'hub = ""      # the results hub, e.g. "../hub/build/numbers.json"; result numbers then come from it by name\n'
             'footer = ""   # e.g. \'Code: <a href="https://github.com/org/repo">github.com/org/repo</a>\'\n\n'
             + "\n".join(posts))
     shutil.copy(SKILL / "assets" / "AUTHOR_GUIDE.md", target / "AUTHOR_GUIDE.md")

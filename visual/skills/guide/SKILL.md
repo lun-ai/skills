@@ -19,7 +19,7 @@ This skill only routes. Find the row the request matches, load that skill, and f
 | Data as polished HTML charts or a full report | `visual:lieflat-charts` |
 | A figure for a manuscript | `nature:figure` |
 | Slides, a blog post or a video | `darkroom:slides`, `darkroom:blog`, `darkroom:video` |
-| The map of a research dashboard | `research-dashboard`, which renders it with `visual:answer-me-with-html` |
+| The map of an older research dashboard | `research-dashboard`, which renders it with `visual:answer-me-with-html` |
 
 ## Names in other installations
 

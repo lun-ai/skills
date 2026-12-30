@@ -1,0 +1,3 @@
+# The register: one entry per experiment. Add one with `hub.py new`.
+# Allowed keys: question, topic, status, from, created. Nothing else: no results, no notes.
+# status: planned, designing, running, done, abandoned. Numbers are never reused.

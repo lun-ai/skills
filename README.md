@@ -2,7 +2,7 @@
 
 ## Repository Overview
 
-This repository currently provides **58 skills**, organized into the
+This repository currently provides **62 skills**, organized into the
 following groups. Each skill is a self-contained package: its directory
 contains a `SKILL.md` with the core workflow and usage rules, plus any
 supporting `references/`.
@@ -10,10 +10,11 @@ supporting `references/`.
 Related skills are grouped as plugin families. Each family folder holds
 `.claude-plugin/plugin.json` and one skill per `skills/<name>/` folder. Claude Code loads
 such a folder as a group, so its skills are invoked with a prefix (`plan:grilling`,
-`paper:manuscript`, ...) and can be enabled or disabled together.
+`paper:pipeline`, ...) and can be enabled or disabled together.
 
 | Family | Start from | For |
 |---|---|---|
+| `project` | `project:guide` | Research projects: experiments, stamped runs, and one results hub that feeds the blog and the paper |
 | `paper` | `paper:guide` | Papers and manuscripts, from reading to rebuttal; also routes to `nature` |
 | `nature` | `paper:guide` | Nature-family writing, figures, citations and response letters |
 | `darkroom` | [its README](./darkroom/README.md) | Blog posts, slides and videos about the user's own work |
@@ -24,7 +25,8 @@ such a folder as a group, so its skills are invoked with a prefix (`plan:grillin
 | `skillkit` | `skillkit:guide` | Finding, writing and fixing skills |
 | `infra` | `infra:guide` | Slurm, GPUs and AI gateways |
 
-`research-dashboard` and `blog` stand alone and route to sub-skills of their own.
+`media` (web publishing, formerly `blog`) stands alone and routes to sub-skills of its own.
+`research-dashboard` only serves older projects that still keep a `DASHBOARD.md`.
 `dataset-card`, `handoff` and `obsidian-vault` are single skills. For the skills moved out of
 the top level, the old name is the part after the colon; `paper:guide` lists the shortened
 paper names.
@@ -49,7 +51,7 @@ paper names.
 | [paper:writing](./paper/skills/writing/) | Rewrite ML/CV/NLP papers section-by-section for clarity, flow, and reviewer-facing presentation, with claim-evidence checks. |
 | [nature:polishing](./nature/skills/polishing/) | Polish, restructure, or translate academic prose into Nature-leaning English, plus LaTeX layout/typesetting fixes. |
 | [nature:writing](./nature/skills/writing/) | Draft or restructure Nature-style manuscript sections (abstract, intro, methods, etc.) from claims, results, and notes. |
-| [blog](./blog/) | Full-lifecycle blog engine from [claude-blog](https://github.com/AgriciDaniel/claude-blog) (MIT): one `/blog` entry routing to 31 bundled sub-skills (write, rewrite, analyze, SEO/GEO, schema, translate, audit, ...) under `blog/skills/`. |
+| [media](./media/) | Web publishing suite (blogs, SEO, social) from [claude-blog](https://github.com/AgriciDaniel/claude-blog) (MIT): one `/media` entry routing to 31 bundled sub-skills (write, rewrite, analyze, SEO/GEO, schema, translate, audit, ...) under `media/skills/`. For posts about your own research use `darkroom:blog`. |
 
 ### Reviewing & Feedback
 
@@ -76,8 +78,18 @@ paper names.
 | [dataset-card](./dataset-card/) | Produce a Datasheets-for-Datasets card with a Hugging Face header whose statistics — scale, label noise ceiling, duplicates, group structure, leakage — are computed from the data files rather than quoted. |
 | [nature:data](./nature/skills/data/) | Prepare or audit Nature-ready Data Availability statements, repository plans, dataset citations, and FAIR metadata checklists. |
 | [nature:figure](./nature/skills/figure/) | Create, audit, or polish submission-grade Nature-style multi-panel figures in Python (matplotlib/seaborn) or R (ggplot2). |
-| [paper:manuscript](./paper/skills/manuscript/) | Generic LaTeX manuscript pipeline: regenerate tables/figures, audit numerical claims, check formatting, and verify cross-references. |
-| [paper:pipeline](./paper/skills/pipeline/) | Set up a reproducible LaTeX paper pipeline where every figure, table, and number traces to curated source data. |
+| [paper:pipeline](./paper/skills/pipeline/) | Build a LaTeX paper from the results hub (numbers, tables, figures, PDF) and check its text against the numbers. |
+
+### Research Projects
+
+| Skill | Description |
+|---|---|
+| [project:guide](./project/skills/guide/) | Entry point for a research project: sets it up, resumes it, and calls the other skills in order. |
+| [project:checker](./project/skills/checker/) | Fact-check an experiment's setup against the code, settings and run stamps. |
+| [project:experiments](./project/skills/experiments/) | Register and design experiments: one number and one setup file each. |
+| [project:hub](./project/skills/hub/) | Stamp every run and build all numbers, tables and chart values from stamped results. |
+| [project:protocol](./project/skills/protocol/) | Smoke test and setup check that must pass before a full run. |
+| [research-dashboard](./research-dashboard/) | For older projects that still keep a hand-written dashboard. |
 
 ### Planning & Ideation
 
@@ -92,7 +104,6 @@ paper names.
 | [plan:grilling](./plan/skills/grilling/) | Interview the user relentlessly about a plan or design before building starts. |
 | [plan:reflect](./plan/skills/reflect/) | Pause mid-task and offer a menu of reflection lenses — pivotal question, failure backtrace, real problem, standard-answer critique, contradicting variables, fact/interpretation/test split, act-as-me. |
 | [plan:research-ideation](./plan/skills/research-ideation/) | Develop a research idea into a concrete proposal, paper plan, or experimental design through structured questioning. |
-| [research-dashboard](./research-dashboard/) | Track a multi-question research/engineering effort as a dashboard of areas, each with its own effort-scoped plan file, updated as work lands. |
 
 ### Presentation
 

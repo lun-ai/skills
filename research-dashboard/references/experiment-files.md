@@ -8,7 +8,7 @@ e007/
   setup.md            ← what was run, as run, with a source for every value
   results.md          ← every run's numbers, each table with the script that produced it
   interpretation.md   ← only once the user asks for interpretation
-  checks.md           ← log of fact checks (written by the dashboard-checker sub-skill)
+  checks.md           ← log of fact checks (written by the project:checker skill)
 ```
 
 The folder is named `e###` with no slug, like the `<a id="e###">` anchors, so renaming the
@@ -144,5 +144,5 @@ per experiment:
    know it; do not guess.
 3. Leave the topic-file section with its anchor, heading, links line and Context / motivation.
 4. Update the registry Links cell, re-render the map, and run both check scripts.
-5. Run the dashboard-checker on the migrated experiments. The `?` sources come back as
+5. Run `project:checker` on the migrated experiments. The `?` sources come back as
    unverifiable; filling them in is the first fact check.

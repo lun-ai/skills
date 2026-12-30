@@ -25,13 +25,13 @@ This skill only routes. Find the row the request matches, load that skill, and f
 ## Usual order
 
 1. An open research idea: `plan:research-ideation`, then `plan:grill-experiment` on the chosen
-   design, then `research-dashboard` to register and run it.
+   design, then `project:experiments` to register it and `project:hub` to run it.
 2. A software idea: `plan:framework-design-alternatives` if the architecture is open, then
    `plan:grilling`, then `code:prototype` for a question only running code can answer.
 
 ## Neighbours
 
-- `research-dashboard` tracks experiments once they are worth running. It calls
+- `project:guide` takes over once an experiment is worth running. `project:experiments` calls
   `plan:grilling` for each new one.
 - `paper:library` checks an idea for novelty against the papers the user keeps.
 - `code:guide` covers work on an existing codebase.

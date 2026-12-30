@@ -49,7 +49,7 @@ Before writing any words on a map, ask whether a mark, a line or the position al
   it (`Linear probe`, `Long run`). The earlier posts already explained it, and the mark shows how
   it turned out.
 - **A node carries its experiment number** (`exp = "E004"`) whenever the project numbers its
-  experiments, as the research-dashboard skill does. The author wants it as a callback to the
+  experiments, as `project:experiments` does. The author wants it as a callback to the
   experiment they remember and as a tracker across posts. Use the project's own number exactly,
   give a range for a node that covers several runs (`E004-E006`), leave it off an idea that was
   never run, and never invent a number. The same number appears where the post's section reports

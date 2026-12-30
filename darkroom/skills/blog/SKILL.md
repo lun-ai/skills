@@ -31,6 +31,12 @@ is the most important writing rule, set out first in
 uv run --no-project --with markdown==3.7 python "$SKILL_DIR/scripts/build.py" <series>/blog.toml
 ```
 
+**Where the numbers come from.** In a project with a `hub/` folder, set
+`hub = "../hub/build/numbers.json"` under `[series]` in `blog.toml`. Every result number, chart value and
+comparison then comes from the hub by name ([references/hub.md](references/hub.md)), and a wrong or stale
+number is fixed in `project:hub`, never in the post. A project without one keeps typed values with their
+source; do not convert a finished series unasked. `project:guide` is the entry point for the whole project.
+
 **Resume first.** If a `blog.toml` for this work exists (check memory and the project), skip to
 step 6.
 
@@ -64,7 +70,7 @@ page, a meta line, a question for a title, and prose carrying the results.
 - **One result section per post: the closing**, `## What the results say, in plain words`, straight
   after the last numbered section. It answers each question the post asked, in bold, in two or
   three plain sentences, with **at most three result numbers per question**, each written as
-  `{{result: 87.2% | source}}`. Outside it result numbers are not limited. The build fails a post
+  `{{result: Name}}` when the project has a results hub, or `{{result: 87.2% | source}}` when it has none. Outside it result numbers are not limited. The build fails a post
   with result text inside a section, with no closing or more than one, or with a fourth number
   under one question
   ([references/writing.md](references/writing.md), "The closing" and "Result numbers").
@@ -92,7 +98,7 @@ number in the meta line and the series cards.
 
 ## 1. Gather the negatives
 
-Find everything the project tried: dashboards, plan files, result folders, commits, deleted plans.
+Find everything the project tried: the hub's `STATUS.md` and setup files, or an older dashboard, plan files, result folders, commits, deleted plans.
 For a large project, send a read-only subagent to sweep for pieces you have not read. Write
 `retrospective.md` in the series folder. It is a **working file, never published**: pieces in date
 order, each with its setup, results and plain-words problems, why it was done and what its
@@ -245,14 +251,19 @@ reviewed, finished or good to go ("part 3 is approved", "parts 1-4 are reviewed 
 the build that the current source gives. Only the page's owner can tick it, so a tick is the
 author's act; never write the tick's record yourself. Then, in the same turn:
 
-1. Set `status: finished` in the header of each approved post, and only those. Never set it on
+1. In a series that reads a hub, record the approval of the numbers first:
+   `hub.py approve --used <series>/numbers_used/<part>.json --evidence "<words or tick, date, build id>"`,
+   then rebuild. If it refuses because a value changed since the author read the post, treat it like a
+   tick that names another build. If a number is not up to date, ask the author: rerun, or accept it
+   with their reason.
+2. Set `status: finished` in the header of each approved post, and only those. Never set it on
    your own judgment, and never on a post the author has not named or plainly included.
-2. Rebuild. The post's label and its series card turn from amber `unfinished` to green `finished`.
-3. Republish **every** post in the series, because each one shows every post's label in its cards.
-4. Commit the change **on the branch the series is published from** and say in your reply if that
+3. Rebuild. The post's label and its series card turn from amber `unfinished` to green `finished`.
+4. Republish **every** post in the series, because each one shows every post's label in its cards.
+5. Commit the change **on the branch the series is published from** and say in your reply if that
    branch is not the default one. A finished mark left on an unmerged side branch is lost to every
    later session: the next build from the default branch prints `unfinished` again.
-5. Record the approval, with its date and the author's words, in `retrospective.md` and in memory.
+6. Record the approval, with its date and the author's words, in `retrospective.md` and in memory.
    For a tick, record "review tick" and the tick's own date and build id in place of the words.
 
 A tick that names another build is not an approval: the post changed after the author read it.
@@ -275,6 +286,9 @@ call to decide.
 
 <!--
 CHANGE LOG
+v21 2026-12-30: a series can read the results hub (project:hub): {{result: Name}}, {{num: Name}},
+  {{series: Name}} and check comments; typed results fail there, stale or unapproved numbers fail a
+  finished post, and approving a post approves its numbers. Series without a hub build as before.
 v20 2026-12-30: one result section. Only the closing, "What the results say, in plain words", says
   what came out, with at most three result numbers per answered question, as {{result: value | source}} macros. A numbered
   section holds its setting, examples and figures; Evaluation describes the procedure only.

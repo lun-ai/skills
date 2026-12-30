@@ -1,0 +1,3 @@
+[paper]
+main = "main.tex"                          # the manuscript you edit, relative to this file
+hub = "../hub/build/numbers.json"          # the project's results hub; may be in another repository

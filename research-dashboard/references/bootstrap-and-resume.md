@@ -61,7 +61,7 @@ as it is and keep working in its existing scheme.
 Then do one iteration of the work loop, and write results back into `e###/results.md` (and
 `e###/setup.md` if anything changed during execution), the experiment row and the registry
 (Updated date, approved job IDs, links), and re-render the map page, before ending the turn.
-An experiment is not "done" until all three are updated and the dashboard-checker has run on
+An experiment is not "done" until all three are updated and `project:checker` has run on
 it. An answer that only exists in chat is lost the
 moment the session ends.
 

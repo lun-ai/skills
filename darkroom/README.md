@@ -31,7 +31,9 @@ These hold for every print, post or slide. The sub-skills add to them and never 
 1. **Developed, never invented.** Every claim, number, reason and reference comes from the
    project's record or from the author. Nothing new is run to fill a gap. An example made up to
    explain an idea is allowed only when the print says in plain words that it is made up.
-2. **Every number traces to a source.** Re-derive one headline number from raw outputs before the
+2. **Every number traces to a source.** In a project with a `hub/` folder that source is the
+   results hub (`project:hub`): take the value from `hub/build/numbers.json` by its name, never from an
+   older post or a dashboard. Re-derive one headline number from raw outputs before the
    first draft. When the author changes a number or a claim, check it against the source and
    report a mismatch with the numbers.
 3. **Reasons are sourced or asked for.** Why a step was taken, what would refute an idea and how
@@ -74,8 +76,12 @@ darkroom/
 A rule that more than one sub-skill needs goes in this file or in `references/`, once. A rule only one
 needs goes in that sub-skill's folder.
 
+The project these prints come from starts at `project:guide`. Posts for a website or for search ranking
+are not prints: that is `media`.
+
 <!--
 CHANGE LOG
+v14 2026-12-30: numbers come from the results hub where a project has one (project:hub).
 v13 2026-12-22: third sub-skill, darkroom:video (skills/video): a narrated explainer MP4 built from
   the paper's figures, at the author's request after the ProClaim LinkedIn video. Its own history
   is in skills/video/SKILL.md. Outstanding there: whether a small table that is itself a paper

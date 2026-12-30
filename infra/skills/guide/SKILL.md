@@ -22,7 +22,8 @@ This skill only routes. Find the row the request matches, load that skill, and f
 ## Usual order for a GPU job
 
 `infra:slurm-gpu-probe` to choose the GPU type and count, then `infra:slurm` to write the job.
-If the job belongs to a tracked experiment, `research-dashboard` says how to record its job ID.
+If the job belongs to a registered experiment, launch it through the hub (`project:hub`, "Run"): the stamp
+records the job ID.
 
 ## Names in other installations
 

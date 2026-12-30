@@ -44,7 +44,7 @@ new number and a `from:` link to its parent (see Lineage below). It never gets a
 there is exactly one counter to keep honest. Topics and implementations get short slug IDs
 for the map (`topic:signor`, `impl:evidence-tree`) and a descriptive name.
 
-`E###` is the one bare symbol a document may use (see [naming.md](naming.md)), because the
+`E###` is the one bare symbol a document may use (see [naming.md](../../project/skills/experiments/references/naming.md)), because the
 registry defines every number in one place. On first mention in a reply, pair it with its
 subject: "E004, the first-principles SIGNOR tree".
 
@@ -146,7 +146,7 @@ arrows carry more information.
 into `pages/` next to the dashboard, and commit them with it. Never link a page in the CLI's
 default location (`~/.answer-me-with-html/pages`): it is outside the repository, other
 collaborators cannot open it, and `am clean` deletes it. Name per-experiment pages
-`pages/e###-<slug>.html` (see [reporting.md](reporting.md)), and link them from the
+`pages/e###-<slug>.html` (see [reporting.md](../../project/skills/experiments/references/reporting.md)), and link them from the
 experiment's topic-file section and from its registry Links cell. `check_map.py` reports any
 linked `.html` file that does not exist.
 

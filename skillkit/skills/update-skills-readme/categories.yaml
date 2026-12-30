@@ -19,7 +19,7 @@ categories:
       - paper:writing
       - nature:polishing
       - nature:writing
-      - blog
+      - media
   - name: "Reviewing & Feedback"
     skills:
       - paper:reviewer
@@ -37,8 +37,15 @@ categories:
       - dataset-card
       - nature:data
       - nature:figure
-      - paper:manuscript
       - paper:pipeline
+  - name: "Research Projects"
+    skills:
+      - project:guide
+      - project:checker
+      - project:experiments
+      - project:hub
+      - project:protocol
+      - research-dashboard
   - name: "Planning & Ideation"
     skills:
       - plan:guide
@@ -50,7 +57,6 @@ categories:
       - plan:grilling
       - plan:reflect
       - plan:research-ideation
-      - research-dashboard
   - name: "Presentation"
     skills:
       - darkroom:blog

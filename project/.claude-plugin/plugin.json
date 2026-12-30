@@ -1,0 +1,6 @@
+{
+  "name": "project",
+  "description": "Research project family with one entry point: guide (sets up or resumes a project and calls the other skills in order), experiments (register and design), protocol (check before a full run), hub (stamped runs and generated numbers, tables and chart values), and checker (setups against the code).",
+  "version": "1.0.0",
+  "author": { "name": "Lun Ai" }
+}
