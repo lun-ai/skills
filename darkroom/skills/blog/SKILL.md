@@ -19,6 +19,12 @@ shared) are in [../../README.md](../../README.md) under "Shared ground". Read th
 steps below if they are not already in context. A deck or a talk is the sibling sub-skill,
 [../slides/SKILL.md](../slides/SKILL.md).
 
+**In your own words, simply.** The author reads the post as its reviewer: to follow the project's
+direction from a high level, check the results and approve them. Explain the work in your own
+words, with simple words, short sentences and a clear structure; never paste from the record. This
+is the most important writing rule, set out first in
+[references/writing.md](references/writing.md), "Own words, simple words".
+
 `SKILL_DIR` below is this sub-skill's folder (`darkroom/skills/blog`). Build with:
 
 ```
@@ -36,32 +42,40 @@ page, a meta line, a question for a title, and prose carrying the results.
 - Title: the question the post answers. Above it, the meta line ("Research diary · Part 2 of 3 ·
   date"); below it, the series name when it differs from the title.
 - An undated opening section that picks up where the previous post stopped, says why the question
-  matters and ends on the post's **idea map** (see step 4), then numbered sections in the order
+  matters, says in three or four plain sentences what was asked, what was done and what it led to, and
+  ends on the post's **idea map** (see step 4), then numbered sections in the order
   the work happened, **each with its dates in the heading**:
   `## 4. Steering the model's internal state (6–12 Sep 2026)`.
 - **Each numbered section has a labelled core**, so the author can go straight to a fact and
   comment on it: up to four paragraphs, in this order, each opening on its label in bold,
   `**Question.**`, `**Dataset.**`, `**Model.**` (`**Model and training.**` when something was
-  trained) and `**Evaluation.**`. The Question says in one plain sentence what the section sets
+  trained) and `**Evaluation.**`. All four describe the setting; none holds a result. The Question says in one plain sentence what the section sets
   out to find, so the three after it have something to be read against; it is never dropped,
-  and the first paragraph after the core opens on its answer. One point per paragraph, the
+  and the post's closing answers it. One point per paragraph, the
   paragraphs together, one of the other three labels dropped only when the section has nothing
-  for it. The explanation goes in ordinary paragraphs before or after the core, never between
-  its paragraphs. The full rule is in
+  for it. Why the step was taken goes in ordinary paragraphs before the core. After it
+  come only an example and the figures, with **no result text**: a section never has a result section. The full rule is in
   [references/writing.md](references/writing.md), "Section layout".
 - Paragraphs, not bullets, and **no tables**. Each step's key result sits in **one** figure: a
   chart, a diagram or a ranked list, with axes a newcomer can read, the values printed on the
   marks, and a caption that says what to see. Anything that would have been a table is drawn
-  (the shared figures.md says how); two or three numbers go in the sentence. The text
-  explaining a result comes before its figure. Many sections need no figure.
+  (the shared figures.md says how); two or three numbers go in the sentence. The caption
+  says what to see; the words about the result go in the closing. Many sections need no figure.
+- **One result section per post: the closing**, `## What the results say, in plain words`, straight
+  after the last numbered section. It answers each question the post asked, in bold, in two or
+  three plain sentences, with **at most three result numbers per question**, each written as
+  `{{result: 87.2% | source}}`. Outside it result numbers are not limited. The build fails a post
+  with result text inside a section, with no closing or more than one, or with a fourth number
+  under one question
+  ([references/writing.md](references/writing.md), "The closing" and "Result numbers").
 - Unfinished work: `status: unfinished`, and a short closing teaser rather than a result. The page
   shows an amber `unfinished` label and, to the author alone, a **review tick**: a box under the
   label that reads "I have reviewed this post: mark it finished". Once the author approves the
   post, by ticking the box or in words, it is `status: finished`, the label is green and the box
   is gone (see "When the author approves a post" under step 6).
-- A closing section, `## How the work unfolded`, that holds the post's **work history** (see
-  step 4) under one short paragraph saying how to read it. It comes after the last numbered
-  section and before any teaser and the references. Every post has one.
+- A last section, `## How the work unfolded`, that holds the post's **work history** (see
+  step 4) under one short paragraph saying how to read it. It comes after the closing result section (and any
+  "What was not tested here") and before any teaser and the references. Every post has one.
 - A `## References` list, the series cards, and one link to the public repo in the footer.
 - **Each part is labelled with its experiment numbers**, not with "Part 3" alone. The header line
   `experiments: E004, E005` lists the experiments the post reports (`none` when it reports no run),
@@ -113,9 +127,11 @@ conditions and credence are recorded.
 Run `build.py init <series> --series "Series name" --parts N`. Write each post in the shape above,
 following [references/writing.md](references/writing.md). Read it now, in full.
 
-Done when every numbered section that reports a run has its labelled core (a Question, then
-Dataset, Model and Evaluation as far as each applies) with the explanation outside it and the
-question answered in the first sentence after it, every number in the drafts
+Done when the draft has had the reread in writing.md ("Own words, simple words") and no sentence is
+pasted from the record, the opening says what was asked and done, the closing is the only result section and answers
+every question the post asks,
+every numbered section that reports a run has its labelled core (a Question, then
+Dataset, Model and Evaluation as far as each applies) with no result text after it, every number in the drafts
 traces to a source, no file path or internal name remains in
 published text, every reference was checked against a real source, and each place where only the
 author knows the reasoning has a `<!-- YOUR THINKING -->` prompt.
@@ -135,7 +151,7 @@ marked. Like a paper's abstract it is an easy way in with very little text: mark
 everything they can, and full sentences are kept for the current post's question and what would
 refute it. A meter shows the credence.
 
-Second, one **work history** per post, drawn with `scripts/history.py`, in the post's closing
+Second, one **work history** per post, drawn with `scripts/history.py`, in the post's last
 section. The idea map opens the post on the series; the work history closes it on the actions
 taken in this post. It is one connected diagram that says, for each task, why it was done, what
 it found, and why that finding prompted the follow-up work.
@@ -149,8 +165,8 @@ refuting conditions and credence came from the record or the author, each post c
 history whose tasks match its sections and whose reasons came from the record or the author,
 each figure makes
 one point, carries no title or source text, has a caption saying what to see, and matches the
-numbers in the text, each data chart passes the cold read in the shared figures.md, and the text explaining each result
-figure sits above it.
+numbers in the text, each data chart passes the cold read in the shared figures.md, and each result
+figure's caption says what to see.
 
 ## 5. Print
 
@@ -185,7 +201,7 @@ check what they changed, apply only what was asked plus factual fixes, rebuild, 
 
 A post whose numbered sections lack the labelled core (writing.md, "Section layout") gets it on
 the next rebuild: move each sentence about the data, the model or the scoring under its label,
-keep the author's wording, and leave the explanation where it reads best, before or after. It is
+keep the author's wording, leave the reason for the step before it, and move result text to the closing. It is
 a regrouping, not a rewrite: no sentence is added, dropped or reworded beyond the joins, and the
 reply lists each section that was regrouped. A label with nothing in the section's text to fill
 it is left out and named in the reply, never filled from memory.
@@ -195,14 +211,28 @@ is the one label that may need a new sentence. Take it from the section's own le
 that already says what was being asked, moving the sentence under the label, or from the
 question the project's record registers for that experiment. Where neither says it, leave the
 `<!-- YOUR THINKING -->` prompt writing.md gives; never write a question back from the result.
-Then check that the first paragraph after the core opens on the answer, and move the answering
-sentence up when it sits lower. The reply lists, for each section, the question and where its
+Then check that the closing answers it. The reply lists, for each section, the question and where its
 wording came from, so the author can correct any that is not what they were asking.
+
+An **unfinished** post that is hard to read, with text pasted from the record, long sentences or
+unexplained terms, is reworded on the next rebuild, as writing.md, "Own words, simple words",
+describes. Reword only sentences Claude wrote; the commit history shows which the author edited.
+Where it does not show, treat the sentence as the author's and suggest the change in the reply.
+Keep every number and claim, commit the rewording on its own, and list the sections it touched. A
+finished post is reworded only when the author asks.
+
+An unfinished post with result text inside its sections (the build's `CHECK` lists each place) is
+brought in line on the next rebuild. Move that text into the closing, adding the closing if there
+is none, then shorten it there to at most three result numbers per question, as macros. Text on why the next step
+was taken moves in front of the next section's core, and limits move to "What was not tested
+here". This holds for sentences the author wrote too, changing only what the move needs. A number
+that does not fit must be on a figure first. The reply quotes the new closing and lists every
+number removed and where it can still be read.
 
 A post that still holds a table gets a figure in its place on the next rebuild, as the shared
 figures.md describes; the build flags each table it finds. A post that still opens on a radial question map (a centre question with one-word branches) gets
 an idea map in its place on the next rebuild, as step 4 describes. A post with no work history
-gets one, and one that sits anywhere but the closing section moves there. When a post's result changes,
+gets one, and one that is not under `## How the work unfolded` moves there. When a post's result changes,
 its node's status in every later post's map and the credence are checked too.
 
 Done when the author's commit and yours are separate, every changed number was checked, and every
@@ -245,6 +275,26 @@ call to decide.
 
 <!--
 CHANGE LOG
+v20 2026-12-30: one result section. Only the closing, "What the results say, in plain words", says
+  what came out, with at most three result numbers per answered question, as {{result: value | source}} macros. A numbered
+  section holds its setting, examples and figures; Evaluation describes the procedure only.
+  build.py result_guard enforces it by structure: any other text after a section's setting fails.
+  The author, on part 2 of the persona series: "[Evaluation is] not meant for a section to
+  describe the results", then "Each individual section should not have a result section ... Have
+  only one result section i.e. what the results say", "No limit on result number outside the
+  result section", and on the cap "One result point 3 number limit". Two caps the author gave
+  earlier the same day, three per section and then ten in the closing, are replaced by this.
+v19 2026-12-29: own words, simple words. writing.md opens on the rule: explain the work in your own
+  words, simple words, simple sentences, clear structure, a high-level summary in the opening, and
+  a reread before building; step 3 done-criteria; step 6 rewords unfinished posts, Claude's
+  sentences only. The author: "Sometimes when I look at the blog, I find it difficult to parse",
+  and "make sure in the blog you put in your own words". Before this the skill asked for plain
+  names for settings only. research-dashboard already asked for short sentences and everyday
+  words, not for own words; it was left unchanged.
+  Same day: the short closing (writing.md "The short closing"; the post shape; steps 3 and 6;
+  AUTHOR_GUIDE.md; the init skeleton). The author: "I sometimes find the short closing to be very
+  useful", remembered as "What the results say, in plain words", and "a pattern that we need to
+  preserve for the future". Taken from "The two questions, answered" in part 1 of the persona series.
 v18 2026-12-22: review ledger. A tick now shows on the series cards of every post, not on its
   own page alone. Each post keeps its tick in its own page's database, which no other page can
   read; the build now writes one ledger page per series (assets/review_ledger.html to

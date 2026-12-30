@@ -40,15 +40,26 @@ this order and always opening on the same bold word:
 
 **Model.** Which model, and what was set on it. (**Model and training.** when something was trained.)
 
-**Evaluation.** How it was scored, and the numbers.
+**Evaluation.** How it was scored: what is compared, the measure and what its values mean. No results.
 ```
 
-The explanation (why the step was taken, what the result means, what it led to) is the ordinary
-paragraphs before or after those four, and the first paragraph after them opens on the answer to
-the Question. Every such section has a Question; another label is missing only when the section
+Why the step was taken is the ordinary text before those four. After them come only an example and
+the figures: results go in the closing, and the build flags any other text there. Every such section has a Question; another label is missing only when the section
 has nothing for it. If a Question does not say what you were asking, rewrite it: it is yours.
 To comment on a fact, search the file for its label. Keep the labels as they are when you edit,
 so the next search still finds them.
+
+After the last numbered section comes the closing, `## What the results say, in plain words`, the
+only place in the post that describes results: each question, in bold, with its answer in two or
+three plain sentences. Read it to check that the post answered what it asked.
+
+## Result numbers
+
+In the closing, each question holds at most three result numbers, each written as a macro:
+`{{result: 87.2% | where it comes from}}`. The page shows only `87.2%`. A setup number that looks
+like a result is written `{{setting: 50%}}` and is not counted. If you type a number there without
+a macro, the build points it out and Claude adds the macro and its source. Elsewhere in the post
+result numbers are not limited.
 
 ## Charts: data lives in the markdown
 

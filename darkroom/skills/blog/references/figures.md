@@ -12,10 +12,10 @@ neither; the sentence carries them.
 palette on a cream ground, and no boxes, shadows, icons, arrows-for-decoration or legends that a
 caption could replace.
 
-**Text comes first.** When a figure explains a result, the paragraph explaining it sits directly
-above the figure: what was measured and what to look for, then the figure, then the caption beneath
-it. The reader never meets a chart before knowing why it is there. Prose after the figure may build
-on it, but does not introduce it.
+**The setting comes first.** A result figure sits after its section's Question, Dataset, Model and
+Evaluation paragraphs, which say what was measured and what the values mean. The caption beneath
+says what to see. No paragraph of results goes with it: that text belongs in the post's closing
+(writing.md, "The closing"). The idea map and the work history keep their own rules below.
 
 ## The idea map (one per post)
 
@@ -193,7 +193,7 @@ The shared checks apply. For a post, also:
 - Remove every in-figure title and source line; move the message to the caption. Axis titles stay.
 - The build fails a chart block with no `ylabel`, a lines chart with no `xlabel`, or an unlabelled
   `ref`; a chart made with another tool has no such check, so read those by eye.
-- The explaining text sits above the figure, not only below it.
+- The setting sits above the figure, and the caption says what to see.
 - Count the words: a diagram over ~40 words, or a label over four words, is too busy. Cut it. Axis
   titles do not count, and the idea map and the work history follow their own limits above.
 - Colours follow the post template (`--s1` sienna, `--s2` slate blue, `--s3` olive, `--s0` grey).

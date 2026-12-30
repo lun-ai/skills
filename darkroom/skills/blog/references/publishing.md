@@ -124,7 +124,8 @@ Rules that keep it honest:
    touching anything ("Blog part 2: user edits").
 2. Read the diff. Check every changed number and every new factual claim against its source. Report
    mismatches with the numbers; fix a factual error in a separate commit the author can revert.
-3. Apply only the requested changes, plus factual fixes. List every change, including typo fixes.
+3. Apply only the requested changes, plus factual fixes and the regrouping and rewording that
+   SKILL.md step 6 asks for. List every change, including typo fixes.
 4. Build, read the checks, republish only the posts that changed (or all of them, see above).
    Commit the rebuilt pages.
 

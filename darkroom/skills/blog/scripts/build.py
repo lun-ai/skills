@@ -209,6 +209,120 @@ def parse_chart_block(body):
     return RENDERERS[kind](spec)
 
 
+# ------------------------------------------------------------------ one result section
+# A post says its results in one place, the closing section (writing.md, "The closing"). A numbered
+# section holds its setting and its figures. result_guard() enforces both.
+#   {{result: 99.9% | where it comes from}}   a measured result; at most RESULT_CAP per result point
+#                                             (one answered question) in the closing
+#   {{setting: 50%}}                          part of the setup, though it looks like a result
+# Only the number is published. Outside the closing, result numbers are neither counted nor capped.
+
+RESULT_CAP = 3
+CLOSING = re.compile(r"what the results say\b|the (?:\w+ )?questions?, answered\b", re.I)
+RESULT_TITLE = re.compile(r"(?:(?:key|main|overall|our|the) )*(?:results?|findings?|outcomes?|takeaways?|answers?|conclusions?"
+                          r"|what (?:we found|came out|it shows?|this shows?|the results?\b.*))\b", re.I)
+CORE = re.compile(r"\*\*(Question|Dataset|Model|Model and training|Evaluation)\.\*\*")
+MACRO = re.compile(r"\{\{\s*(result|setting)\s*:\s*([^{}|]+?)\s*(?:\|\s*([^{}]*?)\s*)?\}\}")
+N = r"[-−+]?\d+(?:\.\d+)?"
+RESULT_LIKE = re.compile(
+    rf"(?<![\w.]){N}\s?%|(?<![\w.])\d+ (?:out )?of (?:the )?\d+\b|(?<![\w.]){N} (?:percentage )?points?\b"
+    r"|(?<![\w.\-])[-−+]?\d+\.\d+(?!\w|[.\-]\w)")
+
+
+def expand_macros(text):
+    return MACRO.sub(lambda m: m.group(2), text)
+
+
+def _one_number(value):
+    return len(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(\d) (?:out )?of (?:the )?\d+", r"\1", value))) == 1
+
+
+def _loose(text):
+    """Numbers that look like results and are not in a macro."""
+    plain = re.sub(r"\]\([^)]*\)|`[^`]*`|\b[Pp]arts? \d+ of \d+"
+                   r"|\b(?:Claude|Opus|Sonnet|Haiku|Fable|GPT|Gemini|Gemma|Qwen|Llama|Mistral|DeepSeek)[ -]\d+\.\d+",
+                   " ", MACRO.sub(" ", text))
+    return [m.group(0) for line in plain.splitlines() if not line.startswith("#") for m in RESULT_LIKE.finditer(line)]
+
+
+def _some(items):
+    return ", ".join(items[:8]) + (f" and {len(items) - 8} more" if len(items) > 8 else "")
+
+
+def _section_results(name, body):
+    """Result text inside a numbered section. Before the Question: why the step was taken. From the
+    Question on: the labelled setting paragraphs, one each, then examples and figures, nothing else."""
+    problems, core, last = [], False, ""
+    for para in (p.strip() for p in re.split(r"\n\s*\n", body)):
+        label = CORE.match(para)
+        if label:
+            core, last = True, label.group(1)
+            if last == "Evaluation" and (_loose(para) or any(m.group(1) == "result" for m in MACRO.finditer(para))):
+                shown = _loose(para) + [m.group(2) for m in MACRO.finditer(para) if m.group(1) == "result"]
+                problems.append(f"{name}: possible result in the Evaluation paragraph ({_some(shown)}); "
+                                "move it to the closing, or mark a setup number {{setting: ...}}")
+        elif (not core or not para or para.startswith(("#", "![", "<"))
+              or re.match(r"\*\*Example[^*]*\*\*", para) or re.fullmatch(r"\*\*[^*]+\*\*", para)):
+            continue  # the reason for the step, a heading, a figure, an example, a caption line over a quote
+        else:
+            problems.append(f'{name}: text after the setting ("{" ".join(para.split())[:60]}..."); results go in the closing')
+    return problems, core
+
+
+def result_guard(md_text, experiments=""):
+    """Problems and notes on where a post says its results (writing.md, "The closing")."""
+    text = re.sub(r"<!--.*?-->", "", md_text, flags=re.S)
+    captions = re.sub(r"^```chart[ \t]*\n(.*?)^```[ \t]*$",
+                      lambda m: "\n\n" + "\n".join(re.findall(r"^\s*caption:(.*)$", m.group(1), flags=re.M)) + "\n\n",
+                      text, flags=re.S | re.M)
+    # charts, quotes and examples are not prose; in the closing a chart's caption still counts
+    split = lambda t: [b.partition("\n")[::2] for b in re.split(r"^## ", _strip_quoted(t), flags=re.M)[1:]]
+    problems, notes, closings, numbered = [], [], [], []
+    for k, ((head, body), (_, body_caps)) in enumerate(zip(split(text), split(captions))):
+        head = head.strip()
+        name = f'"{head[:40]}"'
+        if CLOSING.match(head):
+            closings.append(k)
+            found = [m for m in MACRO.finditer(body_caps) if m.group(1) == "result"]
+            # a result point runs from one bold question to the next, bullets and captions included
+            for point in re.split(r"^(?=\s*(?:[-*]\s+)?\*\*[^*]+\*\*)", body_caps, flags=re.M):
+                n = sum(m.group(1) == "result" for m in MACRO.finditer(point))
+                if n > RESULT_CAP:
+                    problems.append(f'{name}: {n} result numbers in one result point ("{" ".join(point.split())[:40]}..."), at most {RESULT_CAP}')
+            for m in found:
+                if not m.group(3):
+                    problems.append(f"{name}: result {m.group(2)} names no source")
+                if not _one_number(m.group(2)):
+                    problems.append(f'{name}: result macro "{m.group(2)}" must hold one number')
+            if _loose(body_caps):
+                problems.append(f"{name}: number(s) without a macro: {_some(_loose(body_caps))}")
+            continue
+        titles = [re.sub(r"^\d+\.\s*", "", head)] + re.findall(r"^#{3,6}\s+(.*)$", body, flags=re.M) \
+            + re.findall(r"^\*\*([^*]+)\*\*", body, flags=re.M)
+        for t in titles:
+            if RESULT_TITLE.fullmatch(re.sub(r"\s*\(.*?\)\s*$", "", t).strip(" .:?")):
+                problems.append(f'{name}: a result section ("{t}"); the closing is the only one')
+        if re.match(r"[1-9]\d*\.", head):
+            numbered.append(k)
+            found, core = _section_results(name, body)
+            problems += found
+            if not core:
+                notes.append(f"{name} has no labelled setting, so the result guard cannot read it: check it by eye")
+    if numbered and (experiments or "").strip().lower() not in ("", "none"):
+        if len(closings) != 1:
+            problems.append(f"{len(closings)} closing result sections, exactly one is needed (## What the results say, in plain words)")
+        elif closings[0] != numbered[-1] + 1:
+            problems.append("the closing result section must come straight after the last numbered section")
+    return problems, notes
+
+
+def _strip_quoted(text):
+    for pat in (r"^```.*?^```[ \t]*$", r"<style.*?</style>", r'<div class="prompt".*?</div>', r"<blockquote.*?</blockquote>",
+                r"<details.*?</details>"):
+        text = re.sub(pat, "", text, flags=re.S | re.M)
+    return re.sub(r"^[ \t]*>.*$", "", text, flags=re.M)
+
+
 # ------------------------------------------------------------------ markdown → html
 
 def front_matter(text):
@@ -246,6 +360,7 @@ def preprocess(md_text, src_dir, custom):
         ph[key] = snippet
         return f"\n\n{key}\n\n"
 
+    md_text = expand_macros(md_text)
     md_text = re.sub(r"^```chart[ \t]*\n(.*?)^```[ \t]*$", lambda m: put(parse_chart_block(m.group(1))),
                      md_text, flags=re.S | re.M)
 
@@ -355,8 +470,11 @@ def review_box(status, bid):
     return (SKILL / "assets" / "review_tick.html").read_text().replace("{{BUILD}}", bid).strip()
 
 
-def check(page, src, root, experiments="x", status=""):
+def check(page, src, root, experiments="x", status="", md_text=""):
     problems = []
+    guard, notes = result_guard(md_text, experiments)
+    if status != "finished":
+        problems += guard
     if status != "finished" and not ('id="review"' in page and "review/state" in page):
         problems.append("no review tick on an unfinished post (assets/review_tick.html)")
     if not (experiments or "").strip():
@@ -374,6 +492,10 @@ def check(page, src, root, experiments="x", status=""):
     for gaps in re.findall(r'data-unread="([^"]+)"', page):
         problems.append(f"chart without {gaps}")
     print(f"  {src}: " + ("ok" if not problems else "CHECK " + "; ".join(problems)))
+    if guard and status == "finished":  # approved as it is: reported, never a failure
+        print(f"  NOTE {src} is finished and predates the one-result-section rule ({len(guard)} point(s)); leave it unless the author asks.")
+    for note in notes if status != "finished" else []:
+        print(f"  NOTE {src} {note}")
     return not problems
 
 
@@ -456,7 +578,7 @@ def build(toml_path):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
         print(f"wrote {out.relative_to(root)} ({len(page) // 1024} KB, build {bid})")
-        ok &= check(page, post["source"], root, meta.get("experiments", ""), meta.get("status", ""))
+        ok &= check(page, post["source"], root, meta.get("experiments", ""), meta.get("status", ""), md_text)
     if len(loaded) > 1:
         out = root / "site" / "reviews" / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -497,10 +619,14 @@ Why this step was taken.
 
 **Model.** Which model, and what was set on it. (**Model and training.** when something was trained.)
 
-**Evaluation.** How it was scored, and the numbers.
+**Evaluation.** How it was scored: what is compared, the measure and what its values mean. No results here.
 
-The answer to the question, in one sentence, then what the result means and what it led to. At most one figure for the key result, after the
-text that explains it; no tables. See AUTHOR_GUIDE.md.
+<!-- Then the figure, if the section has one, with a caption saying what to see. No result text here: the build flags any
+paragraph after the setting. Results go in the closing below. No tables. See AUTHOR_GUIDE.md. -->
+
+## What the results say, in plain words
+
+**The question, in a few words?** The answer first, then what it is compared with. Two or three sentences per question. This is the post's only result section. Each question has at most three result numbers, each as a result macro.
 
 ## References
 """
