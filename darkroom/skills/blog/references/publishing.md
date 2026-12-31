@@ -8,8 +8,10 @@
 - **The first publish creates the link; every later publish of the same file path keeps it.** Write
   each link into `blog.toml` (`url = …`), rebuild so the series cards link to each other, and
   republish every post.
-- When a title, the series name or a part's `experiments` line changes, republish every post: each
-  one shows every part's title and experiment numbers in its series cards.
+- **After any change to any post, republish every post of the series, not only the one you
+  edited.** Each page shows every part's title, experiment numbers and label in its series cards,
+  and the cards of unfinished posts carry those posts' build ids. A page left behind compares a
+  tick with an old build id, so it keeps saying `unfinished`, and it misses posts added since.
 - Record the links and the series folder in memory, so a later session can resume.
 
 ## The review tick
@@ -126,7 +128,7 @@ Rules that keep it honest:
    mismatches with the numbers; fix a factual error in a separate commit the author can revert.
 3. Apply only the requested changes, plus factual fixes and the regrouping and rewording that
    SKILL.md step 6 asks for. List every change, including typo fixes.
-4. Build, read the checks, republish only the posts that changed (or all of them, see above).
+4. Build, read the checks, republish every post of the series (see above).
    Commit the rebuilt pages.
 
 ## Where the sources live

@@ -186,7 +186,7 @@ does not fall back to `unfinished` when the author moves to the next page.
 
 Done when every post is published, the series cards link to each other, every unfinished post's
 page answers a read of its review tick, a series with an unfinished post has its review ledger
-linked (the build prints a NOTE while it has none), and the author has every link.
+linked (the build fails while two posts are live without one), and the author has every link.
 
 ## 6. Dodge and burn
 
@@ -289,6 +289,12 @@ call to decide.
 
 <!--
 CHANGE LOG
+v23 2026-12-31: review ticks not carried across. The scientific personas series went live with no review
+  ledger, because the build only printed a NOTE, and its pages were republished one at a time, so
+  their cards held old build ids that no tick could match. The build now fails when two posts are
+  live and the series has no ledger, and says to republish every post after any edit
+  (build.py; publishing.md "Publishing" and the edit loop). The author: "When the review tick is checked in a
+  page, it is not synchronised when I switch to other pages."
 v22 2026-12-30: light captions. One short, plain sentence of at most 30 words with no result numbers
   (writing.md "Captions"), checked by build.py heavy_captions on every kind of figure. v20 had said
   result numbers were not limited "in a caption for example", and that a number cut from the text

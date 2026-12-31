@@ -693,8 +693,14 @@ def build(toml_path):
         out.write_text(review_ledger(s.get("name", "")))
         print(f"wrote {out.relative_to(root)} (the series' review ledger)")
         if not ledger and any(p[2] == "unfinished" for p in parts):
-            print("  NOTE no review ledger link in blog.toml ([series] reviews = \"…\"): a review tick shows on "
-                  "its own page only. Publish site/reviews/index.html once (publishing.md, \"The review ledger\").")
+            # once two posts are live, a missing ledger is a fault the author sees: the tick stays on its page
+            live = sum(1 for p in parts if p[1]) > 1
+            ok &= not live
+            print(f"  {'CHECK' if live else 'NOTE'} no review ledger link in blog.toml ([series] reviews = \"…\"): a "
+                  "review tick shows on its own page only. Publish site/reviews/index.html once (publishing.md, "
+                  "\"The review ledger\").")
+        # one edited post changes every page: the cards carry its build id, which its tick is compared with
+        print("republish: every post of the series, not only the one that was edited")
     return ok
 
 
